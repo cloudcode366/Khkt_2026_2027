@@ -1,0 +1,38 @@
+# Bí mật / cấu hình cục bộ
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Node
+node_modules/
+.next/
+dist/
+build/
+coverage/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Dữ liệu học sinh (ghi âm, dữ liệu thật) — không đưa lên git
+data/raw/
+uploads/
+*.wav
+*.webm
+*.sqlite
+*.db
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# File tạm của Word
+~$*
