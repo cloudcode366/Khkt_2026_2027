@@ -50,6 +50,8 @@ tôi là dev và tôi sẽ nhắn tin và hỏi khách và điền vào tài li�
 **3.2** ⭐ Khi học sinh làm sai, hệ thống cần phân biệt **những loại lỗi nào**? Ví dụ: hiểu sai nội dung, nhầm thời gian/nhân vật, chọn chi tiết phụ thay cho ý chính, viết chưa thành câu, bỏ trống…
 
 > Trả lời: bạn liệt kê các loại lỗi bạn nghĩ có thể xảy ra đi, tôi sẽ quyết định
+>
+> ✅ **Đã chốt 16/11/2026:** 14 loại lỗi, chi tiết trong `docs/de-xuat-loai-loi.md`
 
 ---
 
@@ -82,6 +84,8 @@ tôi là dev và tôi sẽ nhắn tin và hỏi khách và điền vào tài li�
 **5.1** ⭐ Với câu trả lời **viết 2–3 câu** và câu trả lời **bằng giọng nói**, thế nào thì được tính là đúng? Anh/chị có sẵn đáp án mẫu hoặc tiêu chí chấm không?
 
 > Trả lời: chưa có
+>
+> ✅ **Đã chốt 16/11/2026:** thang 10 điểm (Nội dung 7 / Trọng tâm 2 / Diễn đạt 1), từ 8 điểm là đạt. Chi tiết trong `docs/de-xuat-tieu-chi-cham.md`
 
 **5.2** Giáo viên có cần xem lại và sửa điểm do AI chấm không?
 
@@ -90,6 +94,8 @@ tôi là dev và tôi sẽ nhắn tin và hỏi khách và điền vào tài li�
 **5.3** Có cần lưu lại file ghi âm giọng nói của học sinh không, hay chỉ cần lưu nội dung đã chuyển thành chữ? Nếu lưu thì giữ bao lâu?
 
 > Trả lời: có lưu, lưu 1 tháng
+>
+> ✅ **Bổ sung 16/11/2026:** học sinh ghi tối đa 2 bản và tự chọn 1 bản để chấm. Chỉ lưu bản được chọn (1 tháng), bản còn lại xoá ngay. Xem `docs/de-xuat-tieu-chi-cham.md` mục 5
 
 ---
 
@@ -98,10 +104,14 @@ tôi là dev và tôi sẽ nhắn tin và hỏi khách và điền vào tài li�
 **6.1** ⭐ Việc nào hệ thống **được tự làm ngay** (ví dụ: tự chọn bài tiếp theo cho học sinh), và việc nào **phải chờ giáo viên duyệt**?
 
 > Trả lời: bạn liệt kê các công việc trước rồi tôi mới quyết được
+>
+> ✅ **Đã chốt 16/11/2026:** chia 3 mức (tự làm ngay / tự làm và giáo viên sửa được / chờ giáo viên duyệt), chi tiết trong `docs/de-xuat-tu-dong-va-duyet.md`
 
 **6.2** Khi giáo viên bấm **[Chỉnh sửa]** một đề xuất của AI, giáo viên muốn sửa được những gì? Khi bấm **[Không áp dụng]**, hệ thống nên làm gì tiếp?
 
 > Trả lời: chưa hiểu ý bạn, đưa ví dụ và đề xuất đi
+>
+> ✅ **Đã chốt 16/11/2026:** xem 4 ví dụ và các quyết định trong `docs/de-xuat-tu-dong-va-duyet.md`
 
 **6.3** Sau bao lâu thì hệ thống **đánh giá lại** học sinh: sau mỗi bài, sau vài bài, hay mỗi tuần?
 
@@ -114,6 +124,8 @@ tôi là dev và tôi sẽ nhắn tin và hỏi khách và điền vào tài li�
 **6.5** Thế nào thì một học sinh được xếp vào 🟢 *Đang tiến bộ*, 🟡 *Cần theo dõi*, 🔴 *Cần hỗ trợ*? Nếu chưa có ý tưởng, anh/chị có muốn bên làm phần mềm đề xuất không?
 
 > Trả lời: chưa có ý tưởng
+>
+> ✅ **Đã chốt 17/11/2026:** 4 màu ⚪ Chưa đủ dữ liệu / 🔴 Cần hỗ trợ / 🟡 Cần theo dõi / 🟢 **Học tốt** (đổi tên từ "Đang tiến bộ"). Chi tiết trong `docs/de-xuat-xep-mau-hoc-sinh.md`
 
 ---
 
