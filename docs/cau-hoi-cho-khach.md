@@ -1,0 +1,142 @@
+# Câu hỏi làm rõ yêu cầu phần mềm
+
+**Đề tài:** *Hệ thống AI đa phương thức cá nhân hóa hỗ trợ phát hiện sớm khó khăn học tập và giao tiếp, thích ứng hoạt động học tập và theo dõi tiến bộ của học sinh*
+
+Anh/chị vui lòng trả lời ngay dưới từng câu hỏi. Câu nào chưa chắc thì ghi "chưa rõ" hoặc ghi "để bên làm phần mềm đề xuất". Các câu đánh dấu ⭐ cần có trước khi bắt đầu làm.
+
+---
+tôi là dev và tôi sẽ nhắn tin và hỏi khách và điền vào tài liệu này. chủ thể trả lời là tôi(dev)
+## Phần 1. Thời gian và chi phí
+
+**1.1** ⭐ Khi nào cần có bản chạy thử đầu tiên, và khi nào cần bản hoàn chỉnh?
+
+> Trả lời: 1/11/2026
+
+**1.2** Chi phí vận hành hằng tháng (thuê máy chủ, phí dùng AI để chấm bài và nhận dạng giọng nói) anh/chị chấp nhận khoảng bao nhiêu? Ai trả khoản này?
+
+> Trả lời: xin bảng giá và các mức để tham khảo
+
+**1.3** Sau khi bàn giao, hệ thống chạy trên máy chủ của ai, và ai quản lý (thêm bài, thêm tài khoản, xử lý sự cố)?
+
+> Trả lời: do tôi(dev) quản lý hoàn toàn, bên khách chỉ quan tâm tới việc dùng sản phẩm thôi
+---
+
+## Phần 2. Người dùng và thiết bị
+
+**2.1** ⭐ Hệ thống dành cho học sinh lớp 7 **bình thường**, hay dành cho học sinh **có khó khăn đặc biệt** (chậm đọc, khó diễn đạt, rối loạn ngôn ngữ, tự kỷ…)?
+
+> Trả lời: bình thường
+
+**2.2** ⭐ Học sinh dùng thiết bị gì: máy tính, máy tính bảng hay điện thoại? Có tai nghe và micro không?
+
+> Trả lời: phần nhiều là điện thoại, giáo viên thì là máy tính(laptop)
+
+**2.3** Lúc học sinh làm bài, mạng internet có ổn định không? Có cần hệ thống chạy được khi mất mạng không?
+
+> Trả lời: mạng của trường thường không được ổn định lắm
+
+---
+
+## Phần 3. Kỹ năng và loại lỗi
+
+**3.1** ⭐ Trong file đề tài có 3 danh sách kỹ năng khác nhau. Anh/chị chọn danh sách nào, hoặc muốn gộp lại thế nào?
+
+- **Danh sách A (3 nhóm):** Đọc hiểu · Diễn đạt · Giao tiếp
+- **Danh sách B (5 kỹ năng):** Đọc hiểu · Xác định ý chính · Diễn đạt bằng viết · Diễn đạt bằng nói · Phản hồi câu hỏi
+- **Danh sách C (6 kỹ năng, gắn với môn Lịch sử):** Nhận biết thông tin · Xác định ý chính · Hiểu nguyên nhân · Sắp xếp sự kiện · Diễn đạt · Trả lời bằng lời nói
+
+> Trả lời: danh sách c
+
+**3.2** ⭐ Khi học sinh làm sai, hệ thống cần phân biệt **những loại lỗi nào**? Ví dụ: hiểu sai nội dung, nhầm thời gian/nhân vật, chọn chi tiết phụ thay cho ý chính, viết chưa thành câu, bỏ trống…
+
+> Trả lời: bạn liệt kê các loại lỗi bạn nghĩ có thể xảy ra đi, tôi sẽ quyết định
+
+---
+
+## Phần 4. Nội dung bài học
+
+**4.1** ⭐ Ai soạn 15–20 nhiệm vụ đánh giá đầu vào (câu hỏi, đáp án, gợi ý)? Khi nào gửi được?
+
+> Trả lời: khách sẽ soạn, sẽ gửi sau 3 ngày kể từ ngày tôi cần
+
+**4.2** ⭐ Ngoài bài đánh giá đầu vào, hệ thống cần **nhiều bài luyện tập từ dễ đến khó**, và một nội dung có thể cần nhiều dạng (chữ, hình ảnh, từ khoá, câu mẫu, nói). Ai soạn phần này? Khi nào gửi được?
+
+> Trả lời: cũng là khách và cũng sẽ là 3 ngày kể từ ngày tôi cần
+
+**4.3** Nội dung sẽ được gửi dưới dạng nào (Word, Excel, hay muốn tự nhập vào hệ thống)? Giáo viên có cần **tự thêm và sửa bài** trên hệ thống không?
+
+> Trả lời: nội dung gửi dạng excel, có thể import, và cũng có thể tự thêm sửa bài trên chính hệ thống luôn
+
+**4.4** Hình ảnh minh hoạ do ai cung cấp?
+
+> Trả lời: do khách
+
+**4.5** Bản đầu tiên chỉ làm chủ đề *Nhà Trần – kháng chiến chống Mông–Nguyên*, hay cần thêm chủ đề khác?
+
+> Trả lời: tạm thời lấy chủ đề này trước, sẽ bổ sung sau
+
+---
+
+## Phần 5. Chấm điểm câu viết và câu nói
+
+**5.1** ⭐ Với câu trả lời **viết 2–3 câu** và câu trả lời **bằng giọng nói**, thế nào thì được tính là đúng? Anh/chị có sẵn đáp án mẫu hoặc tiêu chí chấm không?
+
+> Trả lời: chưa có
+
+**5.2** Giáo viên có cần xem lại và sửa điểm do AI chấm không?
+
+> Trả lời: có
+
+**5.3** Có cần lưu lại file ghi âm giọng nói của học sinh không, hay chỉ cần lưu nội dung đã chuyển thành chữ? Nếu lưu thì giữ bao lâu?
+
+> Trả lời: có lưu, lưu 1 tháng
+
+---
+
+## Phần 6. Cách hệ thống điều chỉnh bài
+
+**6.1** ⭐ Việc nào hệ thống **được tự làm ngay** (ví dụ: tự chọn bài tiếp theo cho học sinh), và việc nào **phải chờ giáo viên duyệt**?
+
+> Trả lời: bạn liệt kê các công việc trước rồi tôi mới quyết được
+
+**6.2** Khi giáo viên bấm **[Chỉnh sửa]** một đề xuất của AI, giáo viên muốn sửa được những gì? Khi bấm **[Không áp dụng]**, hệ thống nên làm gì tiếp?
+
+> Trả lời: chưa hiểu ý bạn, đưa ví dụ và đề xuất đi
+
+**6.3** Sau bao lâu thì hệ thống **đánh giá lại** học sinh: sau mỗi bài, sau vài bài, hay mỗi tuần?
+
+> Trả lời: mỗi tuần, và có nút để giáo viên chủ động luôn
+
+**6.4** Công thức điểm ALS (40% độ chính xác, 20% hoàn thành, 15% tiến bộ, 15% mức hỗ trợ, 10% số lần thử): các con số này là bắt buộc hay chỉ là ví dụ? Anh/chị có muốn bên làm phần mềm đề xuất cách tính cụ thể không?
+
+> Trả lời: là ví dụ và không có cách tính cụ thể và cũng không chiếu theo tài liệu khoa học nào, bạn có thể tìm các phương pháp tương tự để đạt được mục đích nhưng có tài liệu khoa học thì tốt
+
+**6.5** Thế nào thì một học sinh được xếp vào 🟢 *Đang tiến bộ*, 🟡 *Cần theo dõi*, 🔴 *Cần hỗ trợ*? Nếu chưa có ý tưởng, anh/chị có muốn bên làm phần mềm đề xuất không?
+
+> Trả lời: chưa có ý tưởng
+
+---
+
+## Phần 7. Tài khoản và báo cáo
+
+**7.1** ⭐ Ai tạo tài khoản cho học sinh: giáo viên nhập danh sách lớp, học sinh vào bằng mã lớp, hay cách khác?
+
+> Trả lời: giáo viên nhập danh sách lớp, hệ thống tự tạo tài khoản dựa vào tên và ngày sinh của học sinh, mật khẩu mặc định giống nhau
+
+**7.2** Một giáo viên quản lý mấy lớp? Có cần tài khoản cho phụ huynh hoặc ban giám hiệu không?
+
+> Trả lời: các lớp mà giáo viên phụ trách. cần tài khoản ban giám hiệu, không cần tài khoản phụ huynh
+
+**7.3** Có cần xuất báo cáo ra Excel hoặc PDF không? Nếu có thì báo cáo gồm những gì?
+
+> Trả lời: xuất file pdf gồm: thông tin học sinh, điểm học sinh, trạng thái học tập của học sinh, nhận xét của AI và của giáo viên.
+
+---
+
+**7.4** Anh/chị còn mong muốn hoặc lưu ý gì khác chưa có trong file đề tài không?
+
+> Trả lời:
+
+---
+
+*Cảm ơn anh/chị đã dành thời gian trả lời.*
