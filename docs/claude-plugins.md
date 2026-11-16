@@ -68,12 +68,44 @@ Plugin này được cài từ một thư mục trên máy của người phụ 
 powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 ```
 
-## 5. Thành phần đã có sẵn trong repo, không cần cài
+## 5. Trellis (bắt buộc)
 
-- **Trellis** (`.trellis/`, `.claude/skills/trellis-*`, `.claude/agents/trellis-*`, `.claude/hooks/`): quy trình làm việc theo task gồm PRD, spec và journal. Các hook chạy bằng `python`, nên máy phải có **Python 3** trong `PATH`.
-- Quy ước ngôn ngữ và hướng dẫn cho AI: `CLAUDE.md` và `AGENTS.md`.
+Dự án quản lý quy trình làm việc với AI bằng [Trellis](https://www.npmjs.com/package/@mindfoldhq/trellis). Trellis tổ chức công việc theo task (`prd.md`, `design.md`, `implement.md`), lưu coding spec và journal của từng dev. Trellis không phải plugin Claude Code: phần tích hợp với Claude nằm sẵn trong repo, gồm:
 
-## 6. Kiểm tra sau khi cài
+| Thành phần | Vị trí |
+|---|---|
+| Workflow, spec, task, journal, script | `.trellis/` |
+| Skill (`trellis-brainstorm`, `trellis-check`...) | `.claude/skills/trellis-*` |
+| Lệnh `/trellis:continue`, `/trellis:finish-work` | `.claude/commands/trellis/` |
+| Sub-agent `trellis-implement`, `trellis-check`, `trellis-research` | `.claude/agents/` |
+| Hook nạp ngữ cảnh khi mở phiên | `.claude/hooks/` (khai báo trong `.claude/settings.json`) |
+
+### Cách cài
+
+1. **Python 3** phải có trong `PATH`, vì hook và script của Trellis chạy bằng lệnh `python`. Kiểm tra bằng `python --version`.
+2. **Node.js** và **Trellis CLI** (dự án đang dùng bản **0.6.17**):
+   ```bash
+   npm install -g @mindfoldhq/trellis@0.6.17
+   trellis --version
+   ```
+   Các lệnh `trellis mem`, `trellis channel` và `trellis update` cần CLI này. Riêng workflow hằng ngày dùng script Python trong repo nên vẫn chạy được khi chưa có CLI.
+3. **Khai báo danh tính dev** (làm một lần trên mỗi máy, ở thư mục gốc dự án):
+   ```bash
+   python ./.trellis/scripts/init_developer.py <ten-cua-ban>
+   ```
+   Lệnh này tạo `.trellis/.developer` (gitignored, không đẩy lên git) và thư mục journal `.trellis/workspace/<ten-cua-ban>/`.
+4. Mở Claude Code trong dự án. Nếu thấy thông báo nạp ngữ cảnh Trellis SessionStart ở đầu phiên là cài thành công.
+
+### Lưu ý
+
+- **Không chạy `trellis init`** lại trong repo này. Dự án đã được khởi tạo rồi, và cấu hình tiếng Việt đã được chỉnh tay.
+- Chỉ chạy `trellis update` sau khi cả nhóm thống nhất, vì lệnh này có thể ghi đè file trong `.claude/` và `.trellis/`.
+
+## 6. Thành phần khác có sẵn trong repo
+
+- Quy ước ngôn ngữ và hướng dẫn cho AI nằm trong `CLAUDE.md` và `AGENTS.md`: giao tiếp và viết tài liệu bằng tiếng Việt, code giữ tiếng Anh.
+
+## 7. Kiểm tra sau khi cài
 
 1. Khởi động lại Claude Code trong thư mục dự án.
 2. Gõ `/plugin` và xem tab **Installed**: các plugin ở mục 2 và 3 phải ở trạng thái *enabled*.
