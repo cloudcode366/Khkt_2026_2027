@@ -151,4 +151,12 @@ tôi là dev và tôi sẽ nhắn tin và hỏi khách và điền vào tài li�
 
 ---
 
+## Phần 8. Câu hỏi bổ sung (17/11/2026)
+
+**8.1** Lỗi **C1 "Chép nguyên văn"** (học sinh chép lại đúng câu trong bài đọc): bên kỹ thuật đề xuất **không cho máy tự phát hiện**, vì nhiều em học thuộc lòng nên câu trả lời trùng sách là bình thường, và lỗi này chỉ ảnh hưởng tối đa 0,5 điểm Diễn đạt. Khi đó **chỉ giáo viên gán lỗi C1 bằng tay** lúc xem lại bài. Anh/chị có đồng ý không? Hay vẫn muốn máy tự phát hiện?
+
+> Trả lời:
+
+---
+
 *Cảm ơn anh/chị đã dành thời gian trả lời.*
