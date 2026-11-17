@@ -159,4 +159,25 @@ tôi là dev và tôi sẽ nhắn tin và hỏi khách và điền vào tài li�
 
 ---
 
+**8.2** Quy tắc xếp màu (`docs/de-xuat-xep-mau-hoc-sinh.md`), bên kỹ thuật đang hiểu như sau, anh/chị xác nhận giúp:
+- "Kỹ năng **không tăng**" nghĩa là tăng **dưới 5 điểm** so với tuần trước (tức không có mũi tên ↑), không phải "không tăng chút nào".
+- Điểm trung bình được **làm tròn thành số nguyên rồi mới so** với tuần trước. Ví dụ em Dũng: 79 so với 88 là giảm 9 điểm (nếu không làm tròn thì là 8,8).
+- Quy tắc 🔴 "kỹ năng yếu **không tăng 2 tuần liền**" cần đủ dữ liệu 3 tuần. Nếu em mới có 2 tuần dữ liệu thì tạm xếp 🟡 "Cần theo dõi".
+
+> Trả lời:
+
+---
+
+**8.3** Kỹ năng **Diễn đạt** và **Trả lời bằng lời nói** vốn được đo bằng câu viết và câu nói. Trong bài đánh giá đầu vào, để chấm được ngay trên máy khi mạng yếu, bên kỹ thuật đang dùng thêm **vài câu trắc nghiệm** cho 2 kỹ năng này (ví dụ chọn câu diễn đạt hay nhất trong 4 câu). Anh/chị có đồng ý không? Hay 2 kỹ năng này chỉ được đo bằng câu viết và câu nói?
+
+> Trả lời:
+
+---
+
+**8.4** Khi giáo viên chọn loại lỗi **"Khác"**, có cần **ô ghi chú** để giáo viên mô tả lỗi đó không? (Ghi chú giúp bên mình bổ sung loại lỗi mới vào danh sách sau này.)
+
+> Trả lời:
+
+---
+
 *Cảm ơn anh/chị đã dành thời gian trả lời.*
