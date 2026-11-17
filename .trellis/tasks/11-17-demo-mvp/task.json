@@ -1,0 +1,29 @@
+{
+  "id": "demo-mvp",
+  "name": "demo-mvp",
+  "title": "Demo MVP 20/11",
+  "description": "Bản demo nhỏ nhất: app học sinh (Expo, offline) + web giáo viên, dữ liệu giả lập",
+  "status": "planning",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P0",
+  "creator": "Wiramin",
+  "assignee": "Wiramin",
+  "createdAt": "2026-11-17",
+  "completedAt": null,
+  "branch": null,
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [
+    "11-17-student-mobile-app",
+    "11-17-teacher-web"
+  ],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}

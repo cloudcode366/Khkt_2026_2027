@@ -1,0 +1,41 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './auth/AuthProvider';
+import { Layout } from './components/Layout';
+import { RequireAuth } from './components/RequireAuth';
+import { DashboardPage } from './pages/DashboardPage';
+import { LoginPage } from './pages/LoginPage';
+import { ProposalsPage } from './pages/ProposalsPage';
+import { ReviewPage } from './pages/ReviewPage';
+import { StudentDetailPage } from './pages/StudentDetailPage';
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/dang-nhap" element={<LoginPage />} />
+          <Route
+            element={
+              <RequireAuth roles={['TEACHER', 'PRINCIPAL']}>
+                <Layout />
+              </RequireAuth>
+            }
+          >
+            <Route path="/lop" element={<DashboardPage />} />
+            <Route path="/hoc-sinh/:studentId" element={<StudentDetailPage />} />
+            <Route
+              path="/can-xem-lai"
+              element={
+                <RequireAuth roles={['TEACHER']}>
+                  <ReviewPage />
+                </RequireAuth>
+              }
+            />
+            <Route path="/de-xuat" element={<ProposalsPage />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/lop" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}
