@@ -14,9 +14,9 @@ const env = {
   EXPO_PUBLIC_API_MODE: 'http',
   EXPO_PUBLIC_API_URL: process.env.EXPO_PUBLIC_API_URL || 'https://api2627.khkt-pho-hoa-2026.io.vn',
 };
-const r = spawnSync('npx', ['--yes', 'eas-cli@latest', 'update', '--channel', channel, '--message', message, '--non-interactive'], {
-  env,
-  stdio: 'inherit',
-  shell: process.platform === 'win32',
-});
+const args = ['--yes', 'eas-cli@latest', 'update', '--channel', channel, '--message', message, '--environment', channel, '--non-interactive'];
+// Windows cần shell để chạy npx.cmd → tự bọc từng tham số trong dấu nháy kép để nội dung có dấu cách không bị tách.
+const r = process.platform === 'win32'
+  ? spawnSync(['npx', ...args.map((a) => `"${a.replace(/"/g, '\\"')}"`)].join(' '), { env, stdio: 'inherit', shell: true })
+  : spawnSync('npx', args, { env, stdio: 'inherit' });
 process.exit(r.status ?? 1);

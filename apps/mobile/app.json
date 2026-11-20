@@ -63,6 +63,10 @@
     },
     "updates": {
       "url": "https://u.expo.dev/fde282cf-423f-4b5d-a384-fe7422963685"
-    }
+    },
+    "platforms": [
+      "ios",
+      "android"
+    ]
   }
 }
