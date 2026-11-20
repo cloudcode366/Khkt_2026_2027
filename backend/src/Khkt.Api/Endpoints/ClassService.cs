@@ -24,6 +24,9 @@ public sealed record OverrideRequest(StatusColor Color, string? Reason);
 /// <summary>Bảng theo dõi lớp, chi tiết học sinh, đổi màu, danh sách cần xem lại — hành vi giống apps/web/src/api/mock.</summary>
 public sealed class ClassService(AppDbContext db, AccessService access, WeekClock clock)
 {
+    /// <summary>Độ dài tối đa lý do đổi màu (một dòng ngắn). Web dùng cùng giới hạn.</summary>
+    public const int MaxReasonLength = 500;
+
     public async Task<List<ClassRoomDto>> ListClassesAsync(UserEntity actor, CancellationToken ct)
     {
         // Học sinh không cần danh sách lớp (có mã các bạn cùng lớp).
@@ -106,7 +109,7 @@ public sealed class ClassService(AppDbContext db, AccessService access, WeekCloc
         await access.RequireTeacherOfStudent(actor, studentId, ct);
         var reason = body.Reason?.Trim();
         if (string.IsNullOrEmpty(reason)) throw ApiException.BadRequest("Cần nhập lý do đổi màu.");
-        if (reason.Length > 500) throw ApiException.BadRequest("Lý do quá dài (tối đa 500 ký tự).");
+        if (reason.Length > MaxReasonLength) throw ApiException.BadRequest($"Lý do quá dài (tối đa {MaxReasonLength} ký tự).");
 
         var existing = await db.StatusOverrides.FirstOrDefaultAsync(o => o.StudentId == studentId, ct);
         if (existing is null)

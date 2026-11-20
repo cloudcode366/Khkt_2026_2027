@@ -40,6 +40,12 @@ export function createHttpApi(options: HttpClientOptions): Api {
           throw e;
         }
       },
+      async changePassword(oldPassword, newPassword) {
+        const res = await http.json<AuthResponse>('POST', '/api/auth/change-password', { oldPassword, newPassword });
+        http.store.set({ token: res.token, expiresAt: res.expiresAt });
+        await realtime.restart();
+        return res.user;
+      },
       logout() {
         http.store.set(null);
         void realtime.stop();

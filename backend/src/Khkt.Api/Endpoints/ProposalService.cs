@@ -9,6 +9,9 @@ public sealed record DecisionRequest(ProposalDecision Decision, string? EditedBo
 
 public sealed class ProposalService(AppDbContext db, AccessService access, WeekClock clock)
 {
+    /// <summary>Độ dài tối đa của nội dung giáo viên nhập (bản chỉnh sửa, lý do không áp dụng). Web dùng cùng giới hạn.</summary>
+    public const int MaxTextLength = 2000;
+
     private static bool IsApproved(ProposalEntity p) => p.Decision is ProposalDecision.ACCEPTED or ProposalDecision.EDITED;
 
     /// <summary>Đề xuất liên quan tới học sinh của lớp. Ban giám hiệu chỉ thấy đề xuất đã duyệt (ACCEPTED / EDITED).</summary>
@@ -41,10 +44,12 @@ public sealed class ProposalService(AppDbContext db, AccessService access, WeekC
             case ProposalDecision.EDITED:
                 var edited = body.EditedBody?.Trim();
                 if (string.IsNullOrEmpty(edited)) throw ApiException.BadRequest("Nội dung chỉnh sửa không được để trống.");
+                if (edited.Length > MaxTextLength) throw ApiException.BadRequest($"Nội dung chỉnh sửa quá dài (tối đa {MaxTextLength} ký tự).");
                 p.EditedBody = edited;
                 break;
             case ProposalDecision.REJECTED:
                 var reason = body.RejectReason?.Trim();
+                if (reason?.Length > MaxTextLength) throw ApiException.BadRequest($"Lý do quá dài (tối đa {MaxTextLength} ký tự).");
                 p.RejectReason = string.IsNullOrEmpty(reason) ? null : reason;
                 break;
             default:

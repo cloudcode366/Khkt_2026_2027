@@ -11,7 +11,7 @@ const RETRY_START_MS = 5000;
  * Kết nối mở khi có người nghe và đang đăng nhập, đóng khi không còn ai nghe hoặc khi đăng xuất.
  * Sau khi kết nối lại, báo `null` để trang tải lại (có thể đã sót sự kiện lúc mất kết nối).
  */
-export function createRealtime(client: HttpClient): RealtimeApi & { stop(): Promise<void> } {
+export function createRealtime(client: HttpClient): RealtimeApi & { stop(): Promise<void>; restart(): Promise<void> } {
   const listeners = new Set<Listener>();
   let conn: HubConnection | null = null;
   let retryTimer: ReturnType<typeof setTimeout> | undefined;
@@ -64,5 +64,10 @@ export function createRealtime(client: HttpClient): RealtimeApi & { stop(): Prom
       };
     },
     stop,
+    /** Kết nối lại bằng token mới (sau khi đổi mật khẩu, token cũ bị server thu hồi). */
+    async restart() {
+      await stop();
+      await ensureStarted();
+    },
   };
 }

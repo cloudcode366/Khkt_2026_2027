@@ -8,6 +8,7 @@ import { StatusBadge } from '../components/StatusBadge';
 import { TrendArrow } from '../components/TrendArrow';
 import { Button, Card, ErrorBox, Loading } from '../components/ui';
 import { STATUS_ICONS, STATUS_LABELS } from '../domain/labels';
+import { MAX_OVERRIDE_REASON_LENGTH } from '../domain/limits';
 import { effectiveColor, effectiveReason } from '../domain/status';
 import type { StatusColor } from '../domain/types';
 import { useAsync } from '../hooks/useAsync';
@@ -165,8 +166,12 @@ function OverrideDialog({ row, onClose, onSaved }: { row: DashboardRow; onClose:
           rows={3}
           value={reason}
           onChange={(e) => setReason(e.target.value)}
+          maxLength={MAX_OVERRIDE_REASON_LENGTH}
           placeholder="Ví dụ: Em nghỉ ốm 2 buổi nên chưa làm đủ bài"
         />
+        <span className="block text-right text-xs text-slate-500">
+          {reason.length}/{MAX_OVERRIDE_REASON_LENGTH}
+        </span>
       </label>
       <p className="mt-1 text-xs text-slate-500">Màu này giữ tới lần đánh giá lại tuần sau.</p>
       {error && <p className="mt-2 text-sm text-red-700">{error}</p>}

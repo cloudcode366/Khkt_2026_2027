@@ -3,6 +3,7 @@ import { AuthProvider } from './auth/AuthProvider';
 import { Layout } from './components/Layout';
 import { RequireAuth } from './components/RequireAuth';
 import { DashboardPage } from './pages/DashboardPage';
+import { ChangePasswordPage } from './pages/ChangePasswordPage';
 import { LoginPage } from './pages/LoginPage';
 import { ProposalsPage } from './pages/ProposalsPage';
 import { ReviewPage } from './pages/ReviewPage';
@@ -14,6 +15,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/dang-nhap" element={<LoginPage />} />
+          <Route path="/doi-mat-khau" element={<ChangePasswordPage />} />
           <Route
             element={
               <RequireAuth roles={['TEACHER', 'PRINCIPAL']}>

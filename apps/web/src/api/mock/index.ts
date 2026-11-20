@@ -3,6 +3,7 @@ import { buildRubric, resultFromTotal } from '../../domain/rubric';
 import { compareStatus, computeStudentStatus, skillTrends, sortHistoryDesc } from '../../domain/status';
 import type { Proposal, StudentStatus, User } from '../../domain/types';
 import type { Api, AttemptView, ClassDashboard, ReviewItem, StudentDetail } from '../types';
+import { MIN_PASSWORD_LENGTH } from '../../domain/limits';
 import * as seed from './seed';
 
 const LATENCY_MS = 150;
@@ -52,18 +53,37 @@ export function createMockApi(): Api {
 
   const isApproved = (p: Proposal) => p.decision === 'ACCEPTED' || p.decision === 'EDITED';
 
+  // Mật khẩu đã đổi trong phiên mock (mặc định ai cũng là DEFAULT_PASSWORD).
+  const passwords = new Map<string, string>();
+  let currentUserId: string | null = null;
+
   return {
     auth: {
       async login(username, password) {
         const user = db.users.find((u) => u.username === username.trim().toLowerCase());
-        if (!user || password !== seed.DEFAULT_PASSWORD) throw new Error('Sai tên đăng nhập hoặc mật khẩu.');
+        if (!user || password !== (passwords.get(user.id) ?? seed.DEFAULT_PASSWORD)) throw new Error('Sai tên đăng nhập hoặc mật khẩu.');
         if (user.role === 'STUDENT') throw new Error('Tài khoản học sinh vui lòng đăng nhập trên ứng dụng điện thoại.');
+        currentUserId = user.id;
         return delay(user);
       },
       async getUser(id) {
-        return delay(db.users.find((u) => u.id === id) ?? null);
+        const user = db.users.find((u) => u.id === id) ?? null;
+        if (user) currentUserId = user.id;
+        return delay(user);
       },
-      logout() {},
+      async changePassword(oldPassword, newPassword) {
+        const user = db.users.find((u) => u.id === currentUserId);
+        if (!user) throw new Error('Phiên đăng nhập đã hết, vui lòng đăng nhập lại.');
+        if (oldPassword !== (passwords.get(user.id) ?? seed.DEFAULT_PASSWORD)) throw new Error('Mật khẩu hiện tại chưa đúng.');
+        if (newPassword.length < MIN_PASSWORD_LENGTH) throw new Error(`Mật khẩu mới cần ít nhất ${MIN_PASSWORD_LENGTH} ký tự.`);
+        if (newPassword === oldPassword) throw new Error('Mật khẩu mới phải khác mật khẩu cũ.');
+        passwords.set(user.id, newPassword);
+        user.mustChangePassword = false;
+        return delay(user);
+      },
+      logout() {
+        currentUserId = null;
+      },
       onSessionExpired() {
         return () => {};
       },

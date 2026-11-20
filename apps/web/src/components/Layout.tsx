@@ -38,6 +38,9 @@ export function Layout() {
             <span>
               {user.fullName} <span className="text-slate-500">· {ROLE_LABEL[user.role]}</span>
             </span>
+            <NavLink to="/doi-mat-khau" className="text-slate-500 underline-offset-2 hover:underline">
+              Đổi mật khẩu
+            </NavLink>
             <button
               type="button"
               className="text-slate-500 underline-offset-2 hover:underline"

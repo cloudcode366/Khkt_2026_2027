@@ -38,6 +38,7 @@ public class AuthAndRoleTests : IDisposable
     [Fact]
     public async Task ChangePassword_FirstLogin()
     {
+        using var factory = new ApiFactory { ClearMustChangePassword = false };
         var (client, auth) = await factory.LoginAsync("an.150313");
         Assert.True(auth.User.MustChangePassword);
 
@@ -209,8 +210,8 @@ public class StudentFlowTests : IDisposable
         (await student.PostAsJsonAsync("/api/attempts", Attempt("hoa-s-2", "hs-hoa", "speak-1", new { audioUri = "file:///local/b.m4a" }))).EnsureSuccessStatusCode();
 
         // File < 1 KB: bản Fake coi như máy nghe không rõ → không chấm (K8).
-        await Upload(student, "hoa-s-1", new byte[200]);
-        await Upload(student, "hoa-s-2", new byte[4096]);
+        await Upload(student, "hoa-s-1", ApiFactory.FakeM4a(200));
+        await Upload(student, "hoa-s-2", ApiFactory.FakeM4a(4096));
 
         var updates = await WaitForUpdates(student, "hoa-s-1,hoa-s-2", 2);
         Assert.Equal(GradingStatus.NEEDS_REVIEW, updates.Single(u => u.Id == "hoa-s-1").GradingStatus);
@@ -270,7 +271,7 @@ public class StudentFlowTests : IDisposable
         var batchJson = await (await student.PostAsJsonAsync("/api/attempts/batch", batch)).Content.ReadAsStringAsync();
         Assert.DoesNotContain("errorCodes", batchJson, StringComparison.OrdinalIgnoreCase);
 
-        using var form = new MultipartFormDataContent { { new ByteArrayContent(new byte[4096]), "file", "answer.m4a" } };
+        using var form = new MultipartFormDataContent { { new ByteArrayContent(ApiFactory.FakeM4a(4096)), "file", "answer.m4a" } };
         var upload = await student.PostAsync("/api/attempts/hoa-ec-s/audio", form);
         upload.EnsureSuccessStatusCode();
         Assert.DoesNotContain("errorCodes", await upload.Content.ReadAsStringAsync(), StringComparison.OrdinalIgnoreCase);
@@ -348,8 +349,8 @@ public class StudentFlowTests : IDisposable
             new { rubric = new { content = 3, focus = 1, expression = 0.5 }, errorCodes = Array.Empty<string>() })).EnsureSuccessStatusCode();
 
         // File bài 1 tới muộn → được chấm lại bình thường.
-        await Upload(student, "hoa-wait-1", new byte[4096]);
-        await Upload(student, "hoa-wait-2", new byte[4096]);
+        await Upload(student, "hoa-wait-1", ApiFactory.FakeM4a(4096));
+        await Upload(student, "hoa-wait-2", ApiFactory.FakeM4a(4096));
         for (var i = 0; ; i++)
         {
             var list = await student.GetFromJsonAsync<List<GradingUpdateDto>>("/api/attempts/grading-updates?ids=hoa-wait-1", ApiFactory.Json);

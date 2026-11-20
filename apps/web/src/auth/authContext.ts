@@ -6,6 +6,8 @@ export interface AuthState {
   /** true khi đang khôi phục phiên đăng nhập cũ. */
   restoring: boolean;
   login(username: string, password: string): Promise<User>;
+  /** Đổi mật khẩu; phiên dùng token mới ngay (không bị đăng xuất). */
+  changePassword(oldPassword: string, newPassword: string): Promise<User>;
   logout(): void;
 }
 

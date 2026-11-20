@@ -54,4 +54,10 @@ describe('App', () => {
     expect(screen.queryByText(/Gặp riêng em Trịnh Minh Quân/)).toBeNull();
     expect(screen.queryByRole('button', { name: 'Đồng ý' })).toBeNull();
   });
+
+  it('mở trang đổi mật khẩu', async () => {
+    openAs('gv-lan', '/doi-mat-khau');
+    expect(await screen.findByRole('heading', { name: 'Đổi mật khẩu' })).toBeTruthy();
+    expect(screen.getByLabelText('Nhập lại mật khẩu mới')).toBeTruthy();
+  });
 });

@@ -102,12 +102,23 @@ public sealed class AttemptService(
     public static bool IsValidAttemptId([NotNullWhen(true)] string? id) =>
         !string.IsNullOrEmpty(id) && id.Length <= 100 && id.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_');
 
+    /// <summary>Độ dài tối đa của câu trả lời viết. Dài hơn thì cắt bớt khi lưu (không từ chối — tránh mất bài làm offline).</summary>
+    public const int MaxAnswerTextLength = 5000;
+
+    private static AttemptAnswer LimitText(AttemptAnswer answer)
+    {
+        if (answer.Text is not { Length: > MaxAnswerTextLength } text) return answer;
+        var cut = MaxAnswerTextLength;
+        if (char.IsHighSurrogate(text[cut - 1])) cut--; // không cắt đôi ký tự (emoji...)
+        return answer with { Text = text[..cut] };
+    }
+
     private AttemptEntity Build(AttemptDto a, QuestionDto q, DateTimeOffset submitted)
     {
         var e = new AttemptEntity
         {
             Id = a.Id, StudentId = a.StudentId, QuestionId = a.QuestionId,
-            Answer = a.Answer, StartedAt = a.StartedAt, SubmittedAt = a.SubmittedAt,
+            Answer = LimitText(a.Answer), StartedAt = a.StartedAt, SubmittedAt = a.SubmittedAt,
             SubmittedAtUtc = submitted.ToUniversalTime(), DurationMs = Math.Max(0, a.DurationMs), ReceivedAt = clock.Now,
         };
         switch (q.Type)
@@ -158,6 +169,13 @@ public sealed class AttemptService(
         if (file.Length > AudioStorage.MaxBytes) throw ApiException.BadRequest("File ghi âm quá lớn (tối đa 15 MB).");
         var ext = Path.GetExtension(file.FileName);
         if (string.IsNullOrEmpty(ext) || !AudioStorage.ContentTypes.ContainsKey(ext)) throw ApiException.BadRequest("Định dạng ghi âm không hỗ trợ.");
+        // Kiểm nội dung thật (magic bytes), không chỉ tin đuôi file. Đuôi lệch nhóm nhưng nội dung hợp lệ → lưu theo nội dung.
+        var header = new byte[AudioSignature.HeaderLength];
+        int read;
+        await using (var probe = file.OpenReadStream())
+            read = await probe.ReadAtLeastAsync(header, header.Length, throwOnEndOfStream: false, ct);
+        ext = AudioSignature.ResolveExtension(ext, header.AsSpan(0, read))
+            ?? throw ApiException.BadRequest("File gửi lên không phải ghi âm hợp lệ.");
 
         await using (var stream = file.OpenReadStream())
             attempt.AudioPath = await audio.SaveAsync(attempt.Id, ext, stream, clock.Now, ct);

@@ -56,6 +56,11 @@ export interface AuthApi {
   login(username: string, password: string): Promise<User>;
   /** Khôi phục phiên cũ. Bản http trả null khi không còn token hợp lệ. */
   getUser(id: string): Promise<User | null>;
+  /**
+   * Đổi mật khẩu (bắt buộc ở lần đăng nhập đầu khi `mustChangePassword`). Server thu hồi mọi token cũ và trả token
+   * mới; bản http lưu token mới ngay nên không bị đăng xuất. Trả user đã bỏ cờ mustChangePassword.
+   */
+  changePassword(oldPassword: string, newPassword: string): Promise<User>;
   /** Xoá phiên phía client (token). */
   logout(): void;
   /** Gọi khi server báo hết phiên (401). Trả hàm huỷ đăng ký. */

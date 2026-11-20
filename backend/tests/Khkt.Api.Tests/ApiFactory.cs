@@ -5,6 +5,8 @@ using Khkt.Api.Domain;
 using Khkt.Api.Endpoints;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
 namespace Khkt.Api.Tests;
 
@@ -12,6 +14,18 @@ namespace Khkt.Api.Tests;
 public sealed class ApiFactory : WebApplicationFactory<Program>
 {
     public string AudioRoot { get; } = Path.Combine(Path.GetTempPath(), "khkt2627-tests", Guid.NewGuid().ToString("N"));
+
+    /// <summary>
+    /// Mặc định bỏ cờ mustChangePassword của mọi tài khoản seed sau khi khởi động, để các test nghiệp vụ không phải
+    /// đổi mật khẩu trước. Test về K13 đặt false để giữ nguyên dữ liệu seed.
+    /// </summary>
+    public bool ClearMustChangePassword { get; init; } = true;
+
+    /// <summary>Đồng hồ thay cho TimeProvider.System (ví dụ để tua thời gian hết khoá đăng nhập).</summary>
+    public TimeProvider? Time { get; init; }
+
+    /// <summary>Cấu hình thêm/ghi đè (ví dụ Auth:IpLoginsPerMinute).</summary>
+    public Dictionary<string, string?> Settings { get; init; } = [];
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -29,6 +43,30 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         builder.UseSetting("JWT_SIGNING_KEY", "test-signing-key-test-signing-key-0123456789");
         builder.UseSetting("ANTHROPIC_API_KEY", "");
         builder.UseSetting("OPENAI_API_KEY", "");
+        builder.UseSetting("Auth:IpLoginsPerMinute", "1000");
+        foreach (var (k, v) in Settings) builder.UseSetting(k, v);
+        if (Time is not null) builder.ConfigureServices(s => s.AddSingleton(Time));
+    }
+
+    protected override IHost CreateHost(IHostBuilder builder)
+    {
+        var host = base.CreateHost(builder);
+        if (ClearMustChangePassword)
+        {
+            using var scope = host.Services.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<Khkt.Api.Data.AppDbContext>();
+            foreach (var u in db.Users) u.MustChangePassword = false;
+            db.SaveChanges();
+        }
+        return host;
+    }
+
+    /// <summary>File "m4a" giả đúng magic bytes (hộp ftyp ở byte 4–7), dài <paramref name="size"/> byte.</summary>
+    public static byte[] FakeM4a(int size)
+    {
+        var bytes = new byte[Math.Max(size, 12)];
+        new byte[] { 0, 0, 0, 0x18, (byte)'f', (byte)'t', (byte)'y', (byte)'p', (byte)'M', (byte)'4', (byte)'A', (byte)' ' }.CopyTo(bytes, 0);
+        return size < 12 ? bytes[..size] : bytes;
     }
 
     public static readonly JsonSerializerOptions Json = JsonDefaults.Options;

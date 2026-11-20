@@ -11,17 +11,28 @@ public sealed record LoginRequest(string? Username, string? Password, string? Ap
 public sealed record ChangePasswordRequest(string? OldPassword, string? NewPassword);
 public sealed record AuthResponse(string Token, string ExpiresAt, UserDto User);
 
-public sealed class AuthService(AppDbContext db, IPasswordHasher<UserEntity> hasher, TokenService tokens)
+public sealed class AuthService(AppDbContext db, IPasswordHasher<UserEntity> hasher, TokenService tokens, LoginThrottle throttle)
 {
     public const int MinPasswordLength = 6;
+    private const int MaxUsernameLength = 100;
 
-    public async Task<AuthResponse> LoginAsync(LoginRequest body, CancellationToken ct)
+    /// <summary>Đăng nhập. Giới hạn theo IP và khoá tài khoản sau nhiều lần sai (<see cref="LoginThrottle"/>) → 429.</summary>
+    public async Task<AuthResponse> LoginAsync(LoginRequest body, string clientIp, CancellationToken ct)
     {
+        throttle.CountIpAttempt(clientIp);
         var username = body.Username?.Trim().ToLowerInvariant() ?? "";
+        if (username.Length > MaxUsernameLength) username = username[..MaxUsernameLength];
+        throttle.EnsureNotLocked(username);
+
         var user = await db.Users.FirstOrDefaultAsync(u => u.Username == username, ct);
         var ok = user is not null && !string.IsNullOrEmpty(body.Password)
             && hasher.VerifyHashedPassword(user, user.PasswordHash, body.Password) != PasswordVerificationResult.Failed;
-        if (!ok) throw ApiException.Unauthorized("Tên đăng nhập hoặc mật khẩu chưa đúng.");
+        if (!ok)
+        {
+            throttle.RecordFailure(username); // lần sai thứ 5 → 429
+            throw ApiException.Unauthorized("Tên đăng nhập hoặc mật khẩu chưa đúng.");
+        }
+        throttle.RecordSuccess(username);
 
         var app = body.App?.Trim().ToUpperInvariant();
         if (app == "MOBILE" && user!.Role != Role.STUDENT)
@@ -32,7 +43,10 @@ public sealed class AuthService(AppDbContext db, IPasswordHasher<UserEntity> has
         return Issue(user!);
     }
 
-    /// <summary>K13: đổi mật khẩu (bắt buộc ở lần đăng nhập đầu). Trả token mới kèm user đã bỏ cờ mustChangePassword.</summary>
+    /// <summary>
+    /// K13: đổi mật khẩu (bắt buộc ở lần đăng nhập đầu). Thu hồi mọi token cũ, trả token mới kèm user đã bỏ cờ
+    /// mustChangePassword — client phải dùng token mới ngay.
+    /// </summary>
     public async Task<AuthResponse> ChangePasswordAsync(UserEntity user, ChangePasswordRequest body, CancellationToken ct)
     {
         if (string.IsNullOrEmpty(body.OldPassword)
@@ -45,6 +59,7 @@ public sealed class AuthService(AppDbContext db, IPasswordHasher<UserEntity> has
 
         user.PasswordHash = hasher.HashPassword(user, next);
         user.MustChangePassword = false;
+        user.TokenVersion++; // mọi token cũ (máy khác, phiên cũ) hết hiệu lực
         await db.SaveChangesAsync(ct);
         return Issue(user);
     }

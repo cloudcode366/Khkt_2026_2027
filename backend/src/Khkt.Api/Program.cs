@@ -37,6 +37,7 @@ var jwt = JwtSettings.FromConfiguration(config, builder.Environment);
 builder.Services.AddSingleton(jwt);
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<TokenService>();
+builder.Services.AddSingleton<LoginThrottle>();
 builder.Services.AddSingleton<IPasswordHasher<UserEntity>, PasswordHasher<UserEntity>>();
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -54,6 +55,9 @@ builder.Services
                     ctx.Token = token;
                 return Task.CompletedTask;
             },
+            // Token hợp lệ về chữ ký vẫn phải khớp TokenVersion hiện tại (đổi mật khẩu → token cũ bị từ chối).
+            // Đồng thời ghi lại cờ mustChangePassword để MustChangePasswordGate chặn (K13).
+            OnTokenValidated = TokenChecks.ValidateAgainstUserAsync,
         };
     });
 builder.Services.AddAuthorization();
@@ -166,6 +170,7 @@ app.Use(async (ctx, next) =>
 
 app.UseCors();
 app.UseAuthentication();
+app.Use(TokenChecks.MustChangePasswordGate); // K13: chưa đổi mật khẩu lần đầu → 403 (trừ me / change-password)
 app.UseAuthorization();
 
 app.MapApi();

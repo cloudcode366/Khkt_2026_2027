@@ -16,6 +16,7 @@ public sealed class ApiException(int status, string message) : Exception(message
     public static ApiException Forbidden(string m = "Bạn không có quyền thực hiện thao tác này.") => new(StatusCodes.Status403Forbidden, m);
     public static ApiException NotFound(string m) => new(StatusCodes.Status404NotFound, m);
     public static ApiException Conflict(string m) => new(StatusCodes.Status409Conflict, m);
+    public static ApiException TooManyRequests(string m) => new(StatusCodes.Status429TooManyRequests, m);
 }
 
 public static class Claims
@@ -23,6 +24,8 @@ public static class Claims
     public const string Sub = "sub";
     public const string Role = "role";
     public const string Name = "name";
+    /// <summary>Phiên bản token (UserEntity.TokenVersion). Đổi mật khẩu tăng số này → token cũ hết hiệu lực.</summary>
+    public const string TokenVersion = "tv";
 
     public static string? UserId(this ClaimsPrincipal p) => p.FindFirstValue(Sub);
 }

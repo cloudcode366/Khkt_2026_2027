@@ -24,7 +24,7 @@ Cần .NET SDK 10.
 
 ```bash
 cd backend
-dotnet test                                   # 46 test, không gọi mạng ngoài
+dotnet test                                   # 76 test, không gọi mạng ngoài
 cd src/Khkt.Api
 dotnet run                                    # http://localhost:5047, DB trong bộ nhớ + dữ liệu demo
 ```
@@ -68,19 +68,27 @@ Container `khkt2627-api` + `khkt2627-db` (Postgres riêng), volume `khkt2627-pgd
 | `Grading__AudioWaitTimeout` | Thời gian chờ file ghi âm của bài SPEAK (mặc định `01:00:00`). Quá hạn → `NEEDS_REVIEW` |
 | `Grading__AudioWaitCheckInterval`, `Grading__AudioWaitEnabled` | Chu kỳ quét (mặc định `00:05:00`) / bật-tắt job chờ ghi âm |
 | `Audio__Root` | Thư mục lưu ghi âm (Docker: `/data/audio`) |
+| `Auth__MaxFailedLogins`, `Auth__LockoutMinutes` | Sai mật khẩu liên tiếp bao nhiêu lần thì khoá tài khoản bao lâu (mặc định 5 lần / 5 phút) |
+| `Auth__IpLoginsPerMinute` | Số lượt đăng nhập tối đa mỗi phút từ một IP (mặc định 60; rộng vì cả lớp chung IP mạng trường) |
 
 ## API
 
-Mọi endpoint (trừ `/health`, `/api/auth/login`) cần header `Authorization: Bearer <token>`. JSON camelCase, enum là chuỗi đúng như TS (`"NO_DATA"`, `"A1"`...), trường optional không có thì bị bỏ. Lỗi trả `application/problem+json`, câu thông báo tiếng Việt ở `detail`; mã: 400 dữ liệu sai, 401 chưa đăng nhập / sai mật khẩu, 403 không có quyền, 404, 409 xung đột (đề xuất đã xử lý).
+Mọi endpoint (trừ `/health`, `/api/auth/login`) cần header `Authorization: Bearer <token>`. JSON camelCase, enum là chuỗi đúng như TS (`"NO_DATA"`, `"A1"`...), trường optional không có thì bị bỏ. Lỗi trả `application/problem+json`, câu thông báo tiếng Việt ở `detail`; mã: 400 dữ liệu sai, 401 chưa đăng nhập / sai mật khẩu / token đã bị thu hồi, 403 không có quyền hoặc chưa đổi mật khẩu lần đầu, 404, 409 xung đột (đề xuất đã xử lý), 429 đăng nhập sai quá nhiều lần.
 
 ### Xác thực
 
 | Method | Đường dẫn | Body / kết quả | Ai |
 |---|---|---|---|
 | POST | `/api/auth/login` | `{ username, password, app?: "MOBILE"\|"WEB" }` → `{ token, expiresAt, user }`. `app` giới hạn vai trò: MOBILE chỉ học sinh, WEB chỉ GV/BGH (403 kèm câu báo) | mọi người |
-| POST | `/api/auth/change-password` | `{ oldPassword, newPassword }` (≥ 6 ký tự) → `{ token, expiresAt, user }` (`mustChangePassword: false`) | đã đăng nhập |
+| POST | `/api/auth/change-password` | `{ oldPassword, newPassword }` (≥ 6 ký tự) → `{ token, expiresAt, user }` (`mustChangePassword: false`). **Thu hồi mọi token cũ** — client dùng ngay token mới | đã đăng nhập |
 | GET | `/api/auth/me` | → `User` | đã đăng nhập |
 | GET | `/api/users/{id}` | → `User` (404 nếu không có) | chính mình, GV/BGH của lớp |
+
+Bảo mật đăng nhập (giữ trong bộ nhớ, 1 instance):
+- **Khoá theo tài khoản**: sai mật khẩu 5 lần liên tiếp → lần thứ 5 và mọi lần đăng nhập trong 5 phút sau (kể cả đúng mật khẩu) trả **429** "Sai mật khẩu nhiều lần. Em thử lại sau 5 phút nhé." Đăng nhập đúng thì đặt lại bộ đếm. Tên đăng nhập không tồn tại cũng được đếm y hệt nên phản hồi không lộ tài khoản có hay không.
+- **Giới hạn theo IP**: tối đa 60 lượt đăng nhập/phút/IP → 429. IP lấy từ `CF-Connecting-IP` (Cloudflare), nếu không có thì `RemoteIpAddress` sau ForwardedHeaders (Traefik).
+- **Bắt buộc đổi mật khẩu lần đầu (K13)**: tài khoản `mustChangePassword = true` chỉ dùng được `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/change-password`; mọi endpoint khác và hub SignalR trả **403** "Bạn cần đổi mật khẩu lần đầu trước khi tiếp tục sử dụng." (tra DB mỗi request, không phụ thuộc claim).
+- **Thu hồi token**: JWT mang claim `tv` = `users.TokenVersion`; mỗi request kiểm khớp DB (`OnTokenValidated`). Đổi mật khẩu tăng `TokenVersion` → mọi token cũ (mọi máy) nhận **401**; `change-password` trả token mới, client phải dùng ngay. Token cấp trước khi có claim `tv` coi như phiên bản 0. Kết nối SignalR đang mở không bị cắt, nhưng lần kết nối lại phải dùng token mới.
 
 ### Học sinh (`apps/mobile/src/api/types.ts`)
 
@@ -89,12 +97,13 @@ Mọi endpoint (trừ `/health`, `/api/auth/login`) cần header `Authorization:
 | GET | `/api/assessments/placement` | → `Assessment { id, title, questions: Question[] }` (đủ đáp án MCQ/ORDER để app chấm offline; với học sinh bỏ `keyPoints`, `sampleAnswer`, `graderNote` của câu viết/nói) |
 | POST | `/api/attempts` | Body `Attempt` → `{ id, status: "ACCEPTED"\|"DUPLICATE", gradingStatus }`. 400 nếu bị từ chối |
 | POST | `/api/attempts/batch` | `{ attempts: Attempt[] }` (≤ 200) → `{ results: [{ id, status: "ACCEPTED"\|"DUPLICATE"\|"REJECTED", gradingStatus?, error? }] }` |
-| POST | `/api/attempts/{id}/audio` | multipart, field `file` (m4a/mp3/wav/webm/aac/ogg/3gp/caf, ≤ 15 MB). Gửi **sau** khi đã gửi attempt SPEAK → `{ id, gradingStatus }`. Gửi lại thì bỏ qua |
+| POST | `/api/attempts/{id}/audio` | multipart, field `file` (m4a/mp3/wav/webm/aac/ogg/3gp/caf, ≤ 15 MB). Server kiểm cả **magic bytes**: nội dung không phải định dạng âm thanh nào kể trên → 400; đuôi lệch nhưng nội dung hợp lệ (ví dụ WAV đặt tên .m4a) → nhận, lưu theo định dạng thật. Gửi **sau** khi đã gửi attempt SPEAK → `{ id, gradingStatus }`. Gửi lại thì bỏ qua |
 | GET | `/api/attempts/grading-updates?ids=a,b,c` | → `GradingUpdate[]` (chỉ bài đã có kết quả). Đường dự phòng khi mất SignalR |
 | GET | `/api/students/{id}/snapshots/latest` | → `WeeklySnapshot` hoặc `null` |
 
 Quy tắc nhận bài:
 - **Không bao giờ gửi `errorCodes` cho học sinh** (batch, upload ghi âm, `grading-updates`, SignalR). Chỉ endpoint giáo viên/BGH có mã lỗi.
+- `answer.text` dài quá **5.000 ký tự** thì server **cắt bớt** khi lưu (không từ chối, tránh mất bài làm offline).
 - **Idempotent theo `attempt.id`**: gửi lại → `DUPLICATE`, không tạo bản mới, không đổi dữ liệu. `studentId` phải là người đang đăng nhập.
 - Server **chấm lại MCQ/ORDER** bằng cùng quy tắc với app (D1, D2, mã lỗi đáp án), lưu `gradingStatus: LOCAL`.
 - WRITE bỏ trống / SPEAK không có ghi âm → D1, 0 điểm, `LOCAL`. WRITE có chữ → `PENDING`, vào hàng đợi chấm ngay. SPEAK → `PENDING`, chấm khi file ghi âm tới. Quá `Grading:AudioWaitTimeout` (tính từ lúc server nhận bài) mà file chưa tới → `NEEDS_REVIEW` với ghi chú "Không nhận được file ghi âm", phát `gradingUpdated`/`attemptGraded`. File tới muộn khi giáo viên chưa sửa điểm → vẫn nhận và chấm lại. `audioUri` từ máy bị bỏ, thay bằng `/api/attempts/{id}/audio`.
@@ -107,13 +116,13 @@ Quy tắc nhận bài:
 | GET | `/api/classes` | → `ClassRoom[]` của người dùng | GV, BGH |
 | GET | `/api/classes/{id}/dashboard` | → `ClassDashboard { classRoom, weekStart, weekNumber, rows: [{ student, status }] }`, đã xếp 🔴→🟡→🟢→⚪ | GV, BGH của lớp |
 | GET | `/api/students/{id}/detail` | → `StudentDetail` | GV, BGH của lớp |
-| PUT | `/api/students/{id}/status-override` | `{ color, reason }` (lý do bắt buộc) → 204. Giữ tới hết tuần | GV của lớp |
+| PUT | `/api/students/{id}/status-override` | `{ color, reason }` (lý do bắt buộc, ≤ 500 ký tự) → 204. Giữ tới hết tuần | GV của lớp |
 | DELETE | `/api/students/{id}/status-override` | → 204 | GV của lớp |
 | GET | `/api/classes/{id}/reviews` | → `ReviewItem[]` (bài GRADED / NEEDS_REVIEW chưa xem, NEEDS_REVIEW lên đầu, cũ trước) | GV |
 | PUT | `/api/attempts/{id}/review` | `{ rubric: { content, focus, expression }, errorCodes }` → `Attempt` (`TEACHER_EDITED`, tổng tự tính lại). 400 nếu focus ∉ {0,1,2} hoặc expression ∉ {0,0.5,1} | GV của lớp |
 | GET | `/api/attempts/{id}/audio` | Nghe ghi âm (hỗ trợ Range). 404 khi đã quá 30 ngày | GV/BGH của lớp, chính học sinh |
 | GET | `/api/classes/{id}/proposals` | → `Proposal[]`; BGH chỉ nhận ACCEPTED/EDITED | GV, BGH |
-| POST | `/api/proposals/{id}/decision` | `{ decision: "ACCEPTED" }` \| `{ decision: "EDITED", editedBody }` \| `{ decision: "REJECTED", rejectReason? }` → `Proposal`. 409 nếu không còn PENDING | GV |
+| POST | `/api/proposals/{id}/decision` | `{ decision: "ACCEPTED" }` \| `{ decision: "EDITED", editedBody }` \| `{ decision: "REJECTED", rejectReason? }` → `Proposal`. `editedBody`/`rejectReason` ≤ 2.000 ký tự (vượt → 400). 409 nếu không còn PENDING | GV |
 
 `Attempt` trả cho giáo viên có thêm trường mở rộng `gradingNotes?: { content?, focus?, expression?, summary? }` (lý do ngắn của AI). Client TS bỏ qua được.
 

@@ -37,7 +37,12 @@ run('http api ↔ backend thật', () => {
     baseUrl: BASE_URL ?? '',
     tokenStore: store,
     // Node không có kiểu { uri } của React Native → gửi Blob
-    makeAudioPart: async (_uri, _name, type) => new Blob([new Uint8Array(2048).fill(7)], { type }),
+    // Server kiểm magic bytes: giả file m4a (hộp "ftyp" ở byte 4–7)
+    makeAudioPart: async (_uri, _name, type) => {
+      const bytes = new Uint8Array(2048).fill(7);
+      bytes.set([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x4d, 0x34, 0x41, 0x20]);
+      return new Blob([bytes], { type });
+    },
   });
   const received: GradingUpdate[] = [];
   let conn: RealtimeConnection | null = null;

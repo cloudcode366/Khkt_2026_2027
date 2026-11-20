@@ -36,12 +36,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return u;
   }, []);
 
+  const changePassword = useCallback(async (oldPassword: string, newPassword: string) => {
+    const u = await api.auth.changePassword(oldPassword, newPassword);
+    setUser(u);
+    return u;
+  }, []);
+
   const logout = useCallback(() => {
     api.auth.logout();
     sessionStorage.removeItem(SESSION_KEY);
     setUser(null);
   }, []);
 
-  const value = useMemo<AuthState>(() => ({ user, restoring, login, logout }), [user, restoring, login, logout]);
+  const value = useMemo<AuthState>(
+    () => ({ user, restoring, login, changePassword, logout }),
+    [user, restoring, login, changePassword, logout],
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

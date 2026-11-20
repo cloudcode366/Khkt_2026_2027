@@ -52,6 +52,7 @@ const FALLBACK_MESSAGE: Record<number, string> = {
   403: 'Bạn không có quyền thực hiện thao tác này.',
   404: 'Không tìm thấy dữ liệu.',
   409: 'Dữ liệu đã thay đổi, vui lòng tải lại trang.',
+  429: 'Thao tác quá nhiều lần, vui lòng đợi một lát rồi thử lại.',
 };
 
 async function toApiError(res: Response): Promise<ApiError> {
@@ -90,6 +91,14 @@ export function createHttpClient({ baseUrl, store = createSessionStore(), fetch:
     return s.token;
   }
 
+  /**
+   * Server từ chối token `rejected` (401). Chỉ đăng xuất khi đó vẫn là token đang dùng: request gửi bằng token cũ ngay
+   * trước lúc đổi mật khẩu (server thu hồi token cũ) trả 401 muộn không được xoá mất phiên mới.
+   */
+  function rejectToken(rejected: string | null) {
+    if (store.get()?.token === rejected) expire();
+  }
+
   function expire() {
     if (!store.get()) return;
     store.set(null);
@@ -107,7 +116,7 @@ export function createHttpClient({ baseUrl, store = createSessionStore(), fetch:
     } catch {
       throw new ApiError(0, 'Không kết nối được máy chủ. Vui lòng kiểm tra mạng rồi thử lại.');
     }
-    if (res.status === 401 && opts.auth !== false) expire();
+    if (res.status === 401 && opts.auth !== false) rejectToken(t);
     if (!res.ok) throw await toApiError(res);
     return res;
   }
@@ -133,7 +142,7 @@ export function createHttpClient({ baseUrl, store = createSessionStore(), fetch:
       } catch {
         throw new ApiError(0, 'Không kết nối được máy chủ. Vui lòng kiểm tra mạng rồi thử lại.');
       }
-      if (res.status === 401) expire();
+      if (res.status === 401) rejectToken(t);
       if (!res.ok) throw await toApiError(res);
       return res.blob();
     },

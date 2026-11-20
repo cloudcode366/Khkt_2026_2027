@@ -54,11 +54,13 @@ const DEFAULT_MESSAGES: Record<number, string> = {
   403: 'Tài khoản không có quyền làm việc này.',
   404: 'Không tìm thấy dữ liệu.',
   409: 'Dữ liệu đang được gửi từ nơi khác, em thử lại nhé.',
+  429: 'Em thao tác nhanh quá, đợi một lát rồi thử lại nhé.',
 };
 
 function kindOf(status: number): ApiError['kind'] {
   if (status === 401 || status === 403) return 'AUTH';
-  if (status >= 500) return 'SERVER';
+  // 429: tạm thời (bị giới hạn lượt), không phải dữ liệu sai → coi như lỗi server để lần sau thử lại.
+  if (status >= 500 || status === 429) return 'SERVER';
   return 'VALIDATION';
 }
 
@@ -80,9 +82,10 @@ export function createHttpApi(options: HttpApiOptions): Api {
   ): Promise<T> {
     if (options.isOnline && !options.isOnline()) throw new ApiError('NETWORK', 'Không có kết nối mạng');
     const headers: Record<string, string> = { Accept: 'application/json' };
+    let sentToken: string | null = null;
     if (!opts.anonymous) {
-      const token = await tokenStore.get();
-      if (token) headers.Authorization = `Bearer ${token}`;
+      sentToken = await tokenStore.get();
+      if (sentToken) headers.Authorization = `Bearer ${sentToken}`;
     }
     let body: string | FormData | undefined;
     if (opts.form) body = opts.form;
@@ -112,7 +115,9 @@ export function createHttpApi(options: HttpApiOptions): Api {
       } catch {
         // không phải JSON
       }
-      if (res.status === 401 && !opts.anonymous) await handleUnauthorized();
+      // Chỉ đăng xuất khi token bị từ chối vẫn là token hiện tại: request gửi bằng token cũ ngay trước lúc đổi mật khẩu
+      // (server thu hồi token cũ) trả 401 muộn không được xoá mất token mới.
+      if (res.status === 401 && !opts.anonymous && (await tokenStore.get()) === sentToken) await handleUnauthorized();
       throw new ApiError(kindOf(res.status), message ?? DEFAULT_MESSAGES[res.status] ?? 'Có lỗi xảy ra, em thử lại sau nhé.', res.status);
     }
     if (res.status === 204 || text === '') return undefined as T;
@@ -137,6 +142,7 @@ export function createHttpApi(options: HttpApiOptions): Api {
         return r.user;
       },
       async changePassword(_userId, oldPassword, newPassword) {
+        // Server thu hồi mọi token cũ khi đổi mật khẩu → dùng ngay token mới trả về (kể cả cho SignalR khi kết nối lại).
         const r = await request<AuthResponse>('POST', '/api/auth/change-password', { json: { oldPassword, newPassword } });
         await tokenStore.set(r.token);
         return r.user;

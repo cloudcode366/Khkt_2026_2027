@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Khkt.Api.Audio;
+using Khkt.Api.Auth;
 using Khkt.Api.Data;
 using Khkt.Api.Domain;
 using Microsoft.AspNetCore.Mvc;
@@ -21,7 +22,8 @@ public static class ApiEndpoints
         var api = app.MapGroup("/api").RequireAuthorization();
 
         // ---------------- Xác thực ----------------
-        api.MapPost("/auth/login", (LoginRequest body, AuthService auth, CancellationToken ct) => auth.LoginAsync(body, ct))
+        api.MapPost("/auth/login", (LoginRequest body, HttpContext http, AuthService auth, CancellationToken ct) =>
+                auth.LoginAsync(body, LoginThrottle.ClientIp(http), ct))
             .AllowAnonymous();
         api.MapPost("/auth/change-password", async (ChangePasswordRequest body, ClaimsPrincipal p, AccessService access, AuthService auth, CancellationToken ct) =>
             await auth.ChangePasswordAsync(await access.RequireUser(p, ct), body, ct));

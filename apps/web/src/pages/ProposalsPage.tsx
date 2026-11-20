@@ -5,6 +5,7 @@ import type { ProposalAction } from '../api/types';
 import { useCurrentUser } from '../auth/authContext';
 import { Button, Card, ErrorBox, Loading } from '../components/ui';
 import { PROPOSAL_KIND_LABELS } from '../domain/labels';
+import { MAX_PROPOSAL_TEXT_LENGTH } from '../domain/limits';
 import type { Proposal, ProposalDecision, User } from '../domain/types';
 import { useAsync } from '../hooks/useAsync';
 import { daysSince, formatDateTime } from '../lib/format';
@@ -141,12 +142,18 @@ function ProposalCard({
       </p>
 
       {mode === 'edit' ? (
-        <textarea
-          className="mt-3 w-full rounded-lg border border-slate-300 p-3 text-sm"
-          rows={4}
-          value={editedBody}
-          onChange={(e) => setEditedBody(e.target.value)}
-        />
+        <>
+          <textarea
+            className="mt-3 w-full rounded-lg border border-slate-300 p-3 text-sm"
+            rows={4}
+            value={editedBody}
+            onChange={(e) => setEditedBody(e.target.value)}
+            maxLength={MAX_PROPOSAL_TEXT_LENGTH}
+          />
+          <p className="text-right text-xs text-slate-500">
+            {editedBody.length}/{MAX_PROPOSAL_TEXT_LENGTH}
+          </p>
+        </>
       ) : (
         <p className="mt-3 text-sm">{p.decision === 'EDITED' ? p.editedBody : p.body}</p>
       )}
@@ -183,6 +190,7 @@ function ProposalCard({
             placeholder="Hoặc ghi lý do khác…"
             value={QUICK_REJECT_REASONS.includes(rejectReason) ? '' : rejectReason}
             onChange={(e) => setRejectReason(e.target.value)}
+            maxLength={MAX_PROPOSAL_TEXT_LENGTH}
           />
         </div>
       )}

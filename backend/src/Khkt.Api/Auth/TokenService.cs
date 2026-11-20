@@ -2,6 +2,7 @@ using System.Security.Claims;
 using System.Text;
 using Khkt.Api.Data;
 using Microsoft.IdentityModel.JsonWebTokens;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 namespace Khkt.Api.Auth;
@@ -56,6 +57,7 @@ public sealed class TokenService(JwtSettings settings, TimeProvider time)
                 new Claim(Claims.Sub, user.Id),
                 new Claim(Claims.Role, user.Role.ToString()),
                 new Claim(Claims.Name, user.Username),
+                new Claim(Claims.TokenVersion, user.TokenVersion.ToString(System.Globalization.CultureInfo.InvariantCulture)),
             ]),
             IssuedAt = now.UtcDateTime,
             NotBefore = now.UtcDateTime,
@@ -63,5 +65,48 @@ public sealed class TokenService(JwtSettings settings, TimeProvider time)
             SigningCredentials = new SigningCredentials(settings.Key, SecurityAlgorithms.HmacSha256),
         };
         return (new JsonWebTokenHandler().CreateToken(descriptor), expires);
+    }
+}
+
+/// <summary>Kiểm tra bổ sung sau khi JWT hợp lệ về chữ ký/hạn: thu hồi token và bắt buộc đổi mật khẩu lần đầu.</summary>
+public static class TokenChecks
+{
+    private const string MustChangeKey = "khkt.mustChangePassword";
+    public const string MustChangeMessage = "Bạn cần đổi mật khẩu lần đầu trước khi tiếp tục sử dụng.";
+
+    /// <summary>Các đường dẫn vẫn dùng được khi tài khoản chưa đổi mật khẩu lần đầu.</summary>
+    private static readonly (string Method, string Path)[] AllowedBeforeChange =
+    [
+        (HttpMethods.Post, "/api/auth/login"),
+        (HttpMethods.Get, "/api/auth/me"),
+        (HttpMethods.Post, "/api/auth/change-password"),
+    ];
+
+    public static async Task ValidateAgainstUserAsync(Microsoft.AspNetCore.Authentication.JwtBearer.TokenValidatedContext ctx)
+    {
+        var id = ctx.Principal?.UserId();
+        var db = ctx.HttpContext.RequestServices.GetRequiredService<AppDbContext>();
+        var state = id is null
+            ? null
+            : await db.Users.AsNoTracking().Where(u => u.Id == id)
+                .Select(u => new { u.TokenVersion, u.MustChangePassword })
+                .FirstOrDefaultAsync(ctx.HttpContext.RequestAborted);
+        // Token phát hành trước khi có claim "tv" coi như phiên bản 0 (vẫn bị thu hồi ở lần đổi mật khẩu kế tiếp).
+        var claimed = ctx.Principal?.FindFirst(Claims.TokenVersion)?.Value ?? "0";
+        if (state is null || claimed != state.TokenVersion.ToString(System.Globalization.CultureInfo.InvariantCulture))
+        {
+            ctx.Fail("Phiên đăng nhập đã hết hiệu lực.");
+            return;
+        }
+        if (state.MustChangePassword) ctx.HttpContext.Items[MustChangeKey] = true;
+    }
+
+    public static async Task MustChangePasswordGate(HttpContext ctx, RequestDelegate next)
+    {
+        if (ctx.Items.ContainsKey(MustChangeKey) && ctx.User.Identity?.IsAuthenticated == true
+            && !AllowedBeforeChange.Any(a => HttpMethods.Equals(a.Method, ctx.Request.Method)
+                && ctx.Request.Path.Equals(a.Path, StringComparison.OrdinalIgnoreCase)))
+            throw ApiException.Forbidden(MustChangeMessage);
+        await next(ctx);
     }
 }

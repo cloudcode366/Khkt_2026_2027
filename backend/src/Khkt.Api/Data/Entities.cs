@@ -10,6 +10,8 @@ public sealed class UserEntity
     public required string Username { get; set; }
     public required string PasswordHash { get; set; }
     public bool MustChangePassword { get; set; }
+    /// <summary>Tăng mỗi lần đổi mật khẩu; JWT mang claim "tv" phải khớp, không thì bị từ chối (thu hồi token cũ).</summary>
+    public int TokenVersion { get; set; }
     public string? DateOfBirth { get; set; }
     public List<string> ClassIds { get; set; } = [];
 
