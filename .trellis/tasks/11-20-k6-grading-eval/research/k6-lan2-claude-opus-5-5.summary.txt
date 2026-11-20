@@ -1,0 +1,13 @@
+﻿=== Tóm tắt K6 (2026-11-20 13:38) ===
+Bộ chấm: claude:claude-opus-5-5:v2
+Số bài: 26 · số lần chấm mỗi bài: 2 · tổng lượt chấm: 52
+Trạng thái: GRADED 52 · NEEDS_REVIEW 0 · ERROR 0
+Độ ổn định: 3/26 bài lệch tổng điểm/trạng thái giữa các lần: W1-08, W1-13, W1-16
+            5/26 bài lệch chi tiết (mức ý chính, trọng tâm, diễn đạt, mã lỗi): W1-08, W1-13, W1-15, W1-16, DD-05
+So với mức kỳ vọng: 3/26 bài có lần chấm khác kết quả kỳ vọng (đạt/đạt một phần/chưa đạt)
+  - W1-12(kỳ vọng PARTIAL/5.5, AI 4/4)
+  - W1-13(kỳ vọng PARTIAL/5.5, AI 5.5/4.5)
+  - W1-16(kỳ vọng FAIL/4, AI 5.5/5)
+Chênh lệch tuyệt đối trung bình (lần 1 so với tổng kỳ vọng): 0.27 điểm trên 26 bài chấm được
+Thời gian mỗi lượt: trung vị 4159 ms · lâu nhất 8671 ms
+Token: vào 171,500 · ra 19,995 · chi phí ước tính $1.0859 (giá $4/$20 mỗi 1M token vào/ra)

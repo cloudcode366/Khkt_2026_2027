@@ -197,6 +197,32 @@ public class RubricTests
     }
 
     [Fact]
+    public void AiOutput_C1AndServerCodes_AreDropped()
+    {
+        var notes = new GradingNotes(null, null, null, null);
+        var outcome = GradingRules.Evaluate(new GraderOutput([KeyPointLevel.FULL], 2, 1,
+            [ErrorCode.C1, ErrorCode.B2, ErrorCode.D1, ErrorCode.D2, ErrorCode.B2], notes), 1);
+        Assert.Equal(GradingStatus.GRADED, outcome.Status);
+        Assert.Equal([ErrorCode.B2], outcome.ErrorCodes);
+    }
+
+    [Fact]
+    public void AiOutput_NoKeyPointAndNoFocus_ForcesExpressionZero()
+    {
+        var notes = new GradingNotes(null, null, "Thành câu", null);
+        var none = GradingRules.Evaluate(new GraderOutput([KeyPointLevel.NONE, KeyPointLevel.NONE], 0, 0.5, [ErrorCode.C3], notes), 2);
+        Assert.Equal(new RubricScore(0, 0, 0, 0), none.Rubric);
+        Assert.Equal(AttemptResult.FAIL, none.Result);
+        Assert.NotEqual("Thành câu", none.Notes.Expression);
+
+        // Còn một ý HALF hoặc focus > 0 thì giữ nguyên diễn đạt AI chấm.
+        var half = GradingRules.Evaluate(new GraderOutput([KeyPointLevel.NONE, KeyPointLevel.HALF], 0, 0.5, [], notes), 2);
+        Assert.Equal(0.5, half.Rubric!.Expression);
+        var focus = GradingRules.Evaluate(new GraderOutput([KeyPointLevel.NONE, KeyPointLevel.NONE], 1, 1, [], notes), 2);
+        Assert.Equal(1, focus.Rubric!.Expression);
+    }
+
+    [Fact]
     public void CacheKey_SameAnswer_SameKey_IgnoresWhitespace()
     {
         var q = new QuestionDto { Id = "w", Type = QuestionType.WRITE, Skill = SkillCode.NN, Level = 2, Prompt = "Vì sao?", KeyPoints = ["a"] };

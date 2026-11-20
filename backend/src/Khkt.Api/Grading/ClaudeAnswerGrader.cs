@@ -11,11 +11,14 @@ namespace Khkt.Api.Grading;
 /// Chỉ gửi đề bài, tiêu chí và câu trả lời — KHÔNG gửi tên, username, id học sinh.
 /// AI chỉ đánh giá mức từng ý chính + trọng tâm + diễn đạt; server tự tính điểm và kiểm thang (GradingRules).
 /// </summary>
-public sealed class ClaudeAnswerGrader(AnthropicClient client, ILogger<ClaudeAnswerGrader> log) : IAnswerGrader
+public sealed class ClaudeAnswerGrader(AnthropicClient client, ILogger<ClaudeAnswerGrader> log, string? model = null) : IAnswerGrader
 {
-    public const string Model = "claude-haiku-5-5";
+    /// <summary>Model mặc định; đổi bằng cấu hình Grading:Model (GRADING_MODEL trong compose).</summary>
+    public const string DefaultModel = "claude-haiku-5-5";
 
-    public string Name => $"claude:{Model}:v1";
+    public string Model { get; } = string.IsNullOrWhiteSpace(model) ? DefaultModel : model.Trim();
+
+    public string Name => $"claude:{Model}:v2";
 
     private const string SystemPrompt = """
         Bạn là trợ lý chấm bài môn Lịch sử lớp 7 (Việt Nam) cho học sinh 12–13 tuổi.
@@ -26,17 +29,31 @@ public sealed class ClaudeAnswerGrader(AnthropicClient client, ILogger<ClaudeAns
            - FULL: học sinh nêu đúng và rõ ý đó (không cần dùng đúng từ trong đáp án mẫu; diễn đạt khác mà đúng ý vẫn FULL).
            - HALF: có nhắc tới nhưng chưa rõ, hoặc thiếu một phần.
            - NONE: không nêu, hoặc nêu sai kiến thức (nhầm nhân vật, mốc thời gian, sự kiện).
-        2) Đúng trọng tâm (focus): 2 = trả lời thẳng vào câu hỏi; 1 = có trả lời nhưng lẫn nhiều chi tiết không liên quan,
-           hoặc một phần sang hướng khác (ví dụ hỏi nguyên nhân mà kể kết quả); 0 = không trả lời vào câu hỏi.
-        3) Diễn đạt (expression):
-           - Câu viết: 1 = câu hoàn chỉnh, tự diễn đạt, các ý có nối với nhau; 0.5 = thành câu nhưng rời rạc, hoặc chép gần nguyên văn bài đọc; 0 = chỉ vài từ, chưa thành câu.
-           - Câu nói (đã chuyển thành chữ): 1 = nói thành câu, đủ ý, hiểu được ngay; 0.5 = ngắt quãng nhiều hoặc rất ngắn; 0 = chỉ 1–2 từ hoặc dừng giữa chừng.
-        KHÔNG trừ điểm lỗi chính tả, dấu câu, giọng vùng miền, tiếng đệm ("ừm", "dạ"), hay trả lời dài hơn yêu cầu.
+        2) Đúng trọng tâm (focus), xét theo thứ tự:
+           - 0: không có câu nào trả lời điều câu hỏi hỏi.
+           - 1: có trả lời, nhưng có ít nhất một câu nói về điều câu hỏi KHÔNG hỏi (ví dụ hỏi nguyên nhân mà có câu kể kết quả/diễn biến),
+             hoặc chỉ liệt kê tên/từ khoá mà không nói vì sao/như thế nào.
+           - 2: mọi câu đều phục vụ điều câu hỏi hỏi. Thiếu ý chính KHÔNG làm giảm focus (đã trừ ở nội dung); chi tiết minh hoạ cho ý đúng không tính là lan man.
+        3) Diễn đạt (expression), xét theo thứ tự:
+           - 0: chưa có câu hoàn chỉnh nào (chỉ vài từ, liệt kê tên), hoặc không có câu trả lời thật.
+           - 0.5: có câu hoàn chỉnh nhưng các ý rời rạc, không nối với nhau; câu nói thì ngắt quãng nhiều hoặc chỉ một câu rất ngắn.
+           - 1: các câu hoàn chỉnh, ý nối với nhau (có "vì", "nên", "rồi"...), đọc/nghe hiểu ngay. Câu ngắn, đơn giản mà đủ ý vẫn được 1.
+           Diễn đạt giống đáp án mẫu KHÔNG bị trừ điểm.
+        KHÔNG trừ điểm lỗi chính tả, dấu câu, viết hoa, giọng vùng miền, tiếng đệm ("ừm", "dạ"), hay trả lời dài hơn yêu cầu.
+
+        Trường hợp đặc biệt:
+        - Chỉ liệt kê tên/từ khoá, không giải thích: ý chính tối đa HALF và chỉ khi tên đó gắn đúng với ý; focus tối đa 1; expression 0.
+        - Chép lại câu hỏi, hoặc không có nội dung trả lời (chỉ có lời nhờ/mệnh lệnh): mọi ý NONE, focus 0, expression 0.
+
+        Ví dụ neo (câu "Vì sao quân dân nhà Trần đánh thắng quân Mông–Nguyên?", 3 ý: đoàn kết; lãnh đạo tài giỏi; cách đánh đúng):
+        - "Vì Trần Hưng Đạo rất giỏi và nhà Trần dùng kế vườn không nhà trống. Quân Nguyên thua ở sông Bạch Đằng nên phải rút về nước."
+          → NONE, FULL, FULL; focus 1 (câu thứ hai kể kết quả); expression 1; lỗi B2, B3.
+        - "Trần Hưng Đạo. Bạch Đằng." → NONE, HALF, NONE; focus 0; expression 0; lỗi C2, B3.
 
         Gán loại lỗi (errorCodes, có thể rỗng) theo danh sách:
         A1 nhầm nhân vật · A2 nhầm mốc thời gian · A3 nhầm sự kiện/địa danh · A4 hiểu sai nội dung ·
         B1 chọn chi tiết phụ thay ý chính · B2 nhầm nguyên nhân với diễn biến/kết quả · B3 nêu nguyên nhân chưa đủ (chỉ với câu hỏi nguyên nhân) · B4 sai trình tự ·
-        C1 chép nguyên văn bài đọc · C2 câu chưa hoàn chỉnh · C3 trả lời chưa đúng trọng tâm · C4 câu nói quá ngắn/ngắt quãng (chỉ câu nói) · OTHER khác.
+        C2 câu chưa hoàn chỉnh · C3 trả lời chưa đúng trọng tâm · C4 câu nói quá ngắn/ngắt quãng (chỉ câu nói) · OTHER khác.
 
         Lý do (reasons) viết bằng tiếng Việt, ngắn gọn (dưới 20 từ mỗi mục), giọng tích cực, mang tính xây dựng,
         không chê bai, không dùng từ mang tính chẩn đoán về học sinh. Ví dụ: "Có ý 2 và ý 3, còn thiếu ý 1".
@@ -49,7 +66,8 @@ public sealed class ClaudeAnswerGrader(AnthropicClient client, ILogger<ClaudeAns
 
     private static Dictionary<string, JsonElement> BuildSchema()
     {
-        var errorCodes = Enum.GetNames<ErrorCode>().Where(c => c is not ("D1" or "D2")).ToArray();
+        // D1/D2 do server gán; C1 (chép bài) do giáo viên gán tay — AI không được chọn.
+        var errorCodes = Enum.GetNames<ErrorCode>().Where(c => !GradingRules.TeacherOnlyCodes.Contains(c)).ToArray();
         return new Dictionary<string, JsonElement>
         {
             ["type"] = JsonSerializer.SerializeToElement("object"),
@@ -97,7 +115,8 @@ public sealed class ClaudeAnswerGrader(AnthropicClient client, ILogger<ClaudeAns
         var parameters = new MessageCreateParams
         {
             Model = Model,
-            MaxTokens = 2048,
+            // Các model hiện tại bật thinking thích ứng mặc định → để dư chỗ cho phần suy nghĩ + JSON.
+            MaxTokens = 8000,
             System = SystemPrompt,
             Messages = [new UserMessageParam { Content = BuildUserMessage(request) }],
             OutputConfig = new OutputConfig { Format = new JsonOutputFormat { Schema = Schema } },
@@ -107,6 +126,7 @@ public sealed class ClaudeAnswerGrader(AnthropicClient client, ILogger<ClaudeAns
         var json = string.Concat(response.Content.Select(b => b.Value).OfType<TextBlock>().Select(t => t.Text));
         if (string.IsNullOrWhiteSpace(json))
             throw new InvalidOperationException($"Claude không trả nội dung (stop_reason={response.StopReason}).");
+        var usage = new GraderUsage(response.Usage.InputTokens, response.Usage.OutputTokens);
 
         RawResult raw;
         try
@@ -117,12 +137,12 @@ public sealed class ClaudeAnswerGrader(AnthropicClient client, ILogger<ClaudeAns
         {
             log.LogWarning(ex, "Kết quả JSON của Claude không đọc được.");
             // Trả kết quả rỗng → GradingRules đánh dấu NEEDS_REVIEW (sai số ý chính).
-            return new GraderOutput([], -1, -1, [], new GradingNotes(null, null, null, "Kết quả AI không đọc được."));
+            return new GraderOutput([], -1, -1, [], new GradingNotes(null, null, null, "Kết quả AI không đọc được.")) { Usage = usage };
         }
 
         var levels = raw.KeyPoints.OrderBy(k => k.Index).Select(k => k.Level).ToList();
         return new GraderOutput(levels, raw.Focus, raw.Expression, raw.ErrorCodes,
-            new GradingNotes(raw.Reasons?.Content, raw.Reasons?.Focus, raw.Reasons?.Expression, null));
+            new GradingNotes(raw.Reasons?.Content, raw.Reasons?.Focus, raw.Reasons?.Expression, null)) { Usage = usage };
     }
 
     private static string BuildUserMessage(GradingRequest r)

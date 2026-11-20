@@ -101,7 +101,8 @@ var useRealAi = config.GetValue("Grading:UseRealAi", false);
 if (useRealAi && !string.IsNullOrWhiteSpace(anthropicKey))
 {
     builder.Services.AddSingleton(_ => new AnthropicClient { ApiKey = anthropicKey });
-    builder.Services.AddSingleton<IAnswerGrader, ClaudeAnswerGrader>();
+    builder.Services.AddSingleton<IAnswerGrader>(sp => new ClaudeAnswerGrader(
+        sp.GetRequiredService<AnthropicClient>(), sp.GetRequiredService<ILogger<ClaudeAnswerGrader>>(), config["Grading:Model"]));
 }
 else
 {

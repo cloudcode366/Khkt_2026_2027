@@ -1,0 +1,9 @@
+# Dockerfile.dockerignore: chỉ áp dụng cho tools/grading-eval/Dockerfile (BuildKit).
+**/bin/
+**/obj/
+**/TestResults/
+tests/
+data/
+.env
+**/*.md
+tools/seed-dump/

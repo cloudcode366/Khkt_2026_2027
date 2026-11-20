@@ -25,7 +25,13 @@ public sealed record GraderOutput(
     double Focus,
     double Expression,
     IReadOnlyList<ErrorCode> ErrorCodes,
-    GradingNotes Notes);
+    GradingNotes Notes)
+{
+    /// <summary>Số token vào/ra của lần gọi AI (null với bộ chấm Fake). Chỉ dùng để đo chi phí (công cụ K6), server không lưu.</summary>
+    public GraderUsage? Usage { get; init; }
+}
+
+public sealed record GraderUsage(long InputTokens, long OutputTokens);
 
 public interface IAnswerGrader
 {
