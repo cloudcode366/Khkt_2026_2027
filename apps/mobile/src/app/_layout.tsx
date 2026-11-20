@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { OnlineBadge } from '../components/ui';
+import { UpdateBanner } from '../components/UpdateBanner';
 import { startNetworkMonitor } from '../net/network';
 import { SessionProvider, useSession } from '../state/session';
 import { StudentDataProvider } from '../state/studentData';
@@ -48,6 +49,7 @@ export default function RootLayout() {
         <StudentDataProvider>
           <StatusBar style="dark" />
           <RootStack />
+          <UpdateBanner />
         </StudentDataProvider>
       </SessionProvider>
     </SafeAreaProvider>
