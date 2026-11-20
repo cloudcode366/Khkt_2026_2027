@@ -7,7 +7,8 @@
     "base": {
       "env": {
         "EXPO_PUBLIC_API_MODE": "http",
-        "EXPO_PUBLIC_API_URL": "https://api2627.khkt-pho-hoa-2026.io.vn"
+        "EXPO_PUBLIC_API_URL": "https://api2627.khkt-pho-hoa-2026.io.vn",
+        "ORG_GRADLE_PROJECT_kotlin.incremental": "false"
       },
       "channel": "base"
     },

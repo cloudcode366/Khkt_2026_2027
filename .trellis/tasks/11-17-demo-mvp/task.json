@@ -22,7 +22,10 @@
     "11-17-student-mobile-app",
     "11-17-teacher-web",
     "11-17-backend-api",
-    "11-20-connect-clients"
+    "11-20-connect-clients",
+    "11-20-k6-grading-eval",
+    "11-20-auth-hardening",
+    "11-20-weekly-adaptive"
   ],
   "parent": null,
   "relatedFiles": [],
