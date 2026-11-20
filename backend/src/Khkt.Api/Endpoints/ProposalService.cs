@@ -4,13 +4,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Khkt.Api.Endpoints;
 
-/// <summary>Body của ProposalAction (TS): { decision: 'ACCEPTED' } | { decision: 'EDITED', editedBody } | { decision: 'REJECTED', rejectReason? }.</summary>
-public sealed record DecisionRequest(ProposalDecision Decision, string? EditedBody, string? RejectReason);
+/// <summary>
+/// Body của ProposalAction (TS): { decision: 'ACCEPTED' } | { decision: 'EDITED', editedBody, editedPlan? } | { decision: 'REJECTED', rejectReason? }.
+/// <c>editedPlan</c> chỉ dùng cho kế hoạch tuần (WEEKLY_PLAN): số bài, bậc, cách hỗ trợ giáo viên chỉnh.
+/// </summary>
+public sealed record DecisionRequest(ProposalDecision Decision, string? EditedBody, string? RejectReason, EditedPlan? EditedPlan = null);
 
 public sealed class ProposalService(AppDbContext db, AccessService access, WeekClock clock)
 {
     /// <summary>Độ dài tối đa của nội dung giáo viên nhập (bản chỉnh sửa, lý do không áp dụng). Web dùng cùng giới hạn.</summary>
     public const int MaxTextLength = 2000;
+    /// <summary>Số bài tối đa của kế hoạch tuần giáo viên nhập. Web dùng cùng giới hạn.</summary>
+    public const int MaxPlanCount = 50;
 
     private static bool IsApproved(ProposalEntity p) => p.Decision is ProposalDecision.ACCEPTED or ProposalDecision.EDITED;
 
@@ -45,6 +50,13 @@ public sealed class ProposalService(AppDbContext db, AccessService access, WeekC
                 var edited = body.EditedBody?.Trim();
                 if (string.IsNullOrEmpty(edited)) throw ApiException.BadRequest("Nội dung chỉnh sửa không được để trống.");
                 if (edited.Length > MaxTextLength) throw ApiException.BadRequest($"Nội dung chỉnh sửa quá dài (tối đa {MaxTextLength} ký tự).");
+                if (body.EditedPlan is { } plan)
+                {
+                    if (p.Kind != ProposalKind.WEEKLY_PLAN) throw ApiException.BadRequest("Chỉ kế hoạch tuần mới chỉnh được số bài.");
+                    if (plan.Count is < 1 or > MaxPlanCount) throw ApiException.BadRequest($"Số bài phải từ 1 đến {MaxPlanCount}.");
+                    if (plan.Level is not (null or 1 or 2 or 3)) throw ApiException.BadRequest("Bậc độ khó phải là 1, 2 hoặc 3.");
+                    p.Data = (p.Data ?? new ProposalData()) with { Edited = plan };
+                }
                 p.EditedBody = edited;
                 break;
             case ProposalDecision.REJECTED:

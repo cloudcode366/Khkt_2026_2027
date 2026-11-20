@@ -1,6 +1,6 @@
 // Bản cài đặt http gọi backend ASP.NET Core (hợp đồng: backend/README.md).
 import type { Attempt, ClassRoom, Proposal, User } from '../../domain/types';
-import type { Api, ClassDashboard, ReviewItem, StudentDetail } from '../types';
+import type { Api, ClassDashboard, ReevaluateResult, ReviewItem, StudentDetail } from '../types';
 import { ApiError, createHttpClient, type HttpClientOptions } from './client';
 import { createRealtime } from './realtime';
 
@@ -60,6 +60,7 @@ export function createHttpApi(options: HttpClientOptions): Api {
       overrideStatus: (_actor, studentId, color, reason) =>
         http.noContent('PUT', `/api/students/${enc(studentId)}/status-override`, { color, reason }),
       clearOverride: (_actor, studentId) => http.noContent('DELETE', `/api/students/${enc(studentId)}/status-override`),
+      reevaluate: (_actor, classId) => http.json<ReevaluateResult>('POST', `/api/classes/${enc(classId)}/reevaluate`),
     },
 
     reviews: {

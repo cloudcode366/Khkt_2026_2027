@@ -97,6 +97,8 @@ public static class ApiEndpoints
             await svc.ListClassesAsync(await access.RequireUser(p, ct), ct));
         api.MapGet("/classes/{id}/dashboard", async (string id, ClaimsPrincipal p, AccessService access, ClassService svc, CancellationToken ct) =>
             await svc.GetDashboardAsync(await access.RequireUser(p, ct), id, ct));
+        api.MapPost("/classes/{id}/reevaluate", async (string id, ClaimsPrincipal p, AccessService access, ClassService svc, CancellationToken ct) =>
+            await svc.ReevaluateAsync(await access.RequireUser(p, ct), id, ct));
         api.MapGet("/classes/{id}/reviews", async (string id, ClaimsPrincipal p, AccessService access, ClassService svc, CancellationToken ct) =>
             await svc.ListPendingReviewsAsync(await access.RequireUser(p, ct), id, ct));
         api.MapGet("/classes/{id}/proposals", async (string id, ClaimsPrincipal p, AccessService access, ProposalService svc, CancellationToken ct) =>

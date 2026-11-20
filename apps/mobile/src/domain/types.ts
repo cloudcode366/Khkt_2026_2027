@@ -90,4 +90,17 @@ export interface ClassRoom { id: string; name: string; teacherId: string; studen
 
 export type ProposalKind = 'WEEKLY_PLAN' | 'SUPPORT_LEVEL' | 'AI_COMMENT' | 'GROUP_REVIEW' | 'MEET_STUDENT';
 export type ProposalDecision = 'PENDING' | 'ACCEPTED' | 'EDITED' | 'REJECTED';
-export interface Proposal { id: string; kind: ProposalKind; studentIds: string[]; title: string; body: string; createdAt: string; decision: ProposalDecision; rejectReason?: string; editedBody?: string }
+export interface Proposal {
+  id: string; kind: ProposalKind; studentIds: string[]; title: string; body: string; createdAt: string; decision: ProposalDecision; rejectReason?: string; editedBody?: string;
+  weekStart?: string;           // tuần áp dụng (đề xuất do hệ thống sinh)
+  data?: ProposalData;          // nội dung có cấu trúc (đề xuất do hệ thống sinh)
+}
+
+/** Cách hỗ trợ: chữ → hình ảnh → từ khoá → câu mẫu → nói. */
+export type SupportMode = 'TEXT' | 'IMAGE' | 'KEYWORD' | 'SAMPLE' | 'SPEECH';
+export interface EditedPlan { count: number; level?: Level; support?: SupportMode }
+export interface ProposalData {
+  skill?: SkillCode; count?: number; level?: Level; support?: SupportMode; score?: number;
+  errorCode?: ErrorCode; dueInDays?: number; repeatedFromLastWeek?: boolean;
+  edited?: EditedPlan;          // WEEKLY_PLAN: phần giáo viên chỉnh
+}

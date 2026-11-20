@@ -1,12 +1,15 @@
 // Interface của lớp api. UI chỉ gọi các interface này; bản mock nằm ở ./mock, bản http để sau.
+import type { ErrorCount } from '../domain/weekly';
 import type {
   Attempt,
   ClassRoom,
+  EditedPlan,
   ErrorCode,
   Proposal,
   Question,
   RubricScore,
   SkillCode,
+  SkillScores,
   StatusColor,
   StudentStatus,
   Trend,
@@ -27,6 +30,26 @@ export interface ClassDashboard {
   weekNumber: number;
   /** Đã xếp 🔴 → 🟡 → 🟢 → ⚪. */
   rows: DashboardRow[];
+  /** Số đề xuất chưa xử lý quá 3 ngày. Chỉ có với giáo viên (ban giám hiệu không thấy đề xuất chưa duyệt). */
+  overdueProposals?: number;
+}
+
+/** Kết quả nút "Đánh giá lại". */
+export interface ReevaluateResult {
+  dashboard: ClassDashboard;
+  /** Số học sinh được tính lại điểm tuần (điểm của dữ liệu mẫu không bị ghi đè). */
+  updatedStudents: number;
+  /** Số đề xuất mới (đề xuất đã có trong tuần không tạo lại). */
+  createdProposals: number;
+}
+
+export type { ErrorCount } from '../domain/weekly';
+
+/** Hồ sơ năng lực trong tuần: tính trực tiếp từ bài làm tuần hiện tại, chưa phải điểm tuần (màu không đổi theo). */
+export interface LiveWeekProfile {
+  weekStart: string;
+  scores: SkillScores;
+  attemptCount: number;
 }
 
 export interface AttemptView {
@@ -46,6 +69,10 @@ export interface StudentDetail {
   attempts: AttemptView[];
   /** Nhận xét AI đã được giáo viên duyệt (đồng ý hoặc chỉnh sửa). */
   approvedComments: Proposal[];
+  /** Bộ đếm lỗi tuần hiện tại (chỉ giáo viên / ban giám hiệu). */
+  errorCounts?: ErrorCount[];
+  /** Hồ sơ trong tuần, cập nhật ngay khi giáo viên sửa điểm. */
+  currentWeek?: LiveWeekProfile;
 }
 
 export interface ReviewItem extends AttemptView {
@@ -74,6 +101,8 @@ export interface ClassApi {
   /** Giáo viên đổi màu, bắt buộc có lý do. Giữ tới lần đánh giá lại tuần sau. */
   overrideStatus(actor: User, studentId: string, color: StatusColor, reason: string): Promise<void>;
   clearOverride(actor: User, studentId: string): Promise<void>;
+  /** Nút "Đánh giá lại" (chỉ giáo viên): tính điểm tuần hiện tại cho cả lớp, sinh đề xuất của tuần nếu chưa có. Không xoá màu GV đổi. */
+  reevaluate(actor: User, classId: string): Promise<ReevaluateResult>;
 }
 
 export interface ReviewApi {
@@ -87,7 +116,7 @@ export interface ReviewApi {
 
 export type ProposalAction =
   | { decision: 'ACCEPTED' }
-  | { decision: 'EDITED'; editedBody: string }
+  | { decision: 'EDITED'; editedBody: string; editedPlan?: EditedPlan }
   | { decision: 'REJECTED'; rejectReason?: string };
 
 export interface ProposalApi {

@@ -14,6 +14,7 @@ import type { StatusColor } from '../domain/types';
 import { useAsync } from '../hooks/useAsync';
 import { useAttemptGraded } from '../hooks/useAttemptGraded';
 import { formatWeekRange } from '../lib/format';
+import { WEEKLY_RULES } from '../domain/weekly';
 
 const COLORS: StatusColor[] = ['RED', 'YELLOW', 'GREEN', 'NO_DATA'];
 
@@ -22,6 +23,8 @@ export function DashboardPage() {
   const classId = user.classIds[0];
   const { data, error, loading, reload } = useAsync(() => api.classes.getDashboard(classId), [classId]);
   const [editing, setEditing] = useState<DashboardRow>();
+  const [reevaluating, setReevaluating] = useState(false);
+  const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string; created?: number }>();
   // Bài được chấm có thể đổi hồ sơ tuần đầu của học sinh → tải lại bảng.
   useAttemptGraded(reload);
 
@@ -30,18 +33,74 @@ export function DashboardPage() {
 
   const counts = COLORS.map((c) => ({ color: c, n: data.rows.filter((r) => effectiveColor(r.status) === c).length }));
   const canEdit = user.role === 'TEACHER';
+  const overdue = data.overdueProposals ?? 0;
+
+  async function reevaluate() {
+    setReevaluating(true);
+    setNotice(undefined);
+    try {
+      const r = await api.classes.reevaluate(user, classId);
+      setNotice({
+        kind: 'ok',
+        text:
+          `Đã đánh giá lại: tính lại điểm tuần cho ${r.updatedStudents} học sinh, ` +
+          (r.createdProposals > 0 ? `có ${r.createdProposals} đề xuất mới chờ cô duyệt.` : 'không có đề xuất mới.'),
+        created: r.createdProposals,
+      });
+      reload();
+    } catch (e) {
+      setNotice({ kind: 'error', text: e instanceof Error ? e.message : String(e) });
+    } finally {
+      setReevaluating(false);
+    }
+  }
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-semibold">
-          Lớp {data.classRoom.name} <span className="text-slate-400">·</span> {data.classRoom.studentIds.length} học
-          sinh <span className="text-slate-400">·</span> Tuần {data.weekNumber}
-        </h1>
-        <p className="text-sm text-slate-500">
-          {formatWeekRange(data.weekStart)} · Màu được tính lại mỗi tuần một lần, sau bài đánh giá lại hằng tuần.
-        </p>
+      <div className="flex flex-wrap items-start gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold">
+            Lớp {data.classRoom.name} <span className="text-slate-400">·</span> {data.classRoom.studentIds.length} học
+            sinh <span className="text-slate-400">·</span> Tuần {data.weekNumber}
+          </h1>
+          <p className="text-sm text-slate-500">
+            {formatWeekRange(data.weekStart)} · Màu được tính lại mỗi sáng thứ Hai
+            {canEdit ? ' hoặc khi cô bấm "Đánh giá lại".' : '.'}
+          </p>
+        </div>
+        {canEdit && (
+          <Button className="ml-auto" disabled={reevaluating} onClick={reevaluate}>
+            {reevaluating ? 'Đang đánh giá lại…' : 'Đánh giá lại'}
+          </Button>
+        )}
       </div>
+
+      {notice && (
+        <p
+          role="status"
+          className={`rounded-lg px-4 py-2 text-sm ${notice.kind === 'ok' ? 'bg-emerald-50 text-emerald-900' : 'bg-red-50 text-red-800'}`}
+        >
+          {notice.text}
+          {notice.kind === 'ok' && !!notice.created && (
+            <>
+              {' '}
+              <Link to="/de-xuat" className="font-medium underline">
+                Xem đề xuất
+              </Link>
+            </>
+          )}
+        </p>
+      )}
+
+      {canEdit && overdue > 0 && (
+        <p className="rounded-lg bg-amber-50 px-4 py-2 text-sm text-amber-900 ring-1 ring-inset ring-amber-200">
+          ⏰ Có {overdue} đề xuất chưa xử lý quá {WEEKLY_RULES.remindAfterDays} ngày. Hệ thống không tự áp dụng, kế hoạch cũ
+          vẫn được giữ.{' '}
+          <Link to="/de-xuat" className="font-medium underline">
+            Xem đề xuất
+          </Link>
+        </p>
+      )}
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {counts.map(({ color, n }) => (

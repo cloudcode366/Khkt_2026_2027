@@ -140,6 +140,23 @@ describe.skipIf(!URL_)('http api (backend thật)', () => {
     expect(await api.auth.getUser(gv.id)).toBeNull();
   }, 60000);
 
+  it('đánh giá lại tuần, bộ đếm lỗi, nhắc quá hạn; ban giám hiệu không bấm được', async () => {
+    const api = createHttpApi({ baseUrl: URL_! });
+    const gv = await api.auth.login('gv.lan', PASSWORD);
+    const r = await api.classes.reevaluate(gv, gv.classIds[0]);
+    expect(r.dashboard.rows.length).toBeGreaterThan(0);
+    expect(typeof r.dashboard.overdueProposals).toBe('number');
+    expect((await api.classes.reevaluate(gv, gv.classIds[0])).createdProposals).toBe(0);
+    const detail = await api.classes.getStudentDetail('hs-cuong');
+    expect(Array.isArray(detail.errorCounts)).toBe(true);
+    expect(detail.currentWeek?.scores).toBeDefined();
+
+    const bghApi = createHttpApi({ baseUrl: URL_! });
+    const bgh = await bghApi.auth.login('bgh.hung', PASSWORD);
+    await expect(bghApi.classes.reevaluate(bgh, bgh.classIds[0])).rejects.toMatchObject({ status: 403 });
+    expect((await bghApi.classes.getDashboard(bgh.classIds[0])).overdueProposals).toBeUndefined();
+  });
+
   it('token hỏng → 401 → báo hết phiên', async () => {
     const api = createHttpApi({
       baseUrl: URL_!,

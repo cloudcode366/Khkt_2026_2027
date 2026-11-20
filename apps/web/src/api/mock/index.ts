@@ -1,9 +1,12 @@
 // Bản cài đặt mock: dữ liệu giữ trong bộ nhớ (tải lại trang là về dữ liệu gốc).
 import { buildRubric, resultFromTotal } from '../../domain/rubric';
 import { compareStatus, computeStudentStatus, skillTrends, sortHistoryDesc } from '../../domain/status';
-import type { Proposal, StudentStatus, User } from '../../domain/types';
-import type { Api, AttemptView, ClassDashboard, ReviewItem, StudentDetail } from '../types';
-import { MIN_PASSWORD_LENGTH } from '../../domain/limits';
+import { weightedRatioScorer } from '../../domain/skillScorer';
+import type { Proposal, Question, StudentStatus, User } from '../../domain/types';
+import { WEEKLY_RULES, countErrors, inWeek } from '../../domain/weekly';
+import type { Api, AttemptView, ClassDashboard, ReevaluateResult, ReviewItem, StudentDetail } from '../types';
+import { MAX_PLAN_COUNT, MIN_PASSWORD_LENGTH } from '../../domain/limits';
+import { daysSince } from '../../lib/format';
 import * as seed from './seed';
 
 const LATENCY_MS = 150;
@@ -52,6 +55,9 @@ export function createMockApi(): Api {
   };
 
   const isApproved = (p: Proposal) => p.decision === 'ACCEPTED' || p.decision === 'EDITED';
+  const questionMap = () => Object.fromEntries(db.questions.map((q) => [q.id, q])) as Record<string, Question>;
+  const weekAttempts = (studentId: string) =>
+    db.attempts.filter((a) => a.studentId === studentId && inWeek(a.submittedAt, seed.CURRENT_WEEK));
 
   // Mật khẩu đã đổi trong phiên mock (mặc định ai cũng là DEFAULT_PASSWORD).
   const passwords = new Map<string, string>();
@@ -99,11 +105,22 @@ export function createMockApi(): Api {
         const rows = classRoom.studentIds
           .map((id) => ({ student: findUser(id), status: statusOf(id) }))
           .sort((a, b) => compareStatus(a.status, b.status));
+        const ids = new Set(classRoom.studentIds);
+        const isTeacher = db.users.find((u) => u.id === currentUserId)?.role === 'TEACHER';
         const result: ClassDashboard = {
           classRoom,
           weekStart: seed.CURRENT_WEEK,
           weekNumber: seed.WEEKS.indexOf(seed.CURRENT_WEEK) + 1,
           rows,
+          // Nhắc đề xuất quá hạn chỉ dành cho giáo viên.
+          overdueProposals: isTeacher
+            ? db.proposals.filter(
+                (p) =>
+                  p.decision === 'PENDING' &&
+                  p.studentIds.some((id) => ids.has(id)) &&
+                  daysSince(p.createdAt) >= WEEKLY_RULES.remindAfterDays,
+              ).length
+            : undefined,
         };
         return delay(result);
       },
@@ -126,6 +143,15 @@ export function createMockApi(): Api {
           approvedComments: db.proposals.filter(
             (p) => p.kind === 'AI_COMMENT' && isApproved(p) && p.studentIds.includes(studentId),
           ),
+          errorCounts: countErrors(weekAttempts(studentId), questionMap()),
+          currentWeek: (() => {
+            const graded = weekAttempts(studentId).filter((a) => a.result);
+            return {
+              weekStart: seed.CURRENT_WEEK,
+              scores: weightedRatioScorer.score(graded, questionMap()),
+              attemptCount: graded.length,
+            };
+          })(),
         };
         return delay(detail);
       },
@@ -139,6 +165,21 @@ export function createMockApi(): Api {
         assertTeacher(actor);
         delete db.overrides[studentId];
         return delay(undefined);
+      },
+      async reevaluate(actor, classId) {
+        assertTeacher(actor);
+        if (!actor.classIds.includes(classId)) throw new Error('Bạn không có quyền thực hiện thao tác này.');
+        // Bản mock không tính lại điểm tuần; chỉ thêm (một lần) vài đề xuất mẫu cố định như server sinh theo luật.
+        const now = new Date().toISOString();
+        const fresh = seed.REEVALUATE_PROPOSALS.filter((p) => !db.proposals.some((x) => x.id === p.id)).map((p) => ({
+          ...structuredClone(p),
+          createdAt: now,
+          weekStart: seed.CURRENT_WEEK,
+        }));
+        db.proposals.push(...fresh);
+        const dashboard = await this.getDashboard(classId);
+        const result: ReevaluateResult = { dashboard, updatedStudents: 0, createdProposals: fresh.length };
+        return delay(result);
       },
     },
 
@@ -171,7 +212,7 @@ export function createMockApi(): Api {
         a.result = resultFromTotal(checked.total);
         a.errorCodes = errorCodes;
         a.gradingStatus = 'TEACHER_EDITED';
-        // TODO(backend): tính lại hồ sơ năng lực và bộ đếm "3 lần cùng lỗi" sau khi GV sửa điểm.
+        // Bộ đếm lỗi và hồ sơ trong tuần tính lại từ bài làm mỗi lần mở chi tiết học sinh.
         return delay(a);
       },
       async getAudio() {
@@ -200,8 +241,16 @@ export function createMockApi(): Api {
         if (action.decision === 'EDITED' && !action.editedBody.trim()) {
           throw new Error('Nội dung chỉnh sửa không được để trống.');
         }
+        const plan = action.decision === 'EDITED' ? action.editedPlan : undefined;
+        if (plan) {
+          if (p.kind !== 'WEEKLY_PLAN') throw new Error('Chỉ kế hoạch tuần mới chỉnh được số bài.');
+          if (!Number.isInteger(plan.count) || plan.count < 1 || plan.count > MAX_PLAN_COUNT) {
+            throw new Error(`Số bài phải từ 1 đến ${MAX_PLAN_COUNT}.`);
+          }
+        }
         p.decision = action.decision;
         if (action.decision === 'EDITED') p.editedBody = action.editedBody.trim();
+        if (plan) p.data = { ...p.data, edited: plan };
         if (action.decision === 'REJECTED') p.rejectReason = action.rejectReason?.trim() || undefined;
         return delay(p);
       },

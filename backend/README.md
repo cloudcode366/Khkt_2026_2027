@@ -7,7 +7,8 @@ backend/
   Khkt.sln
   src/Khkt.Api/
     Program.cs              cấu hình DI, JWT, CORS, SignalR, chọn bộ chấm thật/Fake
-    Domain/                 kiểu dữ liệu (khớp TS), Rubric, StatusRules (xếp màu), SkillScorer (ALS tạm), ObjectiveGrading
+    Domain/                 kiểu dữ liệu (khớp TS), Rubric, StatusRules (xếp màu), SkillScorer (ALS tạm), ObjectiveGrading,
+                            Weekly.cs (điểm tuần, bộ đếm lỗi, luật sinh đề xuất — hàm thuần)
     Data/                   EF Core (Postgres; InMemory khi test), Migrations/
     Endpoints/              REST API (ApiEndpoints.cs) + service nghiệp vụ
     Grading/                hàng đợi chấm nền, Claude/OpenAI và bản Fake
@@ -24,7 +25,7 @@ Cần .NET SDK 10.
 
 ```bash
 cd backend
-dotnet test                                   # 76 test, không gọi mạng ngoài
+dotnet test                                   # 89 test, không gọi mạng ngoài
 cd src/Khkt.Api
 dotnet run                                    # http://localhost:5047, DB trong bộ nhớ + dữ liệu demo
 ```
@@ -70,6 +71,15 @@ Container `khkt2627-api` + `khkt2627-db` (Postgres riêng), volume `khkt2627-pgd
 | `Audio__Root` | Thư mục lưu ghi âm (Docker: `/data/audio`) |
 | `Auth__MaxFailedLogins`, `Auth__LockoutMinutes` | Sai mật khẩu liên tiếp bao nhiêu lần thì khoá tài khoản bao lâu (mặc định 5 lần / 5 phút) |
 | `Auth__IpLoginsPerMinute` | Số lượt đăng nhập tối đa mỗi phút từ một IP (mặc định 60; rộng vì cả lớp chung IP mạng trường) |
+| `Weekly__JobEnabled` | Bật job chốt điểm tuần sáng thứ Hai (mặc định `true`) |
+| `Weekly__CheckInterval` | Chu kỳ job kiểm tra (mặc định `00:15:00`) |
+| `Weekly__BaselineOnFirstRun` | Lần đầu job chạy cho một lớp chỉ ghi mốc tuần trước, không chốt/không sinh đề xuất (mặc định `true`) |
+| `Weekly__SameErrorThreshold` | "Cùng lỗi N lần trong tuần, cùng kỹ năng" (mặc định 3) |
+| `Weekly__DefaultAssigned` | Số bài được giao khi chưa có kế hoạch tuần nào được duyệt (mặc định 10) |
+| `Weekly__ReminderDays` | Nhắc đề xuất chưa xử lý quá N ngày (mặc định 3) |
+| `Weekly__WeakBelow`, `Weekly__MediumBelow` | Ngưỡng điểm kỹ năng cho kế hoạch tuần / mức hỗ trợ nhiều (mặc định 50 / 70) |
+| `Weekly__PlanCountWeak`, `…Medium`, `…Strong` | Số bài của kế hoạch tuần theo điểm kỹ năng yếu nhất (mặc định 8 / 6 / 5, bậc 1 / 2 / 3) |
+| `Weekly__GroupMinStudents`, `Weekly__GroupMinRatio`, `Weekly__GroupDueDays` | Bài ôn nhóm: cùng mã lỗi ở ≥ 3 em **và** ≥ 20% sĩ số, hạn 3 ngày |
 
 ## API
 
@@ -114,17 +124,29 @@ Quy tắc nhận bài:
 | Method | Đường dẫn | Ghi chú | Ai |
 |---|---|---|---|
 | GET | `/api/classes` | → `ClassRoom[]` của người dùng | GV, BGH |
-| GET | `/api/classes/{id}/dashboard` | → `ClassDashboard { classRoom, weekStart, weekNumber, rows: [{ student, status }] }`, đã xếp 🔴→🟡→🟢→⚪ | GV, BGH của lớp |
-| GET | `/api/students/{id}/detail` | → `StudentDetail` | GV, BGH của lớp |
+| GET | `/api/classes/{id}/dashboard` | → `ClassDashboard { classRoom, weekStart, weekNumber, rows: [{ student, status }], overdueProposals? }`, đã xếp 🔴→🟡→🟢→⚪. `overdueProposals` = số đề xuất PENDING tạo quá 3 ngày (chỉ GV; BGH không có trường này) | GV, BGH của lớp |
+| POST | `/api/classes/{id}/reevaluate` | Nút "Đánh giá lại": tính điểm tuần hiện tại cho cả lớp (nguồn `MANUAL`), sinh đề xuất của tuần nếu chưa có. Không xoá màu GV đổi → `{ dashboard, updatedStudents, createdProposals }` | GV của lớp |
+| GET | `/api/students/{id}/detail` | → `StudentDetail` + mở rộng `errorCounts: [{ skill, errorCode, count, reached, support }]` (bộ đếm lỗi tuần hiện tại) và `currentWeek: { weekStart, scores, attemptCount }` (hồ sơ trong tuần, tính trực tiếp từ bài làm). `assigned`/`completed` là số thật (K17) | GV, BGH của lớp |
 | PUT | `/api/students/{id}/status-override` | `{ color, reason }` (lý do bắt buộc, ≤ 500 ký tự) → 204. Giữ tới hết tuần | GV của lớp |
 | DELETE | `/api/students/{id}/status-override` | → 204 | GV của lớp |
 | GET | `/api/classes/{id}/reviews` | → `ReviewItem[]` (bài GRADED / NEEDS_REVIEW chưa xem, NEEDS_REVIEW lên đầu, cũ trước) | GV |
 | PUT | `/api/attempts/{id}/review` | `{ rubric: { content, focus, expression }, errorCodes }` → `Attempt` (`TEACHER_EDITED`, tổng tự tính lại). 400 nếu focus ∉ {0,1,2} hoặc expression ∉ {0,0.5,1} | GV của lớp |
 | GET | `/api/attempts/{id}/audio` | Nghe ghi âm (hỗ trợ Range). 404 khi đã quá 30 ngày | GV/BGH của lớp, chính học sinh |
-| GET | `/api/classes/{id}/proposals` | → `Proposal[]`; BGH chỉ nhận ACCEPTED/EDITED | GV, BGH |
-| POST | `/api/proposals/{id}/decision` | `{ decision: "ACCEPTED" }` \| `{ decision: "EDITED", editedBody }` \| `{ decision: "REJECTED", rejectReason? }` → `Proposal`. `editedBody`/`rejectReason` ≤ 2.000 ký tự (vượt → 400). 409 nếu không còn PENDING | GV |
+| GET | `/api/classes/{id}/proposals` | → `Proposal[]` (mở rộng `weekStart?`, `data?` với đề xuất do hệ thống sinh); BGH chỉ nhận ACCEPTED/EDITED | GV, BGH |
+| POST | `/api/proposals/{id}/decision` | `{ decision: "ACCEPTED" }` \| `{ decision: "EDITED", editedBody, editedPlan? }` \| `{ decision: "REJECTED", rejectReason? }` → `Proposal`. `editedBody`/`rejectReason` ≤ 2.000 ký tự (vượt → 400). `editedPlan: { count (1–50), level? (1–3), support? }` chỉ cho WEEKLY_PLAN, lưu vào `data.edited`. 409 nếu không còn PENDING | GV |
 
 `Attempt` trả cho giáo viên có thêm trường mở rộng `gradingNotes?: { content?, focus?, expression?, summary? }` (lý do ngắn của AI). Client TS bỏ qua được.
+
+## Đánh giá tuần, bộ đếm lỗi, đề xuất theo luật
+
+Thiết kế: `.trellis/tasks/11-20-weekly-adaptive/design.md`. Mọi ngưỡng ở cấu hình `Weekly:*`.
+
+- **Điểm tuần W** = ALS tạm trên các bài có kết quả nộp trong tuần W (thứ Hai 00:00 → Chủ nhật 23:59 giờ VN). Kỹ năng không có bài nào trong tuần lấy điểm tuần gần nhất trước đó. Lưu kèm `assigned`/`completed` của tuần để màu không đổi sau từng bài.
+- **Nguồn điểm tuần**: `SEED` (dữ liệu demo — **không bao giờ bị ghi đè**), `PLACEMENT` (bài đầu vào), `MANUAL` (nút đánh giá lại), `WEEKLY` (job chốt, không bị ghi đè). Job ghi đè `MANUAL`/`PLACEMENT` của tuần được chốt.
+- **Job chốt tuần** (`WeeklyCloseService`, 15 phút/lần): nếu lớp chưa chốt tuần trước (bảng `weekly_closes`) → ghi điểm `WEEKLY`, sinh đề xuất cho tuần mới (số liệu tuần vừa chốt), **xoá màu GV đổi** của các tuần đã qua, ghi mốc. Lần đầu chạy cho một lớp chỉ ghi mốc (không sinh hàng loạt đề xuất ngay khi triển khai giữa tuần). Theo `WeekClock` nên tôn trọng `Demo:CurrentWeek`.
+- **Bộ đếm lỗi**: đếm `(kỹ năng của câu, mã lỗi)` trên bài trong tuần, bỏ `OTHER`, dùng mã lỗi hiện tại (đã gồm sửa của GV). `reached` khi ≥ 3; `support` theo thang `TEXT → IMAGE → KEYWORD → SAMPLE → SPEECH` (bậc = min(số lần / 3, 4)). Chỉ GV/BGH thấy.
+- **Đề xuất** (không dùng AI, `Data` lưu dạng có cấu trúc): `WEEKLY_PLAN` mỗi em có điểm (kỹ năng thấp nhất; < 50 → 8 bài bậc 1, < 70 → 6 bài bậc 2, còn lại 5 bài bậc 3); `SUPPORT_LEVEL` khi kỹ năng thấp nhất < 50 (ghi chú "Đã đề xuất tuần trước, giáo viên chưa áp dụng." nếu tuần trước bị REJECTED cùng kỹ năng); `GROUP_REVIEW` khi cùng mã lỗi ở ≥ 3 em và ≥ 20% sĩ số; `MEET_STUDENT` khi màu hiệu lực 🔴 hai tuần liền. Chống trùng theo (loại, học sinh, tuần); bài ôn nhóm theo (mã lỗi, tuần). Đề xuất seed cũ không có `weekStart` thì coi là tuần chứa `createdAt`.
+- **Số bài được giao (K17)** = `count` (hoặc `data.edited.count`) của kế hoạch tuần đã duyệt mới nhất có tuần ≤ tuần đang xét, không có thì `Weekly:DefaultAssigned`; +1 cho mỗi bài ôn nhóm đã duyệt của tuần. **Đã làm** = số câu hỏi khác nhau nộp trong tuần. Tuần có số liệu seed giữ số được giao của seed.
 
 ## SignalR
 

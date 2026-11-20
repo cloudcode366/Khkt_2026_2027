@@ -18,6 +18,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<StatusOverrideEntity> StatusOverrides => Set<StatusOverrideEntity>();
     public DbSet<ProposalEntity> Proposals => Set<ProposalEntity>();
     public DbSet<GradingCacheEntity> GradingCache => Set<GradingCacheEntity>();
+    public DbSet<WeeklyCloseEntity> WeeklyCloses => Set<WeeklyCloseEntity>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -84,6 +85,13 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             e.Property(x => x.Kind).HasConversion<string>();
             e.Property(x => x.Decision).HasConversion<string>();
             e.Property(x => x.StudentIds).HasJson();
+            e.Property(x => x.Data).HasJson();
+            e.Ignore(x => x.EffectiveWeek);
+        });
+        b.Entity<WeeklyCloseEntity>(e =>
+        {
+            e.ToTable("weekly_closes");
+            e.HasKey(x => new { x.ClassId, x.WeekStart });
         });
         b.Entity<GradingCacheEntity>(e =>
         {

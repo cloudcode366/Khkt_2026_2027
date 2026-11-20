@@ -64,6 +64,28 @@ public sealed class WeekClock(TimeProvider time, IConfiguration config)
         return d.AddDays(-offset).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
     }
 
+    /// <summary>Tuần (thứ Hai) cách tuần <paramref name="weekStart"/> n tuần (n âm = lùi lại).</summary>
+    public static string AddWeeks(string weekStart, int n) =>
+        ParseWeek(weekStart).AddDays(7 * n).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+
+    private static DateOnly ParseWeek(string weekStart) => DateOnly.ParseExact(weekStart, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+
+    /// <summary>Khoảng UTC [thứ Hai 00:00, thứ Hai tuần sau 00:00) giờ VN của tuần.</summary>
+    public static (DateTimeOffset Start, DateTimeOffset End) WeekRangeUtc(string weekStart)
+    {
+        var d = ParseWeek(weekStart);
+        var local = new DateTime(d.Year, d.Month, d.Day, 0, 0, 0, DateTimeKind.Unspecified);
+        var start = new DateTimeOffset(local, Vn.GetUtcOffset(local)).ToUniversalTime();
+        return (start, start.AddDays(7));
+    }
+
+    /// <summary>Tuần (thứ Hai, giờ VN) chứa thời điểm <paramref name="instant"/>.</summary>
+    public static string WeekOf(DateTimeOffset instant) =>
+        WeekStartOf(DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(instant, Vn).DateTime));
+
+    /// <summary>"16/11" — ngày thứ Hai của tuần, dùng trong câu chữ đề xuất.</summary>
+    public static string ShortDate(string weekStart) => ParseWeek(weekStart).ToString("dd/MM", CultureInfo.InvariantCulture);
+
     /// <summary>07:00 giờ VN của ngày cách hôm nay n ngày (dùng cho seed đề xuất).</summary>
     public DateTimeOffset DaysAgoAt7(int n)
     {

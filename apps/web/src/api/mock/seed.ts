@@ -481,3 +481,25 @@ export const PROPOSALS: Proposal[] = [
       'Em Huy tiến bộ đều ở cả 6 kỹ năng, nổi bật là Sắp xếp sự kiện. Em nên luyện thêm phần trả lời bằng lời nói cho tự tin hơn.',
   },
 ];
+
+/** Đề xuất mẫu bản mock thêm khi giáo viên bấm "Đánh giá lại" (server sinh thật theo luật). */
+export const REEVALUATE_PROPOSALS: Omit<Proposal, 'createdAt'>[] = [
+  {
+    id: 'prop-re-1',
+    kind: 'WEEKLY_PLAN',
+    studentIds: ['hs-khanh'],
+    title: 'Kế hoạch học tập tuần 16/11 cho em Bùi Ngọc Khánh',
+    body: 'Tuần này, em Khánh tập trung kỹ năng Sắp xếp sự kiện: 8 bài, độ khó bậc 1, hỗ trợ bằng lời gợi ý. Lý do: đây là kỹ năng em có điểm thấp nhất (43/100); tuần này em làm đúng 0/1 bài ở kỹ năng này và mắc lỗi B4 (sai trình tự) 1 lần.',
+    decision: 'PENDING',
+    data: { skill: 'SX', count: 8, level: 1, support: 'TEXT', score: 43 },
+  },
+  {
+    id: 'prop-re-2',
+    kind: 'SUPPORT_LEVEL',
+    studentIds: ['hs-cuong'],
+    title: 'Đưa em Lê Văn Cường về mức hỗ trợ nhiều – Xác định ý chính',
+    body: 'Em Cường có điểm năng lực 40/100 ở kỹ năng Xác định ý chính. Đề xuất đưa em về bậc 1, hỗ trợ bằng lời gợi ý, trong 1 tuần để em lấy lại tự tin.',
+    decision: 'PENDING',
+    data: { skill: 'YC', level: 1, support: 'TEXT', score: 40 },
+  },
+];

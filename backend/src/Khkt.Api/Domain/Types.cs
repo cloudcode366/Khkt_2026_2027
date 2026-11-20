@@ -29,6 +29,9 @@ public enum ProposalKind { WEEKLY_PLAN, SUPPORT_LEVEL, AI_COMMENT, GROUP_REVIEW,
 
 public enum ProposalDecision { PENDING, ACCEPTED, EDITED, REJECTED }
 
+/// <summary>Cách hỗ trợ theo thang đã chốt: chữ → hình ảnh → từ khoá → câu mẫu → nói (docs/de-xuat-loai-loi.md).</summary>
+public enum SupportMode { TEXT, IMAGE, KEYWORD, SAMPLE, SPEECH }
+
 public static class Skills
 {
     public static readonly SkillCode[] All = [SkillCode.NB, SkillCode.YC, SkillCode.NN, SkillCode.SX, SkillCode.DD, SkillCode.LN];
@@ -144,4 +147,34 @@ public sealed record ProposalDto
     public required ProposalDecision Decision { get; init; }
     public string? RejectReason { get; init; }
     public string? EditedBody { get; init; }
+
+    // ---- Trường MỞ RỘNG (task 11-20-weekly-adaptive). Đề xuất của seed cũ không có. ----
+    /// <summary>Tuần áp dụng (thứ Hai, yyyy-MM-dd).</summary>
+    public string? WeekStart { get; init; }
+    /// <summary>Thông tin có cấu trúc của đề xuất do hệ thống sinh theo luật.</summary>
+    public ProposalData? Data { get; init; }
 }
+
+/// <summary>Nội dung có cấu trúc của đề xuất. Trường nào không dùng cho loại đề xuất đó thì null.</summary>
+public sealed record ProposalData
+{
+    /// <summary>WEEKLY_PLAN / SUPPORT_LEVEL: kỹ năng cần tập trung.</summary>
+    public SkillCode? Skill { get; init; }
+    /// <summary>WEEKLY_PLAN: số bài trong tuần.</summary>
+    public int? Count { get; init; }
+    /// <summary>WEEKLY_PLAN / SUPPORT_LEVEL: bậc độ khó 1–3.</summary>
+    public int? Level { get; init; }
+    public SupportMode? Support { get; init; }
+    /// <summary>Điểm năng lực của kỹ năng lúc đề xuất.</summary>
+    public int? Score { get; init; }
+    /// <summary>GROUP_REVIEW: mã lỗi chung của nhóm.</summary>
+    public ErrorCode? ErrorCode { get; init; }
+    /// <summary>GROUP_REVIEW: hạn nộp (số ngày).</summary>
+    public int? DueInDays { get; init; }
+    /// <summary>SUPPORT_LEVEL: tuần trước đã đề xuất cùng kỹ năng nhưng giáo viên không áp dụng.</summary>
+    public bool? RepeatedFromLastWeek { get; init; }
+    /// <summary>WEEKLY_PLAN: phần giáo viên chỉnh khi bấm [Chỉnh sửa].</summary>
+    public EditedPlan? Edited { get; init; }
+}
+
+public sealed record EditedPlan(int Count, int? Level = null, SupportMode? Support = null);

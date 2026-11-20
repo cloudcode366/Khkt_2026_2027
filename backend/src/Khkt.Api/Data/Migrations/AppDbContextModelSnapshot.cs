@@ -186,6 +186,9 @@ namespace Khkt.Api.Data.Migrations
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("Data")
+                        .HasColumnType("text");
+
                     b.Property<DateTimeOffset?>("DecidedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -212,6 +215,9 @@ namespace Khkt.Api.Data.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("WeekStart")
                         .HasColumnType("text");
 
                     b.HasKey("Id");
@@ -323,6 +329,28 @@ namespace Khkt.Api.Data.Migrations
                     b.ToTable("week_progress", (string)null);
                 });
 
+            modelBuilder.Entity("Khkt.Api.Data.WeeklyCloseEntity", b =>
+                {
+                    b.Property<string>("ClassId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("WeekStart")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("Baseline")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset>("ClosedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("ProposalsCreated")
+                        .HasColumnType("integer");
+
+                    b.HasKey("ClassId", "WeekStart");
+
+                    b.ToTable("weekly_closes", (string)null);
+                });
+
             modelBuilder.Entity("Khkt.Api.Data.WeeklySnapshotEntity", b =>
                 {
                     b.Property<string>("StudentId")
@@ -331,8 +359,14 @@ namespace Khkt.Api.Data.Migrations
                     b.Property<string>("WeekStart")
                         .HasColumnType("text");
 
+                    b.Property<int?>("Assigned")
+                        .HasColumnType("integer");
+
                     b.Property<double?>("Average")
                         .HasColumnType("double precision");
+
+                    b.Property<int?>("Completed")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Scores")
                         .IsRequired()

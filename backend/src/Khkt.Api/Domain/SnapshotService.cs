@@ -8,7 +8,7 @@ namespace Khkt.Api.Domain;
 /// - Học sinh CHƯA có điểm tuần nào: khi làm bài đánh giá đầu vào, server tạo điểm tuần hiện tại từ các bài đã có kết quả
 ///   (nguồn PLACEMENT) và tính lại mỗi khi có thêm bài được chấm / giáo viên sửa điểm trong tuần đó.
 /// - Điểm tuần đã chốt (SEED, các tuần trước) không bị ghi đè, để màu không nhảy sau từng bài (quy tắc mục 3).
-/// TODO(K4, sau demo): job tính điểm tuần mới mỗi sáng thứ Hai và nút "đánh giá lại" của giáo viên.
+/// Điểm tuần chốt mỗi sáng thứ Hai (WEEKLY) và nút "Đánh giá lại" (MANUAL): xem Endpoints/WeeklyService.cs.
 /// </summary>
 public sealed class SnapshotService(AppDbContext db, ISkillScorer scorer, WeekClock clock)
 {

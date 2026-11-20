@@ -44,6 +44,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         builder.UseSetting("ANTHROPIC_API_KEY", "");
         builder.UseSetting("OPENAI_API_KEY", "");
         builder.UseSetting("Auth:IpLoginsPerMinute", "1000");
+        builder.UseSetting("Weekly:JobEnabled", "false"); // test gọi WeeklyService trực tiếp
         foreach (var (k, v) in Settings) builder.UseSetting(k, v);
         if (Time is not null) builder.ConfigureServices(s => s.AddSingleton(Time));
     }

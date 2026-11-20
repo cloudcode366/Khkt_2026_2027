@@ -1,4 +1,4 @@
-import type { ErrorCode, ProposalKind, SkillCode, StatusColor } from './types';
+import type { ErrorCode, ProposalKind, SkillCode, StatusColor, SupportMode } from './types';
 
 export const SKILL_CODES: SkillCode[] = ['NB', 'YC', 'NN', 'SX', 'DD', 'LN'];
 
@@ -44,3 +44,14 @@ export const PROPOSAL_KIND_LABELS: Record<ProposalKind, string> = {
   GROUP_REVIEW: 'Giao bài ôn cho nhóm',
   MEET_STUDENT: 'Gặp riêng học sinh',
 };
+
+/** Cách hỗ trợ theo thang đã chốt (docs/de-xuat-loai-loi.md). */
+export const SUPPORT_LABELS: Record<SupportMode, string> = {
+  TEXT: 'Lời gợi ý',
+  IMAGE: 'Hình ảnh',
+  KEYWORD: 'Từ khoá',
+  SAMPLE: 'Câu mẫu',
+  SPEECH: 'Lời nói',
+};
+
+export const SUPPORT_MODES = Object.keys(SUPPORT_LABELS) as SupportMode[];

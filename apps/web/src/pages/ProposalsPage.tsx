@@ -4,14 +4,24 @@ import { api } from '../api';
 import type { ProposalAction } from '../api/types';
 import { useCurrentUser } from '../auth/authContext';
 import { Button, Card, ErrorBox, Loading } from '../components/ui';
-import { PROPOSAL_KIND_LABELS } from '../domain/labels';
-import { MAX_PROPOSAL_TEXT_LENGTH } from '../domain/limits';
-import type { Proposal, ProposalDecision, User } from '../domain/types';
+import { PROPOSAL_KIND_LABELS, SUPPORT_LABELS, SUPPORT_MODES } from '../domain/labels';
+import { MAX_PLAN_COUNT, MAX_PROPOSAL_TEXT_LENGTH } from '../domain/limits';
+import { WEEKLY_RULES } from '../domain/weekly';
+import {
+  SKILL_LABELS,
+  type EditedPlan,
+  type Level,
+  type Proposal,
+  type ProposalData,
+  type ProposalDecision,
+  type SupportMode,
+  type User,
+} from '../domain/types';
 import { useAsync } from '../hooks/useAsync';
 import { daysSince, formatDateTime } from '../lib/format';
 
 /** Đề xuất chưa xử lý quá số ngày này thì nhắc giáo viên (đã chốt: 3 ngày). */
-const REMIND_AFTER_DAYS = 3;
+const REMIND_AFTER_DAYS = WEEKLY_RULES.remindAfterDays;
 const QUICK_REJECT_REASONS = ['Tôi sẽ dạy trực tiếp trên lớp', 'Em đang ốm/nghỉ học', 'Đề xuất chưa hợp lý'];
 
 const DECISION_VIEW: Record<Exclude<ProposalDecision, 'PENDING'>, { label: string; cls: string }> = {
@@ -95,6 +105,18 @@ function ProposalCard({
   const [rejectReason, setRejectReason] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
+  // Kế hoạch tuần: giáo viên chỉnh số bài / bậc / cách hỗ trợ (lưu vào data.edited).
+  const isPlan = p.kind === 'WEEKLY_PLAN';
+  const basePlan = p.data?.edited ?? p.data;
+  const [planCount, setPlanCount] = useState(basePlan?.count ? String(basePlan.count) : '');
+  const [planLevel, setPlanLevel] = useState<Level | ''>(basePlan?.level ?? '');
+  const [planSupport, setPlanSupport] = useState<SupportMode | ''>(basePlan?.support ?? '');
+  const count = Number(planCount);
+  const planValid = planCount.trim() === '' || (Number.isInteger(count) && count >= 1 && count <= MAX_PLAN_COUNT);
+  const editedPlan: EditedPlan | undefined =
+    isPlan && planCount.trim() !== '' && planValid
+      ? { count, level: planLevel || undefined, support: planSupport || undefined }
+      : undefined;
 
   const isPending = p.decision === 'PENDING';
   const canAct = isPending && actor.role === 'TEACHER';
@@ -141,8 +163,59 @@ function ProposalCard({
         ))}
       </p>
 
+      {mode !== 'edit' && isPlan && p.data && <PlanSummary data={p.data} />}
+
       {mode === 'edit' ? (
         <>
+          {isPlan && (
+            <div className="mt-3 flex flex-wrap items-end gap-3 rounded-lg bg-slate-50 p-3 text-sm">
+              <label className="block">
+                Số bài
+                <input
+                  type="number"
+                  min={1}
+                  max={MAX_PLAN_COUNT}
+                  className={`mt-1 block w-20 rounded-lg border px-2 py-1 ${planValid ? 'border-slate-300' : 'border-red-500'}`}
+                  value={planCount}
+                  onChange={(e) => setPlanCount(e.target.value)}
+                />
+              </label>
+              <label className="block">
+                Bậc độ khó
+                <select
+                  className="mt-1 block rounded-lg border border-slate-300 px-2 py-1"
+                  value={planLevel}
+                  onChange={(e) => setPlanLevel(e.target.value ? (Number(e.target.value) as Level) : '')}
+                >
+                  <option value="">Giữ nguyên</option>
+                  {[1, 2, 3].map((l) => (
+                    <option key={l} value={l}>
+                      Bậc {l}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block">
+                Cách hỗ trợ
+                <select
+                  className="mt-1 block rounded-lg border border-slate-300 px-2 py-1"
+                  value={planSupport}
+                  onChange={(e) => setPlanSupport(e.target.value as SupportMode | '')}
+                >
+                  <option value="">Giữ nguyên</option>
+                  {SUPPORT_MODES.map((m) => (
+                    <option key={m} value={m}>
+                      {SUPPORT_LABELS[m]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {!planValid && <p className="w-full text-xs text-red-700">Số bài phải từ 1 đến {MAX_PLAN_COUNT}.</p>}
+              <p className="w-full text-xs text-slate-500">
+                Số bài này được tính là "số bài được giao" của em trong tuần. Nhớ sửa cả câu chữ bên dưới cho khớp.
+              </p>
+            </div>
+          )}
           <textarea
             className="mt-3 w-full rounded-lg border border-slate-300 p-3 text-sm"
             rows={4}
@@ -214,7 +287,10 @@ function ProposalCard({
           )}
           {mode === 'edit' && (
             <>
-              <Button disabled={busy || !editedBody.trim()} onClick={() => decide({ decision: 'EDITED', editedBody })}>
+              <Button
+                disabled={busy || !editedBody.trim() || !planValid}
+                onClick={() => decide({ decision: 'EDITED', editedBody, ...(editedPlan ? { editedPlan } : {}) })}
+              >
                 Lưu bản chỉnh sửa
               </Button>
               <Button variant="secondary" onClick={() => setMode('view')}>
@@ -235,5 +311,26 @@ function ProposalCard({
         </div>
       )}
     </Card>
+  );
+}
+
+/** Tóm tắt kế hoạch tuần (bản AI đề xuất, và bản giáo viên chỉnh nếu có). */
+function PlanSummary({ data }: { data: ProposalData }) {
+  const describe = (d: { count?: number; level?: Level; support?: SupportMode }) =>
+    [d.count && `${d.count} bài`, d.level && `bậc ${d.level}`, d.support && SUPPORT_LABELS[d.support]].filter(Boolean).join(' · ');
+  const original = describe(data);
+  if (!original) return null;
+  return (
+    <p className="mt-2 flex flex-wrap gap-2 text-xs">
+      <span className="rounded bg-sky-50 px-2 py-0.5 text-sky-900">
+        {data.skill && `${SKILL_LABELS[data.skill]}: `}
+        {original}
+      </span>
+      {data.edited && (
+        <span className="rounded bg-emerald-50 px-2 py-0.5 text-emerald-900">
+          Cô đã chỉnh: {describe({ ...data, ...data.edited })}
+        </span>
+      )}
+    </p>
   );
 }

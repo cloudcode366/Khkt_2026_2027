@@ -102,6 +102,10 @@ public static class SnapshotSource
     public const string Seed = "SEED";
     /// <summary>Tạo từ bài đánh giá đầu vào (tính lại mỗi khi có bài mới được chấm, trong tuần đầu).</summary>
     public const string Placement = "PLACEMENT";
+    /// <summary>Job chốt điểm tuần (sáng thứ Hai). Không bị ghi đè nữa.</summary>
+    public const string Weekly = "WEEKLY";
+    /// <summary>Giáo viên bấm "Đánh giá lại" (tuần hiện tại). Bị job chốt tuần ghi đè.</summary>
+    public const string Manual = "MANUAL";
 }
 
 public sealed class WeeklySnapshotEntity
@@ -112,6 +116,12 @@ public sealed class WeeklySnapshotEntity
     public Dictionary<SkillCode, int?> Scores { get; set; } = [];
     public double? Average { get; set; }
     public string Source { get; set; } = SnapshotSource.Seed;
+    /// <summary>
+    /// Số bài được giao / đã làm của tuần tại lúc ghi điểm (K17). Màu đọc từ đây nên không đổi sau từng bài.
+    /// null (dữ liệu seed, điểm đầu vào) → dùng bảng week_progress nếu có.
+    /// </summary>
+    public int? Assigned { get; set; }
+    public int? Completed { get; set; }
 
     public WeeklySnapshotDto ToDto() => new(StudentId, WeekStart, Skills.All.ToDictionary(s => s, s => Scores.GetValueOrDefault(s)), Average);
 }
@@ -148,13 +158,32 @@ public sealed class ProposalEntity
     public string? EditedBody { get; set; }
     public string? DecidedBy { get; set; }
     public DateTimeOffset? DecidedAt { get; set; }
+    /// <summary>Tuần áp dụng (thứ Hai). null với đề xuất của seed cũ → coi là tuần chứa CreatedAt.</summary>
+    public string? WeekStart { get; set; }
+    /// <summary>Nội dung có cấu trúc (JSON). null với đề xuất của seed cũ.</summary>
+    public ProposalData? Data { get; set; }
+
+    /// <summary>Tuần của đề xuất dùng để chống trùng / tính kế hoạch hiệu lực.</summary>
+    public string EffectiveWeek => WeekStart ?? WeekClock.WeekOf(CreatedAt);
 
     public ProposalDto ToDto() => new()
     {
         Id = Id, Kind = Kind, StudentIds = [.. StudentIds], Title = Title, Body = Body,
         CreatedAt = CreatedAt.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'"),
         Decision = Decision, RejectReason = RejectReason, EditedBody = EditedBody,
+        WeekStart = WeekStart, Data = Data,
     };
+}
+
+/// <summary>Mốc đã chốt điểm tuần của một lớp (job chạy idempotent theo bảng này).</summary>
+public sealed class WeeklyCloseEntity
+{
+    public required string ClassId { get; set; }
+    public required string WeekStart { get; set; }
+    public DateTimeOffset ClosedAt { get; set; }
+    /// <summary>true = chỉ ghi mốc lần đầu (không chốt điểm, không sinh đề xuất).</summary>
+    public bool Baseline { get; set; }
+    public int ProposalsCreated { get; set; }
 }
 
 /// <summary>K6: kết quả chấm theo hash (câu hỏi + câu trả lời) để chấm lại cùng bài ra cùng điểm.</summary>

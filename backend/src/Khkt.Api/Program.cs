@@ -87,6 +87,9 @@ builder.Services.AddScoped<SnapshotService>();
 builder.Services.AddScoped<AttemptService>();
 builder.Services.AddScoped<ClassService>();
 builder.Services.AddScoped<ProposalService>();
+builder.Services.AddScoped<WeeklyService>();
+builder.Services.Configure<WeeklyOptions>(config.GetSection("Weekly"));
+if (config.GetValue("Weekly:JobEnabled", true)) builder.Services.AddHostedService<WeeklyCloseService>();
 builder.Services.AddScoped<DemoSeeder>();
 
 // ---------------- Chấm nền (K16) ----------------

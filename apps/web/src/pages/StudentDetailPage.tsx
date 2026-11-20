@@ -5,9 +5,11 @@ import { ErrorTags } from '../components/ErrorTags';
 import { StatusBadge } from '../components/StatusBadge';
 import { TrendArrow } from '../components/TrendArrow';
 import { Card, ErrorBox, Loading } from '../components/ui';
-import { SKILL_CODES, STATUS_LABELS } from '../domain/labels';
+import { ERROR_LABELS, SKILL_CODES, STATUS_LABELS, SUPPORT_LABELS } from '../domain/labels';
 import { RESULT_LABELS } from '../domain/rubric';
 import { STATUS_RULES, effectiveColor, effectiveReason } from '../domain/status';
+import { WEEKLY_RULES } from '../domain/weekly';
+import type { StudentDetail } from '../api/types';
 import { SKILL_LABELS, type Attempt, type GradingStatus, type QuestionType } from '../domain/types';
 import { useAsync } from '../hooks/useAsync';
 import { formatDate, formatDateTime, formatScore } from '../lib/format';
@@ -159,6 +161,11 @@ export function StudentDetailPage() {
         </Card>
       </div>
 
+      <div className="grid gap-5 lg:grid-cols-2">
+        <ErrorCounterCard detail={data} />
+        <LiveWeekCard detail={data} />
+      </div>
+
       {data.approvedComments.length > 0 && (
         <Card>
           <h2 className="mb-2 font-semibold">Nhận xét đã duyệt</h2>
@@ -212,5 +219,84 @@ export function StudentDetailPage() {
         )}
       </Card>
     </div>
+  );
+}
+
+/** Bộ đếm "cùng một lỗi 3 lần trong tuần, cùng kỹ năng" (chỉ giáo viên / ban giám hiệu thấy). */
+function ErrorCounterCard({ detail }: { detail: StudentDetail }) {
+  const counts = detail.errorCounts ?? [];
+  const threshold = WEEKLY_RULES.sameErrorThreshold;
+  return (
+    <Card>
+      <h2 className="font-semibold">Lỗi lặp lại tuần này</h2>
+      <p className="mb-3 text-xs text-slate-500">
+        Cùng một lỗi {threshold} lần trong tuần, cùng kỹ năng thì nên đổi cách hỗ trợ. Số lần tự tính lại khi cô sửa loại lỗi.
+      </p>
+      {counts.length === 0 ? (
+        <p className="text-sm text-slate-500">Tuần này em chưa mắc lỗi nào.</p>
+      ) : (
+        <table className="w-full text-left text-sm">
+          <thead className="text-xs text-slate-500">
+            <tr>
+              <th className="py-1 font-normal">Kỹ năng</th>
+              <th className="py-1 font-normal">Loại lỗi</th>
+              <th className="py-1 text-right font-normal">Số lần</th>
+              <th className="py-1 pl-3 font-normal">Cách hỗ trợ gợi ý</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {counts.map((c) => (
+              <tr key={`${c.skill}-${c.errorCode}`} className={c.reached ? 'bg-amber-50' : ''}>
+                <td className="py-1.5">{SKILL_LABELS[c.skill]}</td>
+                <td className="py-1.5">
+                  <b>{c.errorCode}</b> · {ERROR_LABELS[c.errorCode]}
+                </td>
+                <td className={`py-1.5 text-right tabular-nums ${c.reached ? 'font-semibold text-amber-900' : ''}`}>
+                  {c.count}/{threshold}
+                </td>
+                <td className="py-1.5 pl-3">
+                  {c.reached ? (
+                    <span className="font-medium text-amber-900">{SUPPORT_LABELS[c.support]}</span>
+                  ) : (
+                    <span className="text-slate-400">–</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </Card>
+  );
+}
+
+/** Hồ sơ trong tuần: tính ngay từ bài làm tuần này (đổi khi cô sửa điểm). Màu chỉ đổi khi chốt tuần / đánh giá lại. */
+function LiveWeekCard({ detail }: { detail: StudentDetail }) {
+  const live = detail.currentWeek;
+  if (!live) return null;
+  return (
+    <Card>
+      <h2 className="font-semibold">Hồ sơ trong tuần (tạm tính)</h2>
+      <p className="mb-3 text-xs text-slate-500">
+        Tính từ {live.attemptCount} bài đã có điểm tuần {formatDate(live.weekStart)}, cập nhật ngay khi cô sửa điểm. Màu
+        chỉ đổi khi chốt tuần (sáng thứ Hai) hoặc khi bấm "Đánh giá lại".
+      </p>
+      {live.attemptCount === 0 ? (
+        <p className="text-sm text-slate-500">Tuần này em chưa có bài nào được chấm.</p>
+      ) : (
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+          {SKILL_CODES.map((code) => {
+            const v = live.scores[code];
+            const weak = v !== null && v < STATUS_RULES.weakSkillBelow;
+            return (
+              <li key={code} className="flex justify-between gap-2">
+                <span className="text-slate-600">{SKILL_LABELS[code]}</span>
+                <span className={`tabular-nums font-semibold ${weak ? 'text-red-700' : ''}`}>{v ?? '–'}</span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Card>
   );
 }

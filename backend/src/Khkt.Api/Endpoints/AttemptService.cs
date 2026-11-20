@@ -224,7 +224,7 @@ public sealed class AttemptService(
         a.ReviewedAt = clock.Now;
         await db.SaveChangesAsync(ct);
 
-        // TODO(sau demo): tính lại bộ đếm "3 lần cùng lỗi" khi có tính năng đổi cách hỗ trợ.
+        // Bộ đếm "3 lần cùng lỗi" và hồ sơ trong tuần tính trực tiếp từ bài làm nên tự đúng sau khi sửa (WeeklyService).
         await snapshots.RefreshPlacementSnapshotAsync(a.StudentId, ct);
         await GradingProcessor.NotifyAsync(db, notifier, a, ct);
         return a.ToDto(true);

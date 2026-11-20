@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { effectiveColor } from '../../domain/status';
 import { createMockApi } from './index';
-import { CLASS_ID, PRINCIPAL, TEACHER } from './seed';
+import { CLASS_ID, DEFAULT_PASSWORD, PRINCIPAL, TEACHER } from './seed';
 
 describe('mock api + dữ liệu mẫu', () => {
   it('5 học sinh mẫu ra đúng màu, điểm TB và lý do như bảng ví dụ', async () => {
@@ -62,5 +62,44 @@ describe('mock api + dữ liệu mẫu', () => {
     expect(rejected).toMatchObject({ decision: 'REJECTED', rejectReason: undefined });
     expect((await api.proposals.list(PRINCIPAL, CLASS_ID)).some((x) => x.id === p.id)).toBe(false);
     await expect(api.proposals.decide(TEACHER, p.id, { decision: 'ACCEPTED' })).rejects.toThrow();
+  });
+
+  it('đánh giá lại: chỉ giáo viên, đề xuất mẫu không tạo trùng; nhắc quá hạn chỉ giáo viên thấy', async () => {
+    const api = createMockApi();
+    await expect(api.classes.reevaluate(PRINCIPAL, CLASS_ID)).rejects.toThrow();
+    await api.auth.login(TEACHER.username, DEFAULT_PASSWORD);
+    const r = await api.classes.reevaluate(TEACHER, CLASS_ID);
+    expect(r.createdProposals).toBe(2);
+    expect(r.dashboard.overdueProposals).toBe(1); // prop-1 tạo 5 ngày trước
+    expect((await api.classes.reevaluate(TEACHER, CLASS_ID)).createdProposals).toBe(0);
+    await api.auth.login(PRINCIPAL.username, DEFAULT_PASSWORD);
+    expect((await api.classes.getDashboard(CLASS_ID)).overdueProposals).toBeUndefined();
+  });
+
+  it('chỉnh sửa kế hoạch tuần lưu số bài; đề xuất khác không nhận số bài', async () => {
+    const api = createMockApi();
+    await api.classes.reevaluate(TEACHER, CLASS_ID);
+    const list = await api.proposals.list(TEACHER, CLASS_ID);
+    const plan = list.find((p) => p.id === 'prop-re-1')!;
+    const support = list.find((p) => p.id === 'prop-re-2')!;
+    await expect(
+      api.proposals.decide(TEACHER, plan.id, { decision: 'EDITED', editedBody: 'x', editedPlan: { count: 0 } }),
+    ).rejects.toThrow();
+    await expect(
+      api.proposals.decide(TEACHER, support.id, { decision: 'EDITED', editedBody: 'x', editedPlan: { count: 3 } }),
+    ).rejects.toThrow();
+    const saved = await api.proposals.decide(TEACHER, plan.id, {
+      decision: 'EDITED',
+      editedBody: 'Tuần này em Khánh làm 5 bài.',
+      editedPlan: { count: 5, level: 2, support: 'IMAGE' },
+    });
+    expect(saved.data).toMatchObject({ count: 8, edited: { count: 5, level: 2, support: 'IMAGE' } });
+  });
+
+  it('chi tiết học sinh có bộ đếm lỗi và hồ sơ trong tuần', async () => {
+    const api = createMockApi();
+    const d = await api.classes.getStudentDetail('hs-cuong');
+    expect(d.errorCounts?.length).toBeGreaterThan(0);
+    expect(d.currentWeek?.attemptCount).toBeGreaterThan(0);
   });
 });
