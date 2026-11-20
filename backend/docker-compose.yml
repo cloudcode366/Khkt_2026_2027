@@ -33,8 +33,29 @@ services:
       traefik.enable: "true"
       traefik.docker.network: ${TRAEFIK_NETWORK:-traefik}
       traefik.http.routers.khkt2627-api.rule: Host(`${API_DOMAIN:-api.khkt2627.invalid}`)
-      traefik.http.routers.khkt2627-api.entrypoints: ${TRAEFIK_ENTRYPOINT:-web}
+      traefik.http.routers.khkt2627-api.entrypoints: ${TRAEFIK_ENTRYPOINT:-websecure}
+      traefik.http.routers.khkt2627-api.tls.certresolver: ${TRAEFIK_CERTRESOLVER:-letsencrypt}
       traefik.http.services.khkt2627-api.loadbalancer.server.port: "8080"
+
+  # Web giáo viên (nginx phục vụ bản build Vite). Địa chỉ API gắn lúc build (WEB_API_URL).
+  web:
+    build:
+      context: ../apps/web
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${WEB_API_URL:-https://api.khkt2627.invalid}
+    image: khkt2627-web:latest
+    container_name: khkt2627-web
+    restart: unless-stopped
+    networks:
+      - proxy
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${TRAEFIK_NETWORK:-traefik}
+      traefik.http.routers.khkt2627-web.rule: Host(`${WEB_DOMAIN:-gv.khkt2627.invalid}`)
+      traefik.http.routers.khkt2627-web.entrypoints: ${TRAEFIK_ENTRYPOINT:-websecure}
+      traefik.http.routers.khkt2627-web.tls.certresolver: ${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      traefik.http.services.khkt2627-web.loadbalancer.server.port: "80"
 
   db:
     image: postgres:17-alpine
