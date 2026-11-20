@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 using Khkt.Api.Audio;
 using Khkt.Api.Data;
 using Khkt.Api.Domain;
@@ -230,6 +231,137 @@ public class StudentFlowTests : IDisposable
         Assert.Equal(0, await AudioRetentionService.PurgeAsync(db, storage, DateTimeOffset.UtcNow.AddDays(29), CancellationToken.None));
         Assert.Equal(2, await AudioRetentionService.PurgeAsync(db, storage, DateTimeOffset.UtcNow.AddDays(31), CancellationToken.None));
         Assert.Equal(HttpStatusCode.NotFound, (await teacher.GetAsync("/api/attempts/hoa-s-1/audio")).StatusCode);
+    }
+
+    [Fact]
+    public async Task StudentPayloads_NeverContainErrorCodes()
+    {
+        var (student, studentAuth) = await factory.LoginAsync("hoa.040513");
+        var pushed = new TaskCompletionSource<JsonElement>(TaskCreationOptions.RunContinuationsAsynchronously);
+        await using var hub = Connect(studentAuth.Token);
+        hub.On<JsonElement>(GradingHub.GradingUpdated, e => pushed.TrySetResult(e));
+        await hub.StartAsync();
+
+        // MCQ chọn sai → server lưu mã lỗi A1, nhưng không được gửi cho học sinh.
+        var batch = new
+        {
+            attempts = new[]
+            {
+                Attempt("hoa-ec-mcq", "hs-hoa", "nb-1", new { optionId = "b" }),
+                Attempt("hoa-ec-w", "hs-hoa", "write-1", new { text = "Vì quân giặc mạnh." }),
+                Attempt("hoa-ec-s", "hs-hoa", "speak-1", new { audioUri = "file:///local/c.m4a" }),
+            },
+        };
+        var batchJson = await (await student.PostAsJsonAsync("/api/attempts/batch", batch)).Content.ReadAsStringAsync();
+        Assert.DoesNotContain("errorCodes", batchJson, StringComparison.OrdinalIgnoreCase);
+
+        using var form = new MultipartFormDataContent { { new ByteArrayContent(new byte[4096]), "file", "answer.m4a" } };
+        var upload = await student.PostAsync("/api/attempts/hoa-ec-s/audio", form);
+        upload.EnsureSuccessStatusCode();
+        Assert.DoesNotContain("errorCodes", await upload.Content.ReadAsStringAsync(), StringComparison.OrdinalIgnoreCase);
+
+        var evt = await pushed.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.False(evt.TryGetProperty("errorCodes", out _));
+        Assert.True(evt.TryGetProperty("gradingStatus", out _));
+
+        await WaitForUpdates(student, "hoa-ec-mcq,hoa-ec-w,hoa-ec-s", 3);
+        var polled = await student.GetStringAsync("/api/attempts/grading-updates?ids=hoa-ec-mcq,hoa-ec-w,hoa-ec-s");
+        Assert.Contains("hoa-ec-mcq", polled);
+        Assert.DoesNotContain("errorCodes", polled, StringComparison.OrdinalIgnoreCase);
+
+        // Giáo viên vẫn thấy mã lỗi.
+        var (teacher, _) = await factory.LoginAsync("gv.lan");
+        var detail = await teacher.GetStringAsync("/api/students/hs-hoa/detail");
+        Assert.Contains("\"errorCodes\":[\"A1\"]", detail);
+    }
+
+    [Fact]
+    public async Task SpeakWithoutAudio_TimesOutToNeedsReview_AndLateFileIsStillGraded()
+    {
+        var (student, studentAuth) = await factory.LoginAsync("hoa.040513");
+        var (teacher, teacherAuth) = await factory.LoginAsync("gv.lan");
+        var studentEvents = new List<GradingUpdateDto>();
+        var teacherEvents = new List<AttemptGradedEvent>();
+        await using var studentHub = Connect(studentAuth.Token);
+        await using var teacherHub = Connect(teacherAuth.Token);
+        studentHub.On<GradingUpdateDto>(GradingHub.GradingUpdated, u => { lock (studentEvents) studentEvents.Add(u); });
+        teacherHub.On<AttemptGradedEvent>(GradingHub.AttemptGraded, e => { lock (teacherEvents) teacherEvents.Add(e); });
+        await studentHub.StartAsync();
+        await teacherHub.StartAsync();
+
+        string[] speakIds = ["hoa-wait-1", "hoa-wait-2"];
+        foreach (var id in speakIds)
+            (await student.PostAsJsonAsync("/api/attempts", Attempt(id, "hs-hoa", "speak-1", new { audioUri = "file:///local/x.m4a" }))).EnsureSuccessStatusCode();
+        // Câu viết đang chờ chấm không bị job này đụng tới.
+        const string text = "Nhà Trần thắng vì cả nước đoàn kết, quyết tâm đánh giặc. Trần Hưng Đạo lãnh đạo tài giỏi.";
+        (await student.PostAsJsonAsync("/api/attempts", Attempt("hoa-wait-w", "hs-hoa", "write-1", new { text }))).EnsureSuccessStatusCode();
+        await WaitForUpdates(student, "hoa-wait-w", 1);
+
+        var timeout = TimeSpan.FromHours(1);
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var notifier = scope.ServiceProvider.GetRequiredService<IGradingNotifier>();
+
+            // Chưa quá hạn → giữ nguyên PENDING.
+            Assert.Equal(0, await AudioWaitService.ExpireAsync(db, notifier, DateTimeOffset.UtcNow.AddMinutes(30), timeout, CancellationToken.None));
+            var waiting = await db.Attempts.AsNoTracking().Where(a => speakIds.Contains(a.Id)).ToListAsync();
+            Assert.All(waiting, a => Assert.Equal(GradingStatus.PENDING, a.GradingStatus));
+
+            // Quá hạn → NEEDS_REVIEW + ghi chú cho giáo viên.
+            Assert.Equal(2, await AudioWaitService.ExpireAsync(db, notifier, DateTimeOffset.UtcNow.AddHours(2), timeout, CancellationToken.None));
+            var expired = await db.Attempts.AsNoTracking().SingleAsync(a => a.Id == "hoa-wait-1");
+            Assert.Equal(GradingStatus.NEEDS_REVIEW, expired.GradingStatus);
+            Assert.Equal(AudioWaitService.MissingAudioNote, expired.GradingNotes?.Summary);
+        }
+
+        await WaitUntil(() =>
+        {
+            lock (studentEvents)
+                lock (teacherEvents)
+                    return studentEvents.Count(u => speakIds.Contains(u.Id) && u.GradingStatus == GradingStatus.NEEDS_REVIEW) == 2
+                        && teacherEvents.Count(e => speakIds.Contains(e.AttemptId) && e.GradingStatus == GradingStatus.NEEDS_REVIEW) == 2;
+        });
+
+        var reviews = await teacher.GetFromJsonAsync<List<ReviewItem>>("/api/classes/class-7a/reviews", ApiFactory.Json);
+        Assert.Contains(reviews!, r => r.Attempt.Id == "hoa-wait-1" && r.Attempt.GradingNotes?.Summary == AudioWaitService.MissingAudioNote);
+        // Chưa có file → GV nhận 404 (web hiện "Không có file ghi âm").
+        Assert.Equal(HttpStatusCode.NotFound, (await teacher.GetAsync("/api/attempts/hoa-wait-1/audio")).StatusCode);
+
+        // Giáo viên đã chấm bài 2 → file tới muộn bị bỏ qua, giữ điểm giáo viên.
+        (await teacher.PutAsJsonAsync("/api/attempts/hoa-wait-2/review",
+            new { rubric = new { content = 3, focus = 1, expression = 0.5 }, errorCodes = Array.Empty<string>() })).EnsureSuccessStatusCode();
+
+        // File bài 1 tới muộn → được chấm lại bình thường.
+        await Upload(student, "hoa-wait-1", new byte[4096]);
+        await Upload(student, "hoa-wait-2", new byte[4096]);
+        for (var i = 0; ; i++)
+        {
+            var list = await student.GetFromJsonAsync<List<GradingUpdateDto>>("/api/attempts/grading-updates?ids=hoa-wait-1", ApiFactory.Json);
+            if (list!.SingleOrDefault()?.GradingStatus == GradingStatus.GRADED) break;
+            if (i > 100) throw new TimeoutException("Bài nói gửi file muộn chưa được chấm.");
+            await Task.Delay(100);
+        }
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var late = await db.Attempts.AsNoTracking().SingleAsync(a => a.Id == "hoa-wait-1");
+            Assert.NotNull(late.AudioPath);
+            Assert.NotEqual(AudioWaitService.MissingAudioNote, late.GradingNotes?.Summary);
+            var edited = await db.Attempts.AsNoTracking().SingleAsync(a => a.Id == "hoa-wait-2");
+            Assert.Equal(GradingStatus.TEACHER_EDITED, edited.GradingStatus);
+            Assert.Null(edited.AudioPath);
+        }
+    }
+
+    private static async Task WaitUntil(Func<bool> condition)
+    {
+        for (var i = 0; i < 100; i++)
+        {
+            if (condition()) return;
+            await Task.Delay(100);
+        }
+        throw new TimeoutException("Không nhận được sự kiện SignalR mong đợi.");
     }
 
     private static async Task Upload(HttpClient client, string attemptId, byte[] bytes)

@@ -24,7 +24,7 @@ Cần .NET SDK 10.
 
 ```bash
 cd backend
-dotnet test                                   # 44 test, không gọi mạng ngoài
+dotnet test                                   # 46 test, không gọi mạng ngoài
 cd src/Khkt.Api
 dotnet run                                    # http://localhost:5047, DB trong bộ nhớ + dữ liệu demo
 ```
@@ -65,6 +65,8 @@ Container `khkt2627-api` + `khkt2627-db` (Postgres riêng), volume `khkt2627-pgd
 | `Grading__UseRealAi` (`USE_REAL_AI`) | Mặc định `false` = luôn dùng bản Fake. `true` + có khoá = gọi AI thật (tốn tiền) |
 | `Grading__MaxTries`, `Grading__RetryDelayMs` | Số lần thử chấm khi lỗi mạng/API trước khi chuyển `NEEDS_REVIEW` |
 | `Grading__MinTranscriptWords`, `Grading__MinTranscriptConfidence` | Ngưỡng K8: bản chuyển giọng nói ngắn / kém tin cậy → không chấm |
+| `Grading__AudioWaitTimeout` | Thời gian chờ file ghi âm của bài SPEAK (mặc định `01:00:00`). Quá hạn → `NEEDS_REVIEW` |
+| `Grading__AudioWaitCheckInterval`, `Grading__AudioWaitEnabled` | Chu kỳ quét (mặc định `00:05:00`) / bật-tắt job chờ ghi âm |
 | `Audio__Root` | Thư mục lưu ghi âm (Docker: `/data/audio`) |
 
 ## API
@@ -87,14 +89,15 @@ Mọi endpoint (trừ `/health`, `/api/auth/login`) cần header `Authorization:
 | GET | `/api/assessments/placement` | → `Assessment { id, title, questions: Question[] }` (đủ đáp án để app chấm offline) |
 | POST | `/api/attempts` | Body `Attempt` → `{ id, status: "ACCEPTED"\|"DUPLICATE", gradingStatus }`. 400 nếu bị từ chối |
 | POST | `/api/attempts/batch` | `{ attempts: Attempt[] }` (≤ 200) → `{ results: [{ id, status: "ACCEPTED"\|"DUPLICATE"\|"REJECTED", gradingStatus?, error? }] }` |
-| POST | `/api/attempts/{id}/audio` | multipart, field `file` (m4a/mp3/wav/webm/aac/ogg/3gp/caf, ≤ 15 MB). Gửi **sau** khi đã gửi attempt SPEAK. Gửi lại thì bỏ qua |
+| POST | `/api/attempts/{id}/audio` | multipart, field `file` (m4a/mp3/wav/webm/aac/ogg/3gp/caf, ≤ 15 MB). Gửi **sau** khi đã gửi attempt SPEAK → `{ id, gradingStatus }`. Gửi lại thì bỏ qua |
 | GET | `/api/attempts/grading-updates?ids=a,b,c` | → `GradingUpdate[]` (chỉ bài đã có kết quả). Đường dự phòng khi mất SignalR |
 | GET | `/api/students/{id}/snapshots/latest` | → `WeeklySnapshot` hoặc `null` |
 
 Quy tắc nhận bài:
+- **Không bao giờ gửi `errorCodes` cho học sinh** (batch, upload ghi âm, `grading-updates`, SignalR). Chỉ endpoint giáo viên/BGH có mã lỗi.
 - **Idempotent theo `attempt.id`**: gửi lại → `DUPLICATE`, không tạo bản mới, không đổi dữ liệu. `studentId` phải là người đang đăng nhập.
 - Server **chấm lại MCQ/ORDER** bằng cùng quy tắc với app (D1, D2, mã lỗi đáp án), lưu `gradingStatus: LOCAL`.
-- WRITE bỏ trống / SPEAK không có ghi âm → D1, 0 điểm, `LOCAL`. WRITE có chữ → `PENDING`, vào hàng đợi chấm ngay. SPEAK → `PENDING`, chấm khi file ghi âm tới. `audioUri` từ máy bị bỏ, thay bằng `/api/attempts/{id}/audio`.
+- WRITE bỏ trống / SPEAK không có ghi âm → D1, 0 điểm, `LOCAL`. WRITE có chữ → `PENDING`, vào hàng đợi chấm ngay. SPEAK → `PENDING`, chấm khi file ghi âm tới. Quá `Grading:AudioWaitTimeout` (tính từ lúc server nhận bài) mà file chưa tới → `NEEDS_REVIEW` với ghi chú "Không nhận được file ghi âm", phát `gradingUpdated`/`attemptGraded`. File tới muộn khi giáo viên chưa sửa điểm → vẫn nhận và chấm lại. `audioUri` từ máy bị bỏ, thay bằng `/api/attempts/{id}/audio`.
 - Học sinh chưa có điểm tuần nào (ví dụ Hoa): mỗi khi có bài được chấm, server tính hồ sơ năng lực tuần hiện tại bằng ALS tạm. Điểm tuần đã có không bị ghi đè (màu chỉ đổi theo tuần).
 
 ### Giáo viên / Ban giám hiệu (`apps/web/src/api/types.ts`)
@@ -121,7 +124,7 @@ Quy tắc nhận bài:
 
 | Sự kiện | Ai nhận | Payload |
 |---|---|---|
-| `gradingUpdated` | Học sinh chủ bài (theo user id) | `GradingUpdate { id, rubric?, result?, errorCodes, gradingStatus }` — khi chấm xong (GRADED / NEEDS_REVIEW) và khi GV sửa điểm (TEACHER_EDITED) |
+| `gradingUpdated` | Học sinh chủ bài (theo user id) | `GradingUpdate { id, rubric?, result?, gradingStatus }` (không có `errorCodes`: mã lỗi chỉ giáo viên thấy) — khi chấm xong (GRADED / NEEDS_REVIEW) và khi GV sửa điểm (TEACHER_EDITED) |
 | `attemptGraded` | GV/BGH của lớp (nhóm `class:{classId}`, tự vào khi kết nối) | `{ attemptId, studentId, questionId, gradingStatus }` — để làm mới mục "Cần xem lại" |
 
 Ví dụ (`@microsoft/signalr`):

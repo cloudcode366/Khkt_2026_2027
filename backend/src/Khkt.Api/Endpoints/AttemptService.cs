@@ -130,15 +130,21 @@ public sealed class AttemptService(
         return e;
     }
 
-    /// <summary>Nhận file ghi âm (bản học sinh đã chọn) cho một bài SPEAK đã gửi, rồi đưa vào hàng đợi chấm.</summary>
-    public async Task<AttemptDto> SaveAudioAsync(UserEntity student, string attemptId, IFormFile file, CancellationToken ct)
+    /// <summary>
+    /// Nhận file ghi âm (bản học sinh đã chọn) cho một bài SPEAK đã gửi, rồi đưa vào hàng đợi chấm.
+    /// File tới muộn sau khi bài đã bị chuyển NEEDS_REVIEW vì quá hạn chờ (<see cref="AudioWaitService"/>) và giáo viên
+    /// chưa sửa điểm → vẫn nhận và chấm lại bình thường. Trả về kết quả gọn, không có mã lỗi (payload học sinh).
+    /// </summary>
+    public async Task<AudioUploadResult> SaveAudioAsync(UserEntity student, string attemptId, IFormFile file, CancellationToken ct)
     {
         AccessService.RequireRole(student, Role.STUDENT);
         var attempt = await db.Attempts.FirstOrDefaultAsync(a => a.Id == attemptId, ct) ?? throw ApiException.NotFound("Không tìm thấy bài làm.");
         if (attempt.StudentId != student.Id) throw ApiException.Forbidden();
         var q = (await db.Questions.AsNoTracking().FirstAsync(x => x.Id == attempt.QuestionId, ct)).Data;
         if (q.Type != QuestionType.SPEAK) throw ApiException.BadRequest("Chỉ câu trả lời bằng lời nói mới có ghi âm.");
-        if (attempt.AudioPath is not null || attempt.GradingStatus != GradingStatus.PENDING) return attempt.ToDto(false); // gửi lại: bỏ qua
+        var lateAfterTimeout = AudioWaitService.IsWaitingTimedOut(attempt);
+        if (attempt.AudioPath is not null || (attempt.GradingStatus != GradingStatus.PENDING && !lateAfterTimeout))
+            return new AudioUploadResult(attempt.Id, attempt.GradingStatus); // gửi lại / giáo viên đã chấm: bỏ qua
 
         if (file.Length == 0) throw ApiException.BadRequest("File ghi âm trống.");
         if (file.Length > AudioStorage.MaxBytes) throw ApiException.BadRequest("File ghi âm quá lớn (tối đa 15 MB).");
@@ -149,9 +155,15 @@ public sealed class AttemptService(
             attempt.AudioPath = await audio.SaveAsync(attempt.Id, ext, stream, clock.Now, ct);
         attempt.AudioSavedAt = clock.Now;
         attempt.Answer = attempt.Answer with { AudioUri = $"/api/attempts/{Uri.EscapeDataString(attempt.Id)}/audio" };
+        if (lateAfterTimeout)
+        {
+            attempt.GradingStatus = GradingStatus.PENDING;
+            attempt.GradingNotes = null;
+            attempt.GradingTries = 0;
+        }
         await db.SaveChangesAsync(ct);
         await queue.EnqueueAsync(attempt.Id, ct);
-        return attempt.ToDto(false);
+        return new AudioUploadResult(attempt.Id, attempt.GradingStatus);
     }
 
     public async Task<List<GradingUpdateDto>> GetGradingUpdatesAsync(UserEntity student, IReadOnlyCollection<string> ids, CancellationToken ct)
@@ -161,7 +173,7 @@ public sealed class AttemptService(
         var list = await db.Attempts.AsNoTracking()
             .Where(a => ids.Contains(a.Id) && a.StudentId == student.Id && a.GradingStatus != GradingStatus.PENDING)
             .ToListAsync(ct);
-        return list.Select(a => new GradingUpdateDto(a.Id, a.Rubric, a.Result, [.. a.ErrorCodes], a.GradingStatus)).ToList();
+        return list.Select(a => new GradingUpdateDto(a.Id, a.Rubric, a.Result, a.GradingStatus)).ToList();
     }
 
     /// <summary>Giáo viên sửa điểm từng tiêu chí và loại lỗi → TEACHER_EDITED, tính lại hồ sơ, báo học sinh.</summary>
@@ -192,6 +204,9 @@ public sealed class AttemptService(
         return a.ToDto(true);
     }
 }
+
+/// <summary>Kết quả upload ghi âm trả cho học sinh (không có mã lỗi).</summary>
+public sealed record AudioUploadResult(string Id, GradingStatus GradingStatus);
 
 public sealed record ReviewRubric(double Content, double Focus, double Expression, double? Total);
 public sealed record ReviewRequest(ReviewRubric? Rubric, List<ErrorCode>? ErrorCodes);

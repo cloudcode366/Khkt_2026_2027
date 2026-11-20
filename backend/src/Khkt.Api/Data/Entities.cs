@@ -85,7 +85,8 @@ public sealed class AttemptEntity
         Correct = Correct,
         Rubric = Rubric,
         Result = Result,
-        // Mã lỗi vẫn gửi cho app học sinh (đúng kiểu GradingUpdate); UI app không hiển thị.
+        // AttemptDto chỉ trả cho giáo viên/BGH (hoặc dùng nội bộ). Payload gửi học sinh dùng GradingUpdateDto /
+        // AudioUploadResult — không có mã lỗi.
         ErrorCodes = [.. ErrorCodes],
         GradingStatus = GradingStatus,
         Synced = true,

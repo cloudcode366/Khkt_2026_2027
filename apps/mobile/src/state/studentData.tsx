@@ -7,7 +7,7 @@ import { isOnline, subscribeNetwork, useOnline } from '../net/network';
 import { audioFileExists, deleteAudioFile } from '../storage/audioFiles';
 import { loadJson, saveJson, saveManyJson, StorageKeys } from '../storage/storage';
 import { useSession } from './session';
-import { applyGradingUpdates, applySubmitResults, AudioUpload, audioToUpload, expiredAudio, pendingGradingIds } from './syncLogic';
+import { applyGradingUpdates, applySubmitResults, AudioUpload, audioToUpload, pendingGradingIds, uploadedAudio } from './syncLogic';
 
 export interface Progress {
   assessmentId: string;
@@ -102,7 +102,14 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
       setProgress(p);
       attemptsRef.current = list ?? [];
       setAttemptsState(list ?? []);
-      audioQueueRef.current = audioQueue ?? [];
+      // Dọn file ghi âm đã gửi xong còn sót (bản cũ giữ thêm 30 ngày, hoặc app bị tắt giữa lúc xoá).
+      // Chỉ xoá file đã có uploadedAt — file chưa gửi luôn được giữ.
+      const queue = audioQueue ?? [];
+      const done = uploadedAudio(queue);
+      done.forEach((e) => deleteAudioFile(e.fileUri));
+      audioQueueRef.current = done.length > 0 ? queue.filter((e) => !e.uploadedAt) : queue;
+      if (done.length > 0) await saveJson(StorageKeys.audioQueue(studentId), audioQueueRef.current);
+      if (cancelled) return;
       setSnapshot(snap);
       setLoadedFor(studentId);
     })();
@@ -199,7 +206,10 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
     [commitAttempts],
   );
 
-  /** Gửi file ghi âm đang chờ. Gửi xong mới đánh dấu; file trên máy xoá sau AUDIO_KEEP_DAYS ngày (K9). */
+  /**
+   * Gửi file ghi âm đang chờ. File giữ trên máy tới khi server nhận; nhận xong thì xoá ngay (server lưu 30 ngày, K9).
+   * Thứ tự: đánh dấu uploadedAt (lưu) → xoá file → bỏ khỏi hàng đợi. App bị tắt giữa chừng thì lần mở sau dọn tiếp.
+   */
   const uploadAudios = useCallback(async () => {
     for (const entry of audioToUpload(audioQueueRef.current, attemptsRef.current)) {
       if (audioFileExists(entry.fileUri)) {
@@ -207,6 +217,8 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
           await api.attempts.uploadAudio(entry.attemptId, entry.fileUri);
           const uploadedAt = new Date().toISOString();
           await commitAudioQueue(audioQueueRef.current.map((e) => (e.attemptId === entry.attemptId ? { ...e, uploadedAt } : e)));
+          deleteAudioFile(entry.fileUri);
+          await commitAudioQueue(audioQueueRef.current.filter((e) => e.attemptId !== entry.attemptId));
           continue;
         } catch (e) {
           // Lỗi mạng / server: giữ lại, lần sau gửi tiếp. Server từ chối (400/404): thôi gửi.
@@ -221,12 +233,6 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
         attemptsRef.current.map((x) => (x.id === entry.attemptId && x.gradingStatus === 'PENDING' ? { ...x, gradingStatus: 'NEEDS_REVIEW' } : x)),
       );
     }
-    const expired = expiredAudio(audioQueueRef.current, Date.now());
-    if (expired.length > 0) {
-      expired.forEach((e) => deleteAudioFile(e.fileUri));
-      const ids = new Set(expired.map((e) => e.attemptId));
-      await commitAudioQueue(audioQueueRef.current.filter((e) => !ids.has(e.attemptId)));
-    }
   }, [commitAttempts, commitAudioQueue]);
 
   /**
@@ -236,11 +242,8 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
   const flush = useCallback(
     async (forcePoll = false) => {
       if (syncingRef.current || !isOnline() || !studentId) return;
-      const now = Date.now();
       const hasWork =
-        attemptsRef.current.some((a) => !a.synced || a.gradingStatus === 'PENDING') ||
-        audioQueueRef.current.some((e) => !e.uploadedAt) ||
-        expiredAudio(audioQueueRef.current, now).length > 0;
+        attemptsRef.current.some((a) => !a.synced || a.gradingStatus === 'PENDING') || audioQueueRef.current.some((e) => !e.uploadedAt);
       if (!hasWork) return;
       syncingRef.current = true;
       setSyncing(true);

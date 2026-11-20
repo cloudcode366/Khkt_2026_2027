@@ -25,8 +25,11 @@ export interface Assessment {
   questions: Question[];
 }
 
-/** Kết quả chấm do server gửi về (qua SignalR `gradingUpdated` hoặc GET grading-updates). */
-export type GradingUpdate = Pick<Attempt, 'id' | 'rubric' | 'result' | 'errorCodes' | 'gradingStatus'>;
+/**
+ * Kết quả chấm do server gửi về (qua SignalR `gradingUpdated` hoặc GET grading-updates).
+ * Không có `errorCodes`: mã lỗi chỉ giáo viên thấy, server không gửi cho học sinh.
+ */
+export type GradingUpdate = Pick<Attempt, 'id' | 'rubric' | 'result' | 'gradingStatus'>;
 
 /** Kết quả nhận từng bài khi gửi theo lô. DUPLICATE = server đã có bài này (coi như gửi thành công). */
 export interface SubmitResult {

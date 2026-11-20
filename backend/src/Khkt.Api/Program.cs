@@ -90,6 +90,7 @@ builder.Services.Configure<GradingOptions>(config.GetSection("Grading"));
 builder.Services.AddSingleton<GradingQueue>();
 builder.Services.AddScoped<GradingProcessor>();
 builder.Services.AddHostedService<GradingWorker>();
+if (config.GetValue("Grading:AudioWaitEnabled", true)) builder.Services.AddHostedService<AudioWaitService>();
 if (config.GetValue("Audio:CleanupEnabled", true)) builder.Services.AddHostedService<AudioRetentionService>();
 
 // Mặc định LUÔN dùng bản Fake (không gọi mạng, không tốn tiền), kể cả khi máy có sẵn API key.

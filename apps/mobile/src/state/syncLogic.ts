@@ -2,17 +2,19 @@
 import type { GradingUpdate, SubmitResult } from '../api/types';
 import type { Attempt } from '../domain/types';
 
-/** File ghi âm câu SPEAK chờ gửi lên server. File được giữ trên máy tới khi gửi xong. */
+/**
+ * File ghi âm câu SPEAK chờ gửi lên server. File được giữ trên máy tới khi gửi xong, gửi xong thì xoá ngay
+ * (server đã lưu 30 ngày, K9).
+ */
 export interface AudioUpload {
   attemptId: string;
   fileUri: string;
-  /** ISO, lúc server đã nhận file. */
+  /**
+   * ISO, lúc server đã nhận file. Có trường này nghĩa là file trên máy được phép xoá
+   * (bản cũ giữ thêm 30 ngày; bản mới đánh dấu rồi xoá ngay, phòng app bị tắt giữa chừng).
+   */
   uploadedAt?: string;
 }
-
-/** K9: ghi âm chỉ giữ 30 ngày (giống server). Tính từ lúc đã gửi lên server. */
-export const AUDIO_KEEP_DAYS = 30;
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Áp kết quả gửi lô vào danh sách bài làm.
@@ -32,7 +34,7 @@ export function applySubmitResults(attempts: Attempt[], results: SubmitResult[])
   });
 }
 
-/** Áp kết quả chấm (SignalR hoặc hỏi lại). Trường không có trong update giữ nguyên. */
+/** Áp kết quả chấm (SignalR hoặc hỏi lại). Trường không có trong update giữ nguyên (server không gửi mã lỗi cho học sinh). */
 export function applyGradingUpdates(attempts: Attempt[], updates: GradingUpdate[]): Attempt[] {
   if (updates.length === 0) return attempts;
   const byId = new Map(updates.map((u) => [u.id, u]));
@@ -44,7 +46,6 @@ export function applyGradingUpdates(attempts: Attempt[], updates: GradingUpdate[
     return {
       ...a,
       gradingStatus: u.gradingStatus,
-      errorCodes: u.errorCodes ?? a.errorCodes,
       ...(u.rubric ? { rubric: u.rubric } : {}),
       ...(u.result ? { result: u.result } : {}),
     };
@@ -63,7 +64,7 @@ export function audioToUpload(queue: AudioUpload[], attempts: Attempt[]): AudioU
   return queue.filter((e) => !e.uploadedAt && synced.has(e.attemptId));
 }
 
-/** File đã gửi xong quá AUDIO_KEEP_DAYS ngày → xoá khỏi máy. */
-export function expiredAudio(queue: AudioUpload[], now: number): AudioUpload[] {
-  return queue.filter((e) => e.uploadedAt && now - Date.parse(e.uploadedAt) >= AUDIO_KEEP_DAYS * DAY_MS);
+/** File đã gửi xong (server đã nhận) → xoá khỏi máy. File chưa gửi không bao giờ nằm trong danh sách này. */
+export function uploadedAudio(queue: AudioUpload[]): AudioUpload[] {
+  return queue.filter((e) => Boolean(e.uploadedAt));
 }

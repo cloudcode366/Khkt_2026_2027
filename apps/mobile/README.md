@@ -42,7 +42,7 @@ Bản `http` (`src/api/http.ts`):
   Lỗi hiện câu `detail` tiếng Việt của server.
 - Hàng đợi gửi theo lô `POST /api/attempts/batch`; `DUPLICATE` coi như đã gửi.
 - Câu nói: gửi bài (kèm `audioUri` trên máy để server giữ PENDING) rồi mới gửi file `POST /api/attempts/{id}/audio`.
-  File được giữ trên máy tới khi gửi xong (hàng đợi `audioQueue`), sau 30 ngày kể từ lúc gửi thì xoá (K9).
+  File được giữ trên máy tới khi gửi xong (hàng đợi `audioQueue`), server nhận xong thì xoá khỏi máy ngay (server lưu 30 ngày, K9). Khi mở app, file đã gửi còn sót từ bản cũ được dọn; file chưa gửi không bao giờ bị xoá.
 - Kết quả chấm câu viết/nói về qua SignalR `/hubs/grading` (`gradingUpdated`). Mỗi lần kết nối (lại) app hỏi bù
   `GET /api/attempts/grading-updates`; khi không có SignalR thì hỏi mỗi 3 giây như bản mock, có SignalR thì 30 giây/lần để phòng sót.
 
@@ -79,4 +79,4 @@ src/
 ## Còn lại / TODO
 
 - Bản mock chấm câu viết/nói giả (`src/mock/mockGrader.ts`); bản http do server chấm.
-- Ghi âm: dùng `expo-audio`; bản chọn được giữ ở `documentDirectory/recordings` tới khi gửi xong, xoá sau 30 ngày kể từ lúc gửi.
+- Ghi âm: dùng `expo-audio`; bản chọn được giữ ở `documentDirectory/recordings` tới khi gửi xong, gửi xong thì xoá ngay.

@@ -119,7 +119,7 @@ public sealed class GradingProcessor(
     /// <summary>Phát "gradingUpdated" cho học sinh và "attemptGraded" cho giáo viên các lớp của em.</summary>
     public static async Task NotifyAsync(AppDbContext db, IGradingNotifier notifier, AttemptEntity attempt, CancellationToken ct)
     {
-        var update = new GradingUpdateDto(attempt.Id, attempt.Rubric, attempt.Result, [.. attempt.ErrorCodes], attempt.GradingStatus);
+        var update = new GradingUpdateDto(attempt.Id, attempt.Rubric, attempt.Result, attempt.GradingStatus);
         await notifier.GradingUpdatedAsync(attempt.StudentId, update, ct);
         var student = await db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == attempt.StudentId, ct);
         await notifier.AttemptGradedAsync(student?.ClassIds ?? [],

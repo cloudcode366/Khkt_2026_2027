@@ -50,8 +50,11 @@ public interface IGradingNotifier
     Task AttemptGradedAsync(IEnumerable<string> classIds, AttemptGradedEvent evt, CancellationToken ct);
 }
 
-/// <summary>Giống kiểu GradingUpdate của mobile: Pick&lt;Attempt, 'id'|'rubric'|'result'|'errorCodes'|'gradingStatus'&gt;.</summary>
-public sealed record GradingUpdateDto(string Id, RubricScore? Rubric, AttemptResult? Result, List<ErrorCode> ErrorCodes, GradingStatus GradingStatus);
+/// <summary>
+/// Giống kiểu GradingUpdate của mobile: Pick&lt;Attempt, 'id'|'rubric'|'result'|'gradingStatus'&gt;.
+/// KHÔNG có errorCodes: mã lỗi chỉ giáo viên được thấy, mọi payload gửi học sinh đều không chứa.
+/// </summary>
+public sealed record GradingUpdateDto(string Id, RubricScore? Rubric, AttemptResult? Result, GradingStatus GradingStatus);
 
 /// <summary>Báo cho web giáo viên: có bài mới vào mục "Cần xem lại" (hoặc vừa được sửa).</summary>
 public sealed record AttemptGradedEvent(string AttemptId, string StudentId, string QuestionId, GradingStatus GradingStatus);
@@ -68,4 +71,11 @@ public sealed class GradingOptions
     public double MinTranscriptConfidence { get; set; } = 0.6;
     /// <summary>Độ trễ giả lập của bộ chấm Fake (ms), để demo thấy trạng thái "đang chấm".</summary>
     public int FakeDelayMs { get; set; } = 1500;
+    /// <summary>
+    /// Bài SPEAK đã nhận nhưng chờ file ghi âm quá lâu (tính từ lúc server nhận bài) → NEEDS_REVIEW để giáo viên biết,
+    /// không để kẹt PENDING mãi. Cấu hình dạng "01:00:00".
+    /// </summary>
+    public TimeSpan AudioWaitTimeout { get; set; } = TimeSpan.FromHours(1);
+    /// <summary>Chu kỳ quét các bài SPEAK chờ file ghi âm.</summary>
+    public TimeSpan AudioWaitCheckInterval { get; set; } = TimeSpan.FromMinutes(5);
 }
