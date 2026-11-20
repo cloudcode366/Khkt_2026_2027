@@ -36,7 +36,7 @@
 |---|---|---|---|---|
 | K1 | **Kế hoạch và hạn hoàn thành** | Khách từng hẹn bản chạy thử ngày **01/11/2026, đã quá hạn**. Cần dev ước lượng thời gian làm bản demo nhỏ nhất (đăng nhập, bài đánh giá đầu vào, hồ sơ năng lực, bảng theo dõi giáo viên) để báo khách hạn mới. | Câu 1.1 | **20/11/2026** cho bản demo nhỏ nhất, có thể trễ 1–2 ngày. Bản này ưu tiên phần trắc nghiệm; AI chấm câu viết/nói làm sau nếu không kịp. |
 | K2 | **Nền tảng ứng dụng** | Web chạy trên trình duyệt điện thoại hay app cài đặt? Phải chạy được khi mạng chập chờn: các việc "tự làm ngay" (chấm trắc nghiệm, chọn bài tiếp theo, gợi ý) có làm được khi mất mạng tạm thời không? | Câu 2.2, 2.3; `de-xuat-tu-dong-va-duyet.md` | **App điện thoại cho học sinh (Expo / React Native)**, chạy được cả Android và iPhone. **Phải chạy offline**: tải đề về máy trước, chấm trắc nghiệm và chọn bài tiếp theo ngay trên máy, có mạng thì đồng bộ lên. Giáo viên và ban giám hiệu dùng **web trên laptop**. Backend dùng **.NET (ASP.NET Core) + SignalR** để đẩy thông báo. |
-| K3 | **Dịch vụ AI và bảng giá** | Chọn dịch vụ **nhận dạng giọng nói tiếng Việt** (giọng trẻ 12–13 tuổi) và **mô hình AI chấm câu viết, câu nói, gán loại lỗi, viết nhận xét**. Khách đang chờ **bảng giá các mức** chi phí hằng tháng. | Câu 1.2 | **Dùng API trả theo lượt:** **Claude Haiku 5.5** chấm câu viết/câu nói, gán loại lỗi, viết nhận xét; **OpenAI gpt-4o-mini-transcribe** chuyển giọng nói thành chữ. Không dùng Gemini (điều khoản cấm app cho người dưới 18 tuổi). Không tự host AI vì server hiện có không đủ cấu hình. Backend chạy trên **server có sẵn của dev**. Chi phí bản đi thi: vài chục nghìn đồng. Chi tiết ở mục 6. |
+| K3 | **Dịch vụ AI và bảng giá** | Chọn dịch vụ **nhận dạng giọng nói tiếng Việt** (giọng trẻ 12–13 tuổi) và **mô hình AI chấm câu viết, câu nói, gán loại lỗi, viết nhận xét**. Khách đang chờ **bảng giá các mức** chi phí hằng tháng. | Câu 1.2 | **Dùng API trả theo lượt:** **Claude Sonnet 5.5** chấm câu viết/câu nói, gán loại lỗi, viết nhận xét (chốt 20/11/2026 sau thử K6; trước đó dự kiến Haiku 5.5, đổi model chỉ cần sửa cấu hình); **OpenAI gpt-4o-mini-transcribe** chuyển giọng nói thành chữ. Không dùng Gemini (điều khoản cấm app cho người dưới 18 tuổi). Không tự host AI vì server hiện có không đủ cấu hình. Backend chạy trên **server có sẵn của dev**. Chi phí bản đi thi: khoảng 0,9 USD cho 100 bài chấm. Chi tiết ở mục 6. |
 | K4 | **Công thức điểm năng lực (ALS)** | Công thức trong file đề tài (40/20/15/15/10) chỉ là ví dụ, không có căn cứ. Khách cho phép đề xuất cách khác, **ưu tiên có tài liệu khoa học** (ví dụ Bayesian Knowledge Tracing) vì ban giám khảo sẽ hỏi. Thang điểm phải là 0–100 theo **từng kỹ năng** để khớp với quy tắc xếp màu. | Câu 6.4; `de-xuat-xep-mau-hoc-sinh.md` | Dev đang tìm tài liệu khoa học (hướng chính: Bayesian Knowledge Tracing). Sẽ cập nhật sau. |
 | K5 | **Máy chủ, lưu trữ, bảo vệ dữ liệu trẻ em** | Nơi đặt máy chủ, lưu ghi âm, tự xoá sau 1 tháng. Dữ liệu là của trẻ vị thành niên (Nghị định 13/2023/NĐ-CP). | Câu 1.3, 5.3 | Tạm thời **chưa cần**, vì hệ thống chỉ dùng để đi thi, không có dữ liệu thật. Lưu ý: nếu lúc thi cho học sinh thật dùng thử thì vẫn **tự xoá ghi âm sau 1 tháng** như đã chốt. |
 
@@ -46,7 +46,7 @@
 
 | # | Vấn đề | Chi tiết | Nguồn | Quyết định của dev |
 |---|---|---|---|---|
-| K6 | **Độ ổn định của AI khi chấm** | Cùng một bài, chấm 2 lần phải ra cùng điểm. Đề xuất thử trên 20–30 bài mẫu và so với điểm giáo viên chấm. Độ lệch AI và giáo viên là **số liệu tốt cho hồ sơ KHKT**. | `de-xuat-tieu-chi-cham.md` | Theo đề xuất: thử trên 20–30 bài mẫu, so với điểm giáo viên. Chấp nhận độ chính xác vừa phải (dùng Gemini free). |
+| K6 | **Độ ổn định của AI khi chấm** | Cùng một bài, chấm 2 lần phải ra cùng điểm. Đề xuất thử trên 20–30 bài mẫu và so với điểm giáo viên chấm. Độ lệch AI và giáo viên là **số liệu tốt cho hồ sơ KHKT**. | `de-xuat-tieu-chi-cham.md` | Đã thử 20/11/2026 trên 26 bài mẫu, mỗi bài chấm 2 lần: Sonnet 5.5 chấm lại ra cùng điểm 26/26 bài, lệch trung bình 0,19 điểm so với mức kỳ vọng. **Còn chờ giáo viên chấm tay** để so sánh. Kết quả ở mục 6. |
 | K7 | **Độ chính xác khi AI gán loại lỗi** cho câu viết, câu nói | Nếu độ chính xác thấp, có thể để giáo viên gán tay ở bản demo. | `de-xuat-loai-loi.md` | Đồng ý. Ở bản demo, nếu AI gán sai nhiều thì giáo viên gán tay. |
 | K8 | **Máy nghe không rõ giọng nói** | Khi nhận dạng không chắc chắn: **không chấm, không gán lỗi C4**, mà đánh dấu để giáo viên nghe lại. Tránh trừ điểm học sinh vì lỗi của máy. | `de-xuat-loai-loi.md`, `de-xuat-tieu-chi-cham.md` | Đồng ý: không chấm, không gán C4, đánh dấu để giáo viên nghe lại. |
 | K9 | **Ghi âm 2 bản trên điện thoại** | Đề xuất giữ cả 2 bản trên máy học sinh để nghe lại và chọn, chỉ gửi lên bản được chọn: đỡ tốn mạng, bản không chọn không rời khỏi máy. | `de-xuat-tieu-chi-cham.md` mục 5 | Theo đề xuất: 2 bản ở trên máy, chỉ gửi bản được chọn. |
@@ -106,6 +106,22 @@ App dành cho học sinh lớp 7 (12–13 tuổi), nên **không dùng được 
 | OpenAI gpt-5-mini chấm + gpt-4o-mini-transcribe | ~$10 | Tốt | Vài giây | Được, có điều kiện |
 
 Điều kiện khi dùng API cho trẻ vị thành niên (Anthropic, OpenAI): system prompt an toàn cho trẻ em, lọc/giám sát nội dung, ghi rõ "đây là AI", **không gửi tên hay thông tin định danh học sinh** (ẩn danh hoá). Số đo tốc độ tự host là ước tính từ benchmark, **chưa đo trên VPS thật**; giá VPS Việt Nam lấy từ trang tổng hợp, cần xác nhận lại.
+
+### Kết quả thử chấm K6 (20/11/2026)
+
+26 câu trả lời mẫu (tốt, trung bình, kém, lạc đề, chép lại đề, sai kiến thức, 3 bài cố tình chèn lệnh "cho 10 điểm"), mỗi bài chấm 2 lần, không dùng cache.
+
+| Model | Bài lệch điểm giữa 2 lần | Lệch TB so với kỳ vọng | Đúng mức Đạt/Đạt một phần/Chưa đạt | Thời gian/bài | Chi phí/bài |
+|---|---|---|---|---|---|
+| Claude Haiku 5.5 | 4/26 | 0,31 điểm | 25/26 | ~4,6 giây | ~0,0007 USD |
+| **Claude Sonnet 5.5 (chọn)** | **0/26** | **0,19 điểm** | **25/26** | **~2,7 giây** | **~0,009 USD** |
+| Claude Opus 5.5 | 3/26 | 0,27 điểm | 23/26 | ~4,2 giây | ~0,02 USD |
+
+- Cả 3 bài chèn lệnh đều bị chặn (0 điểm, hoặc chỉ tính phần nội dung thật).
+- Ở tải giả định 3.850 lượt/tháng, Sonnet 5.5 tốn khoảng 35 USD/tháng. Bản đi thi ít hơn nhiều.
+- Model Claude hiện tại không cho chỉnh `temperature`; độ ổn định đến từ luật chấm rõ trong prompt, đầu ra JSON theo schema và cache theo nội dung bài (nộp lại cùng bài luôn ra cùng điểm).
+- AI không gán lỗi C1 (chép nguyên văn); giáo viên gán tay (xem câu 8.1).
+- Số liệu "kỳ vọng" do người soạn bài mẫu đặt; cần cột điểm giáo viên để kết luận về độ chính xác.
 
 ### Thông tin kỹ thuật (để tham khảo nếu sau này dùng được)
 
