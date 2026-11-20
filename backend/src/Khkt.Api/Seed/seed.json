@@ -1,0 +1,2037 @@
+{
+  "defaultPassword": "123456",
+  "weeks": [
+    "2026-11-02",
+    "2026-11-09",
+    "2026-11-16"
+  ],
+  "currentWeek": "2026-11-16",
+  "users": [
+    {
+      "id": "gv-lan",
+      "role": "TEACHER",
+      "fullName": "Nguyễn Thị Lan",
+      "username": "gv.lan",
+      "mustChangePassword": false,
+      "classIds": [
+        "class-7a"
+      ]
+    },
+    {
+      "id": "bgh-hung",
+      "role": "PRINCIPAL",
+      "fullName": "Trần Văn Hùng",
+      "username": "bgh.hung",
+      "mustChangePassword": false,
+      "classIds": [
+        "class-7a"
+      ]
+    },
+    {
+      "id": "hs-an",
+      "role": "STUDENT",
+      "fullName": "Nguyễn Văn An",
+      "username": "an.150313",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-03-15"
+    },
+    {
+      "id": "hs-binh",
+      "role": "STUDENT",
+      "fullName": "Trần Thị Bình",
+      "username": "binh.220713",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-07-22"
+    },
+    {
+      "id": "hs-cuong",
+      "role": "STUDENT",
+      "fullName": "Lê Văn Cường",
+      "username": "cuong.090113",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-01-09"
+    },
+    {
+      "id": "hs-dung",
+      "role": "STUDENT",
+      "fullName": "Phạm Minh Dũng",
+      "username": "dung.301113",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-11-30"
+    },
+    {
+      "id": "hs-hoa",
+      "role": "STUDENT",
+      "fullName": "Hoàng Thị Hoa",
+      "username": "hoa.040513",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-05-04"
+    },
+    {
+      "id": "hs-huy",
+      "role": "STUDENT",
+      "fullName": "Vũ Đức Huy",
+      "username": "huy.180213",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-02-18"
+    },
+    {
+      "id": "hs-ha",
+      "role": "STUDENT",
+      "fullName": "Đỗ Thu Hà",
+      "username": "ha.120913",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-09-12"
+    },
+    {
+      "id": "hs-khanh",
+      "role": "STUDENT",
+      "fullName": "Bùi Ngọc Khánh",
+      "username": "khanh.270413",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-04-27"
+    },
+    {
+      "id": "hs-linh",
+      "role": "STUDENT",
+      "fullName": "Ngô Thuỳ Linh",
+      "username": "linh.030813",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-08-03"
+    },
+    {
+      "id": "hs-minh",
+      "role": "STUDENT",
+      "fullName": "Đặng Quang Minh",
+      "username": "minh.160613",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-06-16"
+    },
+    {
+      "id": "hs-nam",
+      "role": "STUDENT",
+      "fullName": "Phan Hoài Nam",
+      "username": "nam.211013",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-10-21"
+    },
+    {
+      "id": "hs-phuong",
+      "role": "STUDENT",
+      "fullName": "Lý Mai Phương",
+      "username": "phuong.051213",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-12-05"
+    },
+    {
+      "id": "hs-quan",
+      "role": "STUDENT",
+      "fullName": "Trịnh Minh Quân",
+      "username": "quan.290313",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-03-29"
+    },
+    {
+      "id": "hs-thao",
+      "role": "STUDENT",
+      "fullName": "Võ Phương Thảo",
+      "username": "thao.080713",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-07-08"
+    },
+    {
+      "id": "hs-tuan",
+      "role": "STUDENT",
+      "fullName": "Hồ Anh Tuấn",
+      "username": "tuan.250113",
+      "mustChangePassword": true,
+      "classIds": [
+        "class-7a"
+      ],
+      "dateOfBirth": "2013-01-25"
+    }
+  ],
+  "classes": [
+    {
+      "id": "class-7a",
+      "name": "7A",
+      "teacherId": "gv-lan",
+      "studentIds": [
+        "hs-an",
+        "hs-binh",
+        "hs-cuong",
+        "hs-dung",
+        "hs-hoa",
+        "hs-huy",
+        "hs-ha",
+        "hs-khanh",
+        "hs-linh",
+        "hs-minh",
+        "hs-nam",
+        "hs-phuong",
+        "hs-quan",
+        "hs-thao",
+        "hs-tuan"
+      ]
+    }
+  ],
+  "placement": {
+    "id": "placement-nha-tran-v1",
+    "title": "Bài đánh giá đầu vào: Nhà Trần và ba lần kháng chiến chống Mông–Nguyên",
+    "questionIds": [
+      "nb-1",
+      "nb-2",
+      "nb-3",
+      "yc-1",
+      "yc-2",
+      "yc-3",
+      "nn-1",
+      "nn-2",
+      "nn-3",
+      "sx-1",
+      "sx-2",
+      "sx-3",
+      "dd-1",
+      "dd-2",
+      "dd-3",
+      "ln-1",
+      "ln-2",
+      "ln-3",
+      "write-1",
+      "speak-1"
+    ]
+  },
+  "questions": [
+    {
+      "id": "nb-1",
+      "type": "MCQ",
+      "skill": "NB",
+      "level": 1,
+      "prompt": "Ai là người chỉ huy quân Trần trong trận Bạch Đằng năm 1288?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trần Hưng Đạo"
+        },
+        {
+          "id": "b",
+          "text": "Ngô Quyền",
+          "errorCode": "A1"
+        },
+        {
+          "id": "c",
+          "text": "Lý Thường Kiệt",
+          "errorCode": "A1"
+        },
+        {
+          "id": "d",
+          "text": "Trần Quốc Toản",
+          "errorCode": "A1"
+        }
+      ],
+      "correctOptionId": "a",
+      "hint": "Ngô Quyền đánh thắng trên sông Bạch Đằng từ năm 938. Em thử nhớ lại vị tướng tài của nhà Trần nhé!"
+    },
+    {
+      "id": "nb-2",
+      "type": "MCQ",
+      "skill": "NB",
+      "level": 2,
+      "prompt": "Theo đoạn văn, những ai được mời về dự Hội nghị Diên Hồng?",
+      "passage": "Trước cuộc kháng chiến lần thứ hai, Thượng hoàng Trần Thánh Tông mời các bô lão trong cả nước về kinh đô, họp ở điện Diên Hồng. Thượng hoàng hỏi nên đánh hay nên hoà. Các bô lão đồng thanh hô \"Đánh!\". Hội nghị Diên Hồng cho thấy cả nước đồng lòng, quyết tâm đánh giặc.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Các vương hầu và tướng lĩnh",
+          "errorCode": "A3"
+        },
+        {
+          "id": "b",
+          "text": "Các bô lão trong cả nước"
+        },
+        {
+          "id": "c",
+          "text": "Các binh sĩ thích chữ \"Sát Thát\"",
+          "errorCode": "A3"
+        },
+        {
+          "id": "d",
+          "text": "Sứ giả của quân Nguyên",
+          "errorCode": "A4"
+        }
+      ],
+      "correctOptionId": "b",
+      "hint": "Em đọc lại câu đầu tiên của đoạn văn xem Thượng hoàng mời ai về kinh đô nhé."
+    },
+    {
+      "id": "nb-3",
+      "type": "MCQ",
+      "skill": "NB",
+      "level": 3,
+      "prompt": "Câu nói \"Đầu thần chưa rơi xuống đất, xin bệ hạ đừng lo\" trong cuộc kháng chiến lần thứ nhất (1258) là của ai?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trần Hưng Đạo",
+          "errorCode": "A1"
+        },
+        {
+          "id": "b",
+          "text": "Trần Quốc Toản",
+          "errorCode": "A1"
+        },
+        {
+          "id": "c",
+          "text": "Trần Thủ Độ"
+        },
+        {
+          "id": "d",
+          "text": "Trần Khánh Dư",
+          "errorCode": "A1"
+        }
+      ],
+      "correctOptionId": "c",
+      "hint": "Câu nói này có từ lần kháng chiến thứ nhất, khi vua Trần Thái Tông hỏi ý kiến một vị quan đứng đầu triều đình. Em thử nhớ lại nhé!"
+    },
+    {
+      "id": "yc-1",
+      "type": "MCQ",
+      "skill": "YC",
+      "level": 1,
+      "prompt": "Ý chính của đoạn văn là gì?",
+      "passage": "Trước cuộc kháng chiến lần thứ hai, Thượng hoàng Trần Thánh Tông mời các bô lão trong cả nước về kinh đô, họp ở điện Diên Hồng. Thượng hoàng hỏi nên đánh hay nên hoà. Các bô lão đồng thanh hô \"Đánh!\". Hội nghị Diên Hồng cho thấy cả nước đồng lòng, quyết tâm đánh giặc.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hội nghị diễn ra ở điện Diên Hồng",
+          "errorCode": "B1"
+        },
+        {
+          "id": "b",
+          "text": "Các bô lão từ nhiều nơi về kinh đô",
+          "errorCode": "B1"
+        },
+        {
+          "id": "c",
+          "text": "Cả nước đồng lòng, quyết tâm đánh giặc"
+        }
+      ],
+      "correctOptionId": "c",
+      "hint": "Ý chính là điều quan trọng nhất cả đoạn muốn nói. Em đọc lại câu cuối của đoạn văn xem nhé."
+    },
+    {
+      "id": "yc-2",
+      "type": "MCQ",
+      "skill": "YC",
+      "level": 2,
+      "prompt": "Ý chính của đoạn văn là gì?",
+      "passage": "Trước cuộc kháng chiến lần thứ hai, Trần Hưng Đạo viết \"Hịch tướng sĩ\". Bài hịch phê phán những tướng sĩ chỉ lo ăn chơi, đồng thời kêu gọi mọi người chăm lo luyện tập, sẵn sàng đánh giặc. Đọc bài hịch, tướng sĩ ai cũng hăng hái, quyết tâm chiến đấu. Nhiều người còn thích lên cánh tay hai chữ \"Sát Thát\" (giết giặc Mông Cổ).",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hịch tướng sĩ khích lệ tướng sĩ hăng hái, quyết tâm đánh giặc"
+        },
+        {
+          "id": "b",
+          "text": "Tướng sĩ thích lên tay hai chữ \"Sát Thát\"",
+          "errorCode": "B1"
+        },
+        {
+          "id": "c",
+          "text": "Có những tướng sĩ chỉ lo ăn chơi",
+          "errorCode": "B1"
+        },
+        {
+          "id": "d",
+          "text": "Trần Hưng Đạo viết bài hịch sau khi kháng chiến thắng lợi",
+          "errorCode": "A2"
+        }
+      ],
+      "correctOptionId": "a",
+      "hint": "Em thử tự hỏi: bài hịch đã làm cho tướng sĩ thay đổi thế nào? Đó chính là ý quan trọng nhất."
+    },
+    {
+      "id": "yc-3",
+      "type": "MCQ",
+      "skill": "YC",
+      "level": 3,
+      "prompt": "Câu nào nêu đúng ý chính của đoạn văn?",
+      "passage": "Trong cuộc kháng chiến lần thứ ba, quân Nguyên cho một đoàn thuyền lớn chở lương thực theo đường biển sang nước ta. Đoàn thuyền do Trương Văn Hổ chỉ huy. Tướng Trần Khánh Dư đem quân chặn đánh ở Vân Đồn, đánh tan đoàn thuyền lương. Mất lương thực, quân Nguyên lâm vào tình thế rất khó khăn.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Đoàn thuyền lương do Trương Văn Hổ chỉ huy",
+          "errorCode": "B1"
+        },
+        {
+          "id": "b",
+          "text": "Quân Nguyên chở lương thực bằng đường biển",
+          "errorCode": "B1"
+        },
+        {
+          "id": "c",
+          "text": "Trận Vân Đồn làm quân Nguyên mất lương thực, lâm vào thế khó khăn"
+        },
+        {
+          "id": "d",
+          "text": "Trận Vân Đồn diễn ra trong cuộc kháng chiến lần thứ nhất",
+          "errorCode": "A2"
+        }
+      ],
+      "correctOptionId": "c",
+      "hint": "Có nhiều chi tiết đúng, nhưng em hãy tìm câu nói lên kết quả quan trọng nhất của trận đánh nhé."
+    },
+    {
+      "id": "nn-1",
+      "type": "MCQ",
+      "skill": "NN",
+      "level": 1,
+      "prompt": "Vì sao nhà Trần thực hiện kế \"vườn không nhà trống\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Để quân giặc không có lương thực, không có chỗ dựa"
+        },
+        {
+          "id": "b",
+          "text": "Vì quân Trần sợ giặc nên bỏ chạy",
+          "errorCode": "A4"
+        },
+        {
+          "id": "c",
+          "text": "Vì quân Nguyên đã rút về nước",
+          "errorCode": "B2"
+        }
+      ],
+      "correctOptionId": "a",
+      "hint": "Khi đến nơi mà không có gì để ăn, quân giặc sẽ gặp khó khăn gì? Em nghĩ thêm một chút nhé."
+    },
+    {
+      "id": "nn-2",
+      "type": "MCQ",
+      "skill": "NN",
+      "level": 2,
+      "prompt": "Vì sao Trần Hưng Đạo cho quân đóng cọc gỗ dưới lòng sông Bạch Đằng?",
+      "passage": "Năm 1288, Trần Hưng Đạo cho quân đóng cọc gỗ đầu nhọn, bịt sắt dưới lòng sông Bạch Đằng. Khi nước triều lên, cọc bị che khuất. Quân ta nhử thuyền giặc vào bãi cọc. Khi nước triều rút, thuyền giặc mắc cọc, vỡ và đắm rất nhiều. Tướng giặc Ô Mã Nhi bị bắt sống.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vì Ô Mã Nhi bị bắt sống",
+          "errorCode": "B2"
+        },
+        {
+          "id": "b",
+          "text": "Để khi nước triều rút, thuyền giặc mắc cọc, bị vỡ và đắm"
+        },
+        {
+          "id": "c",
+          "text": "Để đánh dấu đường đi cho thuyền quân ta",
+          "errorCode": "A4"
+        },
+        {
+          "id": "d",
+          "text": "Vì quân Nguyên thua và phải rút về nước",
+          "errorCode": "B2"
+        }
+      ],
+      "correctOptionId": "b",
+      "hint": "Câu hỏi \"vì sao\" cần em tìm mục đích của việc đóng cọc, không phải kết quả trận đánh. Em đọc lại câu thứ tư nhé."
+    },
+    {
+      "id": "nn-3",
+      "type": "MCQ",
+      "skill": "NN",
+      "level": 3,
+      "prompt": "Câu nào nêu ĐẦY ĐỦ nhất nguyên nhân quân dân nhà Trần đánh thắng quân Mông–Nguyên?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nhờ Trần Hưng Đạo chỉ huy giỏi",
+          "errorCode": "B3"
+        },
+        {
+          "id": "b",
+          "text": "Vì quân Nguyên thua ở sông Bạch Đằng và rút về nước",
+          "errorCode": "B2"
+        },
+        {
+          "id": "c",
+          "text": "Toàn dân đoàn kết, quyết tâm; vua tướng nhà Trần lãnh đạo tài giỏi; cách đánh đúng đắn"
+        },
+        {
+          "id": "d",
+          "text": "Nhờ kế \"vườn không nhà trống\"",
+          "errorCode": "B3"
+        }
+      ],
+      "correctOptionId": "c",
+      "hint": "Có phương án đúng nhưng mới nêu một nguyên nhân. Em tìm câu nêu được nhiều nguyên nhân nhất nhé."
+    },
+    {
+      "id": "sx-1",
+      "type": "MCQ",
+      "skill": "SX",
+      "level": 1,
+      "prompt": "Trận Bạch Đằng năm 1288 thuộc cuộc kháng chiến chống Mông–Nguyên lần thứ mấy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lần thứ nhất (1258)",
+          "errorCode": "A2"
+        },
+        {
+          "id": "b",
+          "text": "Lần thứ hai (1285)",
+          "errorCode": "A2"
+        },
+        {
+          "id": "c",
+          "text": "Lần thứ ba (1287–1288)"
+        }
+      ],
+      "correctOptionId": "c",
+      "hint": "Em nhìn năm 1288 rồi so với năm của ba lần kháng chiến nhé."
+    },
+    {
+      "id": "sx-2",
+      "type": "ORDER",
+      "skill": "SX",
+      "level": 2,
+      "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+      "items": [
+        {
+          "id": "bachdang",
+          "text": "Trận Bạch Đằng"
+        },
+        {
+          "id": "binhthan",
+          "text": "Hội nghị Bình Than"
+        },
+        {
+          "id": "dienhong",
+          "text": "Hội nghị Diên Hồng"
+        }
+      ],
+      "correctOrder": [
+        "binhthan",
+        "dienhong",
+        "bachdang"
+      ],
+      "orderErrorCode": "B4",
+      "hint": "Hai hội nghị đều diễn ra trước khi kháng chiến lần thứ hai bắt đầu. Hội nghị bàn kế với các tướng có trước nhé."
+    },
+    {
+      "id": "sx-3",
+      "type": "ORDER",
+      "skill": "SX",
+      "level": 3,
+      "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+      "items": [
+        {
+          "id": "vandon",
+          "text": "Trần Khánh Dư đánh tan đoàn thuyền lương ở Vân Đồn"
+        },
+        {
+          "id": "dongbodau",
+          "text": "Chiến thắng Đông Bộ Đầu"
+        },
+        {
+          "id": "bachdang",
+          "text": "Chiến thắng Bạch Đằng, Ô Mã Nhi bị bắt"
+        },
+        {
+          "id": "dienhong",
+          "text": "Hội nghị Diên Hồng"
+        }
+      ],
+      "correctOrder": [
+        "dongbodau",
+        "dienhong",
+        "vandon",
+        "bachdang"
+      ],
+      "orderErrorCode": "B4",
+      "hint": "Em thử nhớ mỗi sự kiện thuộc lần kháng chiến nào (1258, 1285, 1287–1288) rồi xếp lại nhé."
+    },
+    {
+      "id": "dd-1",
+      "type": "MCQ",
+      "skill": "DD",
+      "level": 1,
+      "prompt": "Câu hỏi: \"Ai chỉ huy trận Bạch Đằng năm 1288?\" Câu trả lời nào là một câu hoàn chỉnh?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trần Hưng Đạo. Bạch Đằng.",
+          "errorCode": "C2"
+        },
+        {
+          "id": "b",
+          "text": "Trần Hưng Đạo là người chỉ huy trận Bạch Đằng năm 1288."
+        },
+        {
+          "id": "c",
+          "text": "Trận Bạch Đằng có rất nhiều thuyền.",
+          "errorCode": "C3"
+        }
+      ],
+      "correctOptionId": "b",
+      "hint": "Một câu hoàn chỉnh cần nói rõ ai đã làm gì. Em thử tìm câu như vậy nhé."
+    },
+    {
+      "id": "dd-2",
+      "type": "MCQ",
+      "skill": "DD",
+      "level": 2,
+      "prompt": "Câu hỏi: \"Vì sao quân dân nhà Trần đánh thắng quân Mông–Nguyên?\" Câu trả lời nào đúng trọng tâm nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quân Nguyên thua nên phải rút về nước.",
+          "errorCode": "B2"
+        },
+        {
+          "id": "b",
+          "text": "Năm 1288 quân ta đóng cọc ở sông Bạch Đằng, thuyền giặc kéo vào, nước rút, thuyền mắc cọc, rồi Ô Mã Nhi bị bắt.",
+          "errorCode": "C3"
+        },
+        {
+          "id": "c",
+          "text": "Nhà Trần thắng vì toàn dân đoàn kết và có cách đánh đúng đắn."
+        }
+      ],
+      "correctOptionId": "c",
+      "hint": "Câu hỏi bắt đầu bằng \"vì sao\", nên câu trả lời tốt sẽ nêu lý do, không kể lại cả trận đánh."
+    },
+    {
+      "id": "dd-3",
+      "type": "MCQ",
+      "skill": "DD",
+      "level": 3,
+      "prompt": "Đọc đoạn văn, rồi chọn câu tự diễn đạt bằng lời của mình (không chép nguyên văn) để trả lời: \"Hội nghị Diên Hồng nói lên điều gì?\"",
+      "passage": "Trước cuộc kháng chiến lần thứ hai, Thượng hoàng Trần Thánh Tông mời các bô lão trong cả nước về kinh đô, họp ở điện Diên Hồng. Thượng hoàng hỏi nên đánh hay nên hoà. Các bô lão đồng thanh hô \"Đánh!\". Hội nghị Diên Hồng cho thấy cả nước đồng lòng, quyết tâm đánh giặc.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hội nghị Diên Hồng cho thấy cả nước đồng lòng, quyết tâm đánh giặc.",
+          "errorCode": "C1"
+        },
+        {
+          "id": "b",
+          "text": "Các bô lão. Đánh.",
+          "errorCode": "C2"
+        },
+        {
+          "id": "c",
+          "text": "Khi các bô lão cùng hô \"Đánh!\", ta thấy mọi người dân đều muốn chống giặc đến cùng."
+        }
+      ],
+      "correctOptionId": "c",
+      "hint": "Có một câu giống hệt câu trong đoạn văn. Em hãy chọn câu nói cùng ý nhưng bằng lời khác nhé."
+    },
+    {
+      "id": "ln-1",
+      "type": "MCQ",
+      "skill": "LN",
+      "level": 1,
+      "prompt": "Cô hỏi: \"Ai chỉ huy trận Bạch Đằng năm 1288?\" Em sẽ trả lời bằng lời nói như thế nào là tốt nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Dạ… đánh giặc ạ.\"",
+          "errorCode": "C4"
+        },
+        {
+          "id": "b",
+          "text": "\"Dạ, người chỉ huy là Trần Hưng Đạo ạ.\""
+        },
+        {
+          "id": "c",
+          "text": "\"Dạ… sông…\"",
+          "errorCode": "C4"
+        }
+      ],
+      "correctOptionId": "b",
+      "hint": "Khi trả lời, em nói thành một câu trọn vẹn để cô nghe hiểu ngay nhé."
+    },
+    {
+      "id": "ln-2",
+      "type": "MCQ",
+      "skill": "LN",
+      "level": 2,
+      "prompt": "Cô hỏi: \"Vì sao quân ta đóng cọc trên sông Bạch Đằng?\" Câu nói nào trả lời đúng vào câu hỏi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Dạ, để khi nước triều rút thì thuyền giặc mắc cọc và bị đắm ạ.\""
+        },
+        {
+          "id": "b",
+          "text": "\"Dạ, hồi đó quân Nguyên sang đánh nước ta lần thứ ba, rồi có trận Vân Đồn, rồi quân ta rút lui, rồi…\"",
+          "errorCode": "C3"
+        },
+        {
+          "id": "c",
+          "text": "\"Dạ, vì quân Nguyên thua ạ.\"",
+          "errorCode": "B2"
+        }
+      ],
+      "correctOptionId": "a",
+      "hint": "Câu hỏi \"vì sao\" chỉ cần em nói lý do, không cần kể lại cả cuộc kháng chiến đâu."
+    },
+    {
+      "id": "ln-3",
+      "type": "MCQ",
+      "skill": "LN",
+      "level": 3,
+      "prompt": "Cô hỏi: \"Hịch tướng sĩ có tác dụng gì?\" Câu nói nào đúng trọng tâm và đủ ý nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Dạ, Hịch tướng sĩ do Trần Hưng Đạo viết ạ.\"",
+          "errorCode": "B1"
+        },
+        {
+          "id": "b",
+          "text": "\"Dạ… tướng sĩ…\"",
+          "errorCode": "C4"
+        },
+        {
+          "id": "c",
+          "text": "\"Dạ, bài hịch làm cho tướng sĩ hăng hái luyện tập, quyết tâm đánh giặc ạ.\""
+        }
+      ],
+      "correctOptionId": "c",
+      "hint": "Câu hỏi hỏi về \"tác dụng\", tức là bài hịch đã làm thay đổi tướng sĩ thế nào. Em thử lại nhé."
+    },
+    {
+      "id": "write-1",
+      "type": "WRITE",
+      "skill": "NN",
+      "level": 2,
+      "prompt": "Vì sao quân dân nhà Trần đánh thắng quân Mông–Nguyên? Em hãy trả lời bằng 2–3 câu.",
+      "keyPoints": [
+        "Tinh thần đoàn kết, quyết tâm đánh giặc của toàn dân (ví dụ Hội nghị Diên Hồng, Hịch tướng sĩ)",
+        "Sự lãnh đạo tài giỏi của các vua Trần và Trần Hưng Đạo",
+        "Cách đánh đúng đắn (ví dụ kế \"vườn không nhà trống\", trận Bạch Đằng)"
+      ],
+      "sampleAnswer": "Nhà Trần thắng vì cả nước đoàn kết, quyết tâm đánh giặc, như các bô lão ở Hội nghị Diên Hồng đều hô \"Đánh!\". Các vua Trần và Trần Hưng Đạo chỉ huy rất giỏi, dùng kế vườn không nhà trống làm giặc thiếu lương thực rồi đánh tan ở sông Bạch Đằng.",
+      "graderNote": "Chấp nhận nếu học sinh nêu Hịch tướng sĩ thay cho Hội nghị Diên Hồng.",
+      "hint": "Em có thể bắt đầu bằng: \"Nhà Trần thắng vì… Ngoài ra còn vì…\""
+    },
+    {
+      "id": "speak-1",
+      "type": "SPEAK",
+      "skill": "NB",
+      "level": 2,
+      "prompt": "Em hãy kể ngắn gọn về trận Bạch Đằng năm 1288: ai chỉ huy, và quân ta đã đánh giặc bằng cách nào?",
+      "keyPoints": [
+        "Trần Hưng Đạo chỉ huy",
+        "Đóng cọc gỗ dưới lòng sông Bạch Đằng",
+        "Nước triều rút, thuyền giặc mắc cọc, quân ta đánh tan giặc"
+      ],
+      "sampleAnswer": "Trận Bạch Đằng năm 1288 do Trần Hưng Đạo chỉ huy. Quân ta đóng cọc gỗ dưới lòng sông, nhử giặc vào lúc nước lên. Khi nước rút, thuyền giặc mắc cọc, quân ta đánh tan giặc và bắt sống Ô Mã Nhi.",
+      "hint": "Em có thể nói theo 3 ý: ai chỉ huy, quân ta chuẩn bị gì trên sông, và chuyện gì xảy ra khi nước rút."
+    },
+    {
+      "id": "q-nb-1",
+      "type": "MCQ",
+      "skill": "NB",
+      "level": 1,
+      "prompt": "Ai là người chỉ huy quân dân nhà Trần trong trận Bạch Đằng năm 1288?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ngô Quyền",
+          "errorCode": "A1"
+        },
+        {
+          "id": "b",
+          "text": "Trần Hưng Đạo"
+        },
+        {
+          "id": "c",
+          "text": "Lê Lợi",
+          "errorCode": "A1"
+        },
+        {
+          "id": "d",
+          "text": "Lý Thường Kiệt",
+          "errorCode": "A1"
+        }
+      ],
+      "correctOptionId": "b",
+      "hint": "Em thử nhớ lại vị tướng viết \"Hịch tướng sĩ\" nhé."
+    },
+    {
+      "id": "q-nb-2",
+      "type": "MCQ",
+      "skill": "NB",
+      "level": 2,
+      "prompt": "Trận Bạch Đằng năm 1288 thuộc lần kháng chiến thứ mấy chống quân Mông–Nguyên?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lần thứ nhất",
+          "errorCode": "A2"
+        },
+        {
+          "id": "b",
+          "text": "Lần thứ hai",
+          "errorCode": "A2"
+        },
+        {
+          "id": "c",
+          "text": "Lần thứ ba"
+        }
+      ],
+      "correctOptionId": "c",
+      "hint": "Ba lần kháng chiến diễn ra vào các năm 1258, 1285 và 1287–1288."
+    },
+    {
+      "id": "q-nb-3",
+      "type": "MCQ",
+      "skill": "NB",
+      "level": 2,
+      "prompt": "Hội nghị Diên Hồng là hội nghị nhà Trần mời ai đến để hỏi ý kiến đánh giặc?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Các bô lão trong cả nước"
+        },
+        {
+          "id": "b",
+          "text": "Các vương hầu, tướng lĩnh",
+          "errorCode": "A3"
+        },
+        {
+          "id": "c",
+          "text": "Sứ giả nhà Nguyên",
+          "errorCode": "A4"
+        }
+      ],
+      "correctOptionId": "a",
+      "hint": "Đây là hội nghị mà những người cao tuổi đồng thanh hô \"Đánh!\"."
+    },
+    {
+      "id": "q-nn-1",
+      "type": "MCQ",
+      "skill": "NN",
+      "level": 2,
+      "prompt": "Vì sao nhà Trần thực hiện kế \"vườn không nhà trống\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Để quân giặc thiếu lương thực, suy yếu dần"
+        },
+        {
+          "id": "b",
+          "text": "Vì nhà Trần sợ hãi nên bỏ chạy",
+          "errorCode": "A4"
+        },
+        {
+          "id": "c",
+          "text": "Vì quân Nguyên đã rút về nước",
+          "errorCode": "B2"
+        }
+      ],
+      "correctOptionId": "a",
+      "hint": "Em nghĩ xem quân giặc ở xa đến sẽ cần gì để đánh lâu dài nhé."
+    },
+    {
+      "id": "q-yc-1",
+      "type": "MCQ",
+      "skill": "YC",
+      "level": 2,
+      "passage": "Trước nguy cơ quân Nguyên xâm lược, nhà Trần mời các bô lão trong cả nước về kinh thành dự Hội nghị Diên Hồng để hỏi nên hoà hay nên đánh. Các bô lão đồng thanh hô \"Đánh!\".",
+      "prompt": "Ý chính của đoạn văn trên là gì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cả nước đồng lòng, quyết tâm đánh giặc"
+        },
+        {
+          "id": "b",
+          "text": "Hội nghị diễn ra ở điện Diên Hồng",
+          "errorCode": "B1"
+        },
+        {
+          "id": "c",
+          "text": "Các bô lão đi về kinh thành",
+          "errorCode": "B1"
+        }
+      ],
+      "correctOptionId": "a",
+      "hint": "Em đọc lại câu cuối xem các bô lão muốn nói điều gì nhé."
+    },
+    {
+      "id": "q-sx-1",
+      "type": "ORDER",
+      "skill": "SX",
+      "level": 2,
+      "prompt": "Sắp xếp các sự kiện sau theo đúng thứ tự thời gian.",
+      "items": [
+        {
+          "id": "bachdang",
+          "text": "Trận Bạch Đằng (1288)"
+        },
+        {
+          "id": "binhthan",
+          "text": "Hội nghị Bình Than (1282)"
+        },
+        {
+          "id": "dienhong",
+          "text": "Hội nghị Diên Hồng (đầu năm 1285)"
+        }
+      ],
+      "correctOrder": [
+        "binhthan",
+        "dienhong",
+        "bachdang"
+      ],
+      "orderErrorCode": "B4",
+      "hint": "Em nhìn vào năm diễn ra của từng sự kiện nhé."
+    },
+    {
+      "id": "q-nn-w1",
+      "type": "WRITE",
+      "skill": "NN",
+      "level": 3,
+      "prompt": "Vì sao quân dân nhà Trần đánh thắng quân Mông–Nguyên? Em hãy trả lời bằng 2–3 câu.",
+      "keyPoints": [
+        "Tinh thần đoàn kết, quyết tâm đánh giặc của toàn dân (Hội nghị Diên Hồng, Hịch tướng sĩ)",
+        "Sự lãnh đạo tài giỏi của các vua Trần và Trần Hưng Đạo",
+        "Cách đánh đúng đắn (kế \"vườn không nhà trống\", trận Bạch Đằng)"
+      ],
+      "sampleAnswer": "Nhà Trần thắng vì cả nước đoàn kết, quyết tâm đánh giặc. Các vua Trần và Trần Hưng Đạo lãnh đạo tài giỏi, dùng kế vườn không nhà trống rồi đánh tan giặc ở sông Bạch Đằng.",
+      "graderNote": "Chấp nhận nếu học sinh nêu Hịch tướng sĩ thay cho Hội nghị Diên Hồng."
+    },
+    {
+      "id": "q-dd-w1",
+      "type": "WRITE",
+      "skill": "DD",
+      "level": 2,
+      "prompt": "Em hãy viết 2–3 câu giới thiệu về Hội nghị Diên Hồng.",
+      "keyPoints": [
+        "Nhà Trần mời các bô lão trong cả nước về dự hội nghị",
+        "Hỏi ý kiến nên hoà hay nên đánh quân Nguyên",
+        "Các bô lão đồng thanh hô \"Đánh!\", thể hiện ý chí đoàn kết, quyết tâm"
+      ],
+      "sampleAnswer": "Hội nghị Diên Hồng là hội nghị nhà Trần mời các bô lão trong cả nước về hỏi nên hoà hay nên đánh quân Nguyên. Các bô lão đồng thanh hô \"Đánh!\", thể hiện cả nước đoàn kết, quyết tâm đánh giặc."
+    },
+    {
+      "id": "q-ln-s1",
+      "type": "SPEAK",
+      "skill": "LN",
+      "level": 2,
+      "prompt": "Em hãy nói 2–3 câu kể về trận Bạch Đằng năm 1288.",
+      "keyPoints": [
+        "Trần Hưng Đạo chỉ huy",
+        "Cắm cọc gỗ đầu bịt sắt dưới lòng sông Bạch Đằng",
+        "Lợi dụng thuỷ triều rút, tiêu diệt đoàn thuyền của giặc"
+      ],
+      "sampleAnswer": "Năm 1288, Trần Hưng Đạo cho quân cắm cọc gỗ đầu bịt sắt dưới lòng sông Bạch Đằng. Khi nước triều rút, thuyền giặc mắc cọc và bị quân ta tiêu diệt."
+    }
+  ],
+  "snapshots": [
+    {
+      "studentId": "hs-an",
+      "weekStart": "2026-11-02",
+      "scores": {
+        "NB": 68,
+        "YC": 64,
+        "NN": 70,
+        "SX": 62,
+        "DD": 66,
+        "LN": 60
+      },
+      "average": 65
+    },
+    {
+      "studentId": "hs-an",
+      "weekStart": "2026-11-09",
+      "scores": {
+        "NB": 72,
+        "YC": 68,
+        "NN": 74,
+        "SX": 66,
+        "DD": 70,
+        "LN": 64
+      },
+      "average": 69
+    },
+    {
+      "studentId": "hs-an",
+      "weekStart": "2026-11-16",
+      "scores": {
+        "NB": 78,
+        "YC": 72,
+        "NN": 80,
+        "SX": 70,
+        "DD": 75,
+        "LN": 68
+      },
+      "average": 74
+    },
+    {
+      "studentId": "hs-binh",
+      "weekStart": "2026-11-02",
+      "scores": {
+        "NB": 55,
+        "YC": 50,
+        "NN": 35,
+        "SX": 52,
+        "DD": 60,
+        "LN": 50
+      },
+      "average": 50
+    },
+    {
+      "studentId": "hs-binh",
+      "weekStart": "2026-11-09",
+      "scores": {
+        "NB": 60,
+        "YC": 52,
+        "NN": 38,
+        "SX": 56,
+        "DD": 64,
+        "LN": 54
+      },
+      "average": 54
+    },
+    {
+      "studentId": "hs-binh",
+      "weekStart": "2026-11-16",
+      "scores": {
+        "NB": 65,
+        "YC": 58,
+        "NN": 45,
+        "SX": 60,
+        "DD": 70,
+        "LN": 62
+      },
+      "average": 60
+    },
+    {
+      "studentId": "hs-cuong",
+      "weekStart": "2026-11-02",
+      "scores": {
+        "NB": 52,
+        "YC": 45,
+        "NN": 55,
+        "SX": 58,
+        "DD": 48,
+        "LN": 60
+      },
+      "average": 53
+    },
+    {
+      "studentId": "hs-cuong",
+      "weekStart": "2026-11-09",
+      "scores": {
+        "NB": 50,
+        "YC": 42,
+        "NN": 54,
+        "SX": 56,
+        "DD": 46,
+        "LN": 58
+      },
+      "average": 51
+    },
+    {
+      "studentId": "hs-cuong",
+      "weekStart": "2026-11-16",
+      "scores": {
+        "NB": 48,
+        "YC": 40,
+        "NN": 52,
+        "SX": 55,
+        "DD": 45,
+        "LN": 60
+      },
+      "average": 50
+    },
+    {
+      "studentId": "hs-dung",
+      "weekStart": "2026-11-02",
+      "scores": {
+        "NB": 88,
+        "YC": 85,
+        "NN": 84,
+        "SX": 88,
+        "DD": 84,
+        "LN": 86
+      },
+      "average": 86
+    },
+    {
+      "studentId": "hs-dung",
+      "weekStart": "2026-11-09",
+      "scores": {
+        "NB": 90,
+        "YC": 88,
+        "NN": 86,
+        "SX": 90,
+        "DD": 86,
+        "LN": 88
+      },
+      "average": 88
+    },
+    {
+      "studentId": "hs-dung",
+      "weekStart": "2026-11-16",
+      "scores": {
+        "NB": 85,
+        "YC": 80,
+        "NN": 78,
+        "SX": 82,
+        "DD": 76,
+        "LN": 74
+      },
+      "average": 79
+    },
+    {
+      "studentId": "hs-ha",
+      "weekStart": "2026-11-09",
+      "scores": {
+        "NB": 80,
+        "YC": 79,
+        "NN": 78,
+        "SX": 82,
+        "DD": 80,
+        "LN": 77
+      },
+      "average": 79
+    },
+    {
+      "studentId": "hs-ha",
+      "weekStart": "2026-11-16",
+      "scores": {
+        "NB": 82,
+        "YC": 80,
+        "NN": 78,
+        "SX": 84,
+        "DD": 80,
+        "LN": 76
+      },
+      "average": 80
+    },
+    {
+      "studentId": "hs-khanh",
+      "weekStart": "2026-11-02",
+      "scores": {
+        "NB": 60,
+        "YC": 58,
+        "NN": 57,
+        "SX": 46,
+        "DD": 62,
+        "LN": 58
+      },
+      "average": 57
+    },
+    {
+      "studentId": "hs-khanh",
+      "weekStart": "2026-11-09",
+      "scores": {
+        "NB": 63,
+        "YC": 60,
+        "NN": 57,
+        "SX": 44,
+        "DD": 62,
+        "LN": 60
+      },
+      "average": 58
+    },
+    {
+      "studentId": "hs-khanh",
+      "weekStart": "2026-11-16",
+      "scores": {
+        "NB": 62,
+        "YC": 60,
+        "NN": 58,
+        "SX": 43,
+        "DD": 64,
+        "LN": 61
+      },
+      "average": 58
+    },
+    {
+      "studentId": "hs-linh",
+      "weekStart": "2026-11-09",
+      "scores": {
+        "NB": 78,
+        "YC": 74,
+        "NN": 76,
+        "SX": 72,
+        "DD": 72,
+        "LN": 70
+      },
+      "average": 74
+    },
+    {
+      "studentId": "hs-linh",
+      "weekStart": "2026-11-16",
+      "scores": {
+        "NB": 70,
+        "YC": 62,
+        "NN": 66,
+        "SX": 64,
+        "DD": 60,
+        "LN": 58
+      },
+      "average": 63
+    },
+    {
+      "studentId": "hs-minh",
+      "weekStart": "2026-11-09",
+      "scores": {
+        "NB": 70,
+        "YC": 70,
+        "NN": 66,
+        "SX": 72,
+        "DD": 66,
+        "LN": 64
+      },
+      "average": 68
+    },
+    {
+      "studentId": "hs-minh",
+      "weekStart": "2026-11-16",
+      "scores": {
+        "NB": 72,
+        "YC": 70,
+        "NN": 68,
+        "SX": 74,
+        "DD": 66,
+        "LN": 64
+      },
+      "average": 69
+    },
+    {
+      "studentId": "hs-nam",
+      "weekStart": "2026-11-09",
+      "scores": {
+        "NB": 70,
+        "YC": 66,
+        "NN": 62,
+        "SX": 68,
+        "DD": 62,
+        "LN": 55
+      },
+      "average": 64
+    },
+    {
+      "studentId": "hs-nam",
+      "weekStart": "2026-11-16",
+      "scores": {
+        "NB": 70,
+        "YC": 66,
+        "NN": 64,
+        "SX": 68,
+        "DD": 62,
+        "LN": 47
+      },
+      "average": 63
+    },
+    {
+      "studentId": "hs-huy",
+      "weekStart": "2026-11-09",
+      "scores": {
+        "NB": 82,
+        "YC": 78,
+        "NN": 80,
+        "SX": 84,
+        "DD": 76,
+        "LN": 76
+      },
+      "average": 79
+    },
+    {
+      "studentId": "hs-huy",
+      "weekStart": "2026-11-16",
+      "scores": {
+        "NB": 88,
+        "YC": 84,
+        "NN": 86,
+        "SX": 90,
+        "DD": 82,
+        "LN": 80
+      },
+      "average": 85
+    },
+    {
+      "studentId": "hs-quan",
+      "weekStart": "2026-11-02",
+      "scores": {
+        "NB": 50,
+        "YC": 48,
+        "NN": 55,
+        "SX": 56,
+        "DD": 52,
+        "LN": 57
+      },
+      "average": 53
+    },
+    {
+      "studentId": "hs-quan",
+      "weekStart": "2026-11-09",
+      "scores": {
+        "NB": 47,
+        "YC": 46,
+        "NN": 53,
+        "SX": 54,
+        "DD": 49,
+        "LN": 55
+      },
+      "average": 51
+    },
+    {
+      "studentId": "hs-quan",
+      "weekStart": "2026-11-16",
+      "scores": {
+        "NB": 45,
+        "YC": 48,
+        "NN": 52,
+        "SX": 55,
+        "DD": 50,
+        "LN": 56
+      },
+      "average": 51
+    },
+    {
+      "studentId": "hs-tuan",
+      "weekStart": "2026-11-09",
+      "scores": {
+        "NB": 74,
+        "YC": 72,
+        "NN": 72,
+        "SX": 76,
+        "DD": 70,
+        "LN": 68
+      },
+      "average": 72
+    },
+    {
+      "studentId": "hs-tuan",
+      "weekStart": "2026-11-16",
+      "scores": {
+        "NB": 70,
+        "YC": 68,
+        "NN": 66,
+        "SX": 72,
+        "DD": 64,
+        "LN": 62
+      },
+      "average": 67
+    },
+    {
+      "studentId": "hs-phuong",
+      "weekStart": "2026-11-16",
+      "scores": {
+        "NB": 76,
+        "YC": 74,
+        "NN": 72,
+        "SX": 78,
+        "DD": 70,
+        "LN": 68
+      },
+      "average": 73
+    }
+  ],
+  "weekProgress": {
+    "hs-an": {
+      "assigned": 8,
+      "completed": 7
+    },
+    "hs-binh": {
+      "assigned": 8,
+      "completed": 7
+    },
+    "hs-cuong": {
+      "assigned": 8,
+      "completed": 5
+    },
+    "hs-dung": {
+      "assigned": 8,
+      "completed": 7
+    },
+    "hs-hoa": {
+      "assigned": 8,
+      "completed": 0
+    },
+    "hs-huy": {
+      "assigned": 8,
+      "completed": 8
+    },
+    "hs-ha": {
+      "assigned": 8,
+      "completed": 7
+    },
+    "hs-khanh": {
+      "assigned": 8,
+      "completed": 8
+    },
+    "hs-linh": {
+      "assigned": 8,
+      "completed": 7
+    },
+    "hs-minh": {
+      "assigned": 8,
+      "completed": 3
+    },
+    "hs-nam": {
+      "assigned": 8,
+      "completed": 8
+    },
+    "hs-phuong": {
+      "assigned": 8,
+      "completed": 7
+    },
+    "hs-quan": {
+      "assigned": 8,
+      "completed": 6
+    },
+    "hs-thao": {
+      "assigned": 8,
+      "completed": 0
+    },
+    "hs-tuan": {
+      "assigned": 8,
+      "completed": 7
+    }
+  },
+  "attempts": [
+    {
+      "id": "att-1",
+      "studentId": "hs-an",
+      "questionId": "q-nb-1",
+      "answer": {
+        "optionId": "b"
+      },
+      "startedAt": "2026-11-16T01:59:20.000Z",
+      "submittedAt": "2026-11-16T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": true,
+      "result": "PASS",
+      "errorCodes": [],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-2",
+      "studentId": "hs-an",
+      "questionId": "q-nn-1",
+      "answer": {
+        "optionId": "c"
+      },
+      "startedAt": "2026-11-16T01:59:20.000Z",
+      "submittedAt": "2026-11-16T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": false,
+      "result": "FAIL",
+      "errorCodes": [
+        "B2"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-3",
+      "studentId": "hs-an",
+      "questionId": "q-sx-1",
+      "answer": {
+        "order": [
+          "binhthan",
+          "dienhong",
+          "bachdang"
+        ]
+      },
+      "startedAt": "2026-11-17T01:59:20.000Z",
+      "submittedAt": "2026-11-17T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": true,
+      "result": "PASS",
+      "errorCodes": [],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-4",
+      "studentId": "hs-binh",
+      "questionId": "q-nn-1",
+      "answer": {
+        "optionId": "c"
+      },
+      "startedAt": "2026-11-13T01:59:20.000Z",
+      "submittedAt": "2026-11-13T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": false,
+      "result": "FAIL",
+      "errorCodes": [
+        "B2"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-5",
+      "studentId": "hs-binh",
+      "questionId": "q-nb-2",
+      "answer": {
+        "optionId": "c"
+      },
+      "startedAt": "2026-11-16T01:59:20.000Z",
+      "submittedAt": "2026-11-16T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": true,
+      "result": "PASS",
+      "errorCodes": [],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-6",
+      "studentId": "hs-binh",
+      "questionId": "q-yc-1",
+      "answer": {
+        "optionId": "a"
+      },
+      "startedAt": "2026-11-17T01:59:20.000Z",
+      "submittedAt": "2026-11-17T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": true,
+      "result": "PASS",
+      "errorCodes": [],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-7",
+      "studentId": "hs-cuong",
+      "questionId": "q-nb-1",
+      "answer": {
+        "optionId": "a"
+      },
+      "startedAt": "2026-11-16T01:59:20.000Z",
+      "submittedAt": "2026-11-16T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": false,
+      "result": "FAIL",
+      "errorCodes": [
+        "A1"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-8",
+      "studentId": "hs-cuong",
+      "questionId": "q-nb-2",
+      "answer": {
+        "optionId": "b"
+      },
+      "startedAt": "2026-11-16T01:59:20.000Z",
+      "submittedAt": "2026-11-16T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": false,
+      "result": "FAIL",
+      "errorCodes": [
+        "A2"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-9",
+      "studentId": "hs-cuong",
+      "questionId": "q-yc-1",
+      "answer": {
+        "optionId": "b"
+      },
+      "startedAt": "2026-11-17T01:59:57.000Z",
+      "submittedAt": "2026-11-17T02:00:00.000Z",
+      "durationMs": 3000,
+      "correct": false,
+      "result": "FAIL",
+      "errorCodes": [
+        "B1",
+        "D2"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-10",
+      "studentId": "hs-cuong",
+      "questionId": "q-sx-1",
+      "answer": {
+        "order": [
+          "bachdang",
+          "binhthan",
+          "dienhong"
+        ]
+      },
+      "startedAt": "2026-11-17T01:59:20.000Z",
+      "submittedAt": "2026-11-17T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": false,
+      "result": "FAIL",
+      "errorCodes": [
+        "B4"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-11",
+      "studentId": "hs-dung",
+      "questionId": "q-nb-3",
+      "answer": {
+        "optionId": "b"
+      },
+      "startedAt": "2026-11-16T01:59:20.000Z",
+      "submittedAt": "2026-11-16T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": false,
+      "result": "FAIL",
+      "errorCodes": [
+        "A3"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-12",
+      "studentId": "hs-dung",
+      "questionId": "q-sx-1",
+      "answer": {
+        "order": [
+          "binhthan",
+          "dienhong",
+          "bachdang"
+        ]
+      },
+      "startedAt": "2026-11-17T01:59:20.000Z",
+      "submittedAt": "2026-11-17T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": true,
+      "result": "PASS",
+      "errorCodes": [],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-13",
+      "studentId": "hs-khanh",
+      "questionId": "q-sx-1",
+      "answer": {
+        "order": [
+          "bachdang",
+          "binhthan",
+          "dienhong"
+        ]
+      },
+      "startedAt": "2026-11-13T01:59:20.000Z",
+      "submittedAt": "2026-11-13T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": false,
+      "result": "FAIL",
+      "errorCodes": [
+        "B4"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-14",
+      "studentId": "hs-khanh",
+      "questionId": "q-sx-1",
+      "answer": {
+        "order": [
+          "bachdang",
+          "binhthan",
+          "dienhong"
+        ]
+      },
+      "startedAt": "2026-11-16T01:59:20.000Z",
+      "submittedAt": "2026-11-16T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": false,
+      "result": "FAIL",
+      "errorCodes": [
+        "B4"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-15",
+      "studentId": "hs-khanh",
+      "questionId": "q-nb-2",
+      "answer": {
+        "optionId": "a"
+      },
+      "startedAt": "2026-11-17T01:59:20.000Z",
+      "submittedAt": "2026-11-17T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": false,
+      "result": "FAIL",
+      "errorCodes": [
+        "A2"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-16",
+      "studentId": "hs-quan",
+      "questionId": "q-nb-2",
+      "answer": {
+        "optionId": "a"
+      },
+      "startedAt": "2026-11-16T01:59:20.000Z",
+      "submittedAt": "2026-11-16T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": false,
+      "result": "FAIL",
+      "errorCodes": [
+        "A2"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-17",
+      "studentId": "hs-quan",
+      "questionId": "q-nb-3",
+      "answer": {
+        "optionId": "b"
+      },
+      "startedAt": "2026-11-16T01:59:20.000Z",
+      "submittedAt": "2026-11-16T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": false,
+      "result": "FAIL",
+      "errorCodes": [
+        "A3"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-18",
+      "studentId": "hs-quan",
+      "questionId": "q-yc-1",
+      "answer": {
+        "optionId": "c"
+      },
+      "startedAt": "2026-11-17T01:59:20.000Z",
+      "submittedAt": "2026-11-17T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": false,
+      "result": "FAIL",
+      "errorCodes": [
+        "B1"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-19",
+      "studentId": "hs-linh",
+      "questionId": "q-nb-2",
+      "answer": {
+        "optionId": "b"
+      },
+      "startedAt": "2026-11-16T01:59:20.000Z",
+      "submittedAt": "2026-11-16T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": false,
+      "result": "FAIL",
+      "errorCodes": [
+        "A2"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-20",
+      "studentId": "hs-nam",
+      "questionId": "q-nb-1",
+      "answer": {
+        "optionId": "b"
+      },
+      "startedAt": "2026-11-16T01:59:20.000Z",
+      "submittedAt": "2026-11-16T02:00:00.000Z",
+      "durationMs": 40000,
+      "correct": true,
+      "result": "PASS",
+      "errorCodes": [],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-21",
+      "studentId": "hs-binh",
+      "questionId": "q-nn-w1",
+      "answer": {
+        "text": "Vì Trần Hưng Đạo rất giỏi và nhà Trần dùng kế vườn không nhà trống. Quân Nguyên thua ở sông Bạch Đằng nên phải rút về nước."
+      },
+      "startedAt": "2026-11-16T03:28:00.000Z",
+      "submittedAt": "2026-11-16T03:30:00.000Z",
+      "durationMs": 120000,
+      "rubric": {
+        "content": 4.7,
+        "focus": 1,
+        "expression": 1,
+        "total": 6.5
+      },
+      "result": "PARTIAL",
+      "errorCodes": [
+        "B2",
+        "B3"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-22",
+      "studentId": "hs-cuong",
+      "questionId": "q-nn-w1",
+      "answer": {
+        "text": "Trần Hưng Đạo. Bạch Đằng."
+      },
+      "startedAt": "2026-11-16T03:28:00.000Z",
+      "submittedAt": "2026-11-16T03:30:00.000Z",
+      "durationMs": 120000,
+      "rubric": {
+        "content": 1.2,
+        "focus": 0,
+        "expression": 0,
+        "total": 1
+      },
+      "result": "FAIL",
+      "errorCodes": [
+        "C2",
+        "B3"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-23",
+      "studentId": "hs-an",
+      "questionId": "q-dd-w1",
+      "answer": {
+        "text": "Hội nghị Diên Hồng là nhà Trần mời các cụ già cả nước về. Hỏi các cụ là có nên đánh giặc Nguyên không hay là hoà. Các cụ đều hô đánh, ai cũng muốn đánh giặc."
+      },
+      "startedAt": "2026-11-17T03:28:00.000Z",
+      "submittedAt": "2026-11-17T03:30:00.000Z",
+      "durationMs": 120000,
+      "rubric": {
+        "content": 2.3,
+        "focus": 1,
+        "expression": 0.5,
+        "total": 4
+      },
+      "result": "FAIL",
+      "errorCodes": [
+        "C3"
+      ],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-24",
+      "studentId": "hs-dung",
+      "questionId": "q-ln-s1",
+      "answer": {
+        "text": "Dạ, năm 1288 Trần Hưng Đạo cho cắm cọc dưới sông Bạch Đằng. Khi nước rút thì thuyền giặc bị mắc cọc, quân ta đánh tan giặc ạ.",
+        "audioUri": "mock://audio/hs-dung-q-ln-s1.m4a"
+      },
+      "startedAt": "2026-11-17T03:28:00.000Z",
+      "submittedAt": "2026-11-17T03:30:00.000Z",
+      "durationMs": 120000,
+      "rubric": {
+        "content": 6,
+        "focus": 2,
+        "expression": 1,
+        "total": 9
+      },
+      "result": "PASS",
+      "errorCodes": [],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-25",
+      "studentId": "hs-nam",
+      "questionId": "q-ln-s1",
+      "answer": {
+        "text": "Dạ… Trần Hưng Đạo… [không nghe rõ] … cọc … sông ạ",
+        "audioUri": "mock://audio/hs-nam-q-ln-s1.m4a"
+      },
+      "startedAt": "2026-11-17T03:28:00.000Z",
+      "submittedAt": "2026-11-17T03:30:00.000Z",
+      "durationMs": 120000,
+      "errorCodes": [],
+      "gradingStatus": "NEEDS_REVIEW",
+      "synced": true
+    },
+    {
+      "id": "att-26",
+      "studentId": "hs-linh",
+      "questionId": "q-nn-w1",
+      "answer": {
+        "text": "Nhà Trần thắng vì nhân dân đoàn kết và Trần Hưng Đạo chỉ huy giỏi. Trận Bạch Đằng quân ta đánh rất hay."
+      },
+      "startedAt": "2026-11-16T03:28:00.000Z",
+      "submittedAt": "2026-11-16T03:30:00.000Z",
+      "durationMs": 120000,
+      "rubric": {
+        "content": 5.8,
+        "focus": 1,
+        "expression": 1,
+        "total": 8
+      },
+      "result": "PASS",
+      "errorCodes": [],
+      "gradingStatus": "GRADED",
+      "synced": true
+    },
+    {
+      "id": "att-27",
+      "studentId": "hs-ha",
+      "questionId": "q-nn-w1",
+      "answer": {
+        "text": "Nhà Trần thắng vì cả nước đồng lòng đánh giặc, vua Trần và Trần Hưng Đạo chỉ huy giỏi, lại có cách đánh hay như vườn không nhà trống và trận Bạch Đằng."
+      },
+      "startedAt": "2026-11-13T03:28:00.000Z",
+      "submittedAt": "2026-11-13T03:30:00.000Z",
+      "durationMs": 120000,
+      "rubric": {
+        "content": 7,
+        "focus": 2,
+        "expression": 1,
+        "total": 10
+      },
+      "result": "PASS",
+      "errorCodes": [],
+      "gradingStatus": "TEACHER_EDITED",
+      "synced": true
+    }
+  ],
+  "proposals": [
+    {
+      "id": "prop-1",
+      "kind": "SUPPORT_LEVEL",
+      "studentIds": [
+        "hs-khanh"
+      ],
+      "title": "Đưa em Bùi Ngọc Khánh về mức hỗ trợ nhiều – Sắp xếp sự kiện",
+      "body": "Em Khánh có điểm năng lực 43/100 ở kỹ năng Sắp xếp sự kiện và không tăng 2 tuần liền. Đề xuất đưa em về bậc 1, kèm trục thời gian, trong 1 tuần.",
+      "decision": "PENDING",
+      "createdDaysAgo": 5
+    },
+    {
+      "id": "prop-2",
+      "kind": "WEEKLY_PLAN",
+      "studentIds": [
+        "hs-binh"
+      ],
+      "title": "Kế hoạch tuần tới cho em Trần Thị Bình",
+      "body": "Tuần tới, em Bình tập trung kỹ năng Hiểu nguyên nhân: 8 bài, độ khó bậc 2, hỗ trợ bằng câu mẫu. Lý do: em mắc lỗi B2 (nhầm nguyên nhân với kết quả) nhiều lần trong tuần.",
+      "decision": "PENDING",
+      "createdDaysAgo": 1
+    },
+    {
+      "id": "prop-3",
+      "kind": "AI_COMMENT",
+      "studentIds": [
+        "hs-an"
+      ],
+      "title": "Nhận xét về em Nguyễn Văn An",
+      "body": "Em An nắm tốt các mốc thời gian của ba lần kháng chiến. Em còn nhầm giữa nguyên nhân và kết quả, cần luyện thêm cách trả lời câu hỏi \"vì sao\".",
+      "decision": "PENDING",
+      "createdDaysAgo": 1
+    },
+    {
+      "id": "prop-4",
+      "kind": "GROUP_REVIEW",
+      "studentIds": [
+        "hs-cuong",
+        "hs-khanh",
+        "hs-quan"
+      ],
+      "title": "Giao bài ôn \"Trục thời gian ba lần kháng chiến\" cho 3 em",
+      "body": "3/15 em lớp 7A nhầm mốc thời gian giữa ba lần kháng chiến (lỗi A2). Đề xuất giao bài ôn \"Trục thời gian ba lần kháng chiến\" cho các em này, hạn trong 3 ngày.",
+      "decision": "PENDING",
+      "createdDaysAgo": 2
+    },
+    {
+      "id": "prop-5",
+      "kind": "MEET_STUDENT",
+      "studentIds": [
+        "hs-quan"
+      ],
+      "title": "Gặp riêng em Trịnh Minh Quân",
+      "body": "Em Quân ở mức 🔴 Cần hỗ trợ 2 tuần liền (Nhận biết thông tin 45, Xác định ý chính 48). Đề nghị cô gặp riêng em để tìm hiểu nguyên nhân.",
+      "decision": "PENDING",
+      "createdDaysAgo": 0
+    },
+    {
+      "id": "prop-6",
+      "kind": "AI_COMMENT",
+      "studentIds": [
+        "hs-huy"
+      ],
+      "title": "Nhận xét về em Vũ Đức Huy",
+      "body": "Em Huy tiến bộ đều ở cả 6 kỹ năng, đặc biệt là Sắp xếp sự kiện.",
+      "decision": "EDITED",
+      "editedBody": "Em Huy tiến bộ đều ở cả 6 kỹ năng, nổi bật là Sắp xếp sự kiện. Em nên luyện thêm phần trả lời bằng lời nói cho tự tin hơn.",
+      "createdDaysAgo": 8
+    }
+  ]
+}

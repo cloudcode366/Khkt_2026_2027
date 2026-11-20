@@ -1,0 +1,167 @@
+using Khkt.Api.Domain;
+
+namespace Khkt.Api.Data;
+
+public sealed class UserEntity
+{
+    public required string Id { get; set; }
+    public Role Role { get; set; }
+    public required string FullName { get; set; }
+    public required string Username { get; set; }
+    public required string PasswordHash { get; set; }
+    public bool MustChangePassword { get; set; }
+    public string? DateOfBirth { get; set; }
+    public List<string> ClassIds { get; set; } = [];
+
+    public UserDto ToDto() => new()
+    {
+        Id = Id, Role = Role, FullName = FullName, Username = Username,
+        MustChangePassword = MustChangePassword, ClassIds = [.. ClassIds], DateOfBirth = DateOfBirth,
+    };
+}
+
+public sealed class ClassEntity
+{
+    public required string Id { get; set; }
+    public required string Name { get; set; }
+    public required string TeacherId { get; set; }
+    public List<string> StudentIds { get; set; } = [];
+
+    public ClassRoomDto ToDto() => new(Id, Name, TeacherId, [.. StudentIds]);
+}
+
+/// <summary>Câu hỏi lưu nguyên dạng JSON của kiểu Question (TS) để không lệch hợp đồng.</summary>
+public sealed class QuestionEntity
+{
+    public required string Id { get; set; }
+    public required QuestionDto Data { get; set; }
+}
+
+public sealed class AssessmentEntity
+{
+    public required string Id { get; set; }
+    public required string Title { get; set; }
+    public List<string> QuestionIds { get; set; } = [];
+}
+
+public sealed class AttemptEntity
+{
+    public required string Id { get; set; }
+    public required string StudentId { get; set; }
+    public required string QuestionId { get; set; }
+    public required AttemptAnswer Answer { get; set; }
+    public required string StartedAt { get; set; }
+    public required string SubmittedAt { get; set; }
+    /// <summary>Bản UTC của SubmittedAt để sắp xếp/lọc theo tuần.</summary>
+    public DateTimeOffset SubmittedAtUtc { get; set; }
+    public long DurationMs { get; set; }
+    public bool? Correct { get; set; }
+    public RubricScore? Rubric { get; set; }
+    public AttemptResult? Result { get; set; }
+    public List<ErrorCode> ErrorCodes { get; set; } = [];
+    public GradingStatus GradingStatus { get; set; }
+    public DateTimeOffset ReceivedAt { get; set; }
+    public GradingNotes? GradingNotes { get; set; }
+    /// <summary>Số lần đã thử chấm (lỗi mạng/API) — quá giới hạn thì NEEDS_REVIEW.</summary>
+    public int GradingTries { get; set; }
+
+    // Ghi âm (chỉ SPEAK): đường dẫn tương đối trong thư mục ghi âm, xoá sau 30 ngày.
+    public string? AudioPath { get; set; }
+    public DateTimeOffset? AudioSavedAt { get; set; }
+    public string? Transcript { get; set; }
+
+    public string? ReviewedBy { get; set; }
+    public DateTimeOffset? ReviewedAt { get; set; }
+
+    public AttemptDto ToDto(bool includeTeacherFields) => new()
+    {
+        Id = Id,
+        StudentId = StudentId,
+        QuestionId = QuestionId,
+        Answer = Answer,
+        StartedAt = StartedAt,
+        SubmittedAt = SubmittedAt,
+        DurationMs = DurationMs,
+        Correct = Correct,
+        Rubric = Rubric,
+        Result = Result,
+        // Mã lỗi vẫn gửi cho app học sinh (đúng kiểu GradingUpdate); UI app không hiển thị.
+        ErrorCodes = [.. ErrorCodes],
+        GradingStatus = GradingStatus,
+        Synced = true,
+        GradingNotes = includeTeacherFields ? GradingNotes : null,
+    };
+}
+
+public static class SnapshotSource
+{
+    /// <summary>Dữ liệu demo.</summary>
+    public const string Seed = "SEED";
+    /// <summary>Tạo từ bài đánh giá đầu vào (tính lại mỗi khi có bài mới được chấm, trong tuần đầu).</summary>
+    public const string Placement = "PLACEMENT";
+}
+
+public sealed class WeeklySnapshotEntity
+{
+    public required string StudentId { get; set; }
+    /// <summary>ISO yyyy-MM-dd, thứ Hai.</summary>
+    public required string WeekStart { get; set; }
+    public Dictionary<SkillCode, int?> Scores { get; set; } = [];
+    public double? Average { get; set; }
+    public string Source { get; set; } = SnapshotSource.Seed;
+
+    public WeeklySnapshotDto ToDto() => new(StudentId, WeekStart, Skills.All.ToDictionary(s => s, s => Scores.GetValueOrDefault(s)), Average);
+}
+
+public sealed class WeekProgressEntity
+{
+    public required string StudentId { get; set; }
+    public required string WeekStart { get; set; }
+    public int Assigned { get; set; }
+    public int Completed { get; set; }
+}
+
+public sealed class StatusOverrideEntity
+{
+    public required string StudentId { get; set; }
+    public StatusColor Color { get; set; }
+    public required string Reason { get; set; }
+    /// <summary>Màu GV đổi chỉ giữ tới lần đánh giá lại tuần sau.</summary>
+    public required string WeekStart { get; set; }
+    public required string TeacherId { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+}
+
+public sealed class ProposalEntity
+{
+    public required string Id { get; set; }
+    public ProposalKind Kind { get; set; }
+    public List<string> StudentIds { get; set; } = [];
+    public required string Title { get; set; }
+    public required string Body { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+    public ProposalDecision Decision { get; set; }
+    public string? RejectReason { get; set; }
+    public string? EditedBody { get; set; }
+    public string? DecidedBy { get; set; }
+    public DateTimeOffset? DecidedAt { get; set; }
+
+    public ProposalDto ToDto() => new()
+    {
+        Id = Id, Kind = Kind, StudentIds = [.. StudentIds], Title = Title, Body = Body,
+        CreatedAt = CreatedAt.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'"),
+        Decision = Decision, RejectReason = RejectReason, EditedBody = EditedBody,
+    };
+}
+
+/// <summary>K6: kết quả chấm theo hash (câu hỏi + câu trả lời) để chấm lại cùng bài ra cùng điểm.</summary>
+public sealed class GradingCacheEntity
+{
+    public required string Hash { get; set; }
+    public RubricScore? Rubric { get; set; }
+    public List<ErrorCode> ErrorCodes { get; set; } = [];
+    public GradingNotes? Notes { get; set; }
+    public GradingStatus Status { get; set; }
+    public required string GraderName { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+}

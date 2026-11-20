@@ -1,0 +1,69 @@
+# Backend KHKT 2026–2027: API + Postgres RIÊNG (không dùng tài nguyên của dự án khác trên server).
+# Chạy: cp .env.example .env  (điền giá trị)  →  docker compose up -d --build
+name: khkt2627
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: khkt2627-api:latest
+    container_name: khkt2627-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=${POSTGRES_DB:-khkt2627};Username=${POSTGRES_USER:-khkt2627};Password=${POSTGRES_PASSWORD:?Can dat POSTGRES_PASSWORD trong .env}"
+      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:?Can dat JWT_SIGNING_KEY trong .env}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      Grading__UseRealAi: ${USE_REAL_AI:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      Seed__Enabled: ${SEED_DEMO:-true}
+      Demo__CurrentWeek: ${DEMO_CURRENT_WEEK:-}
+      Audio__Root: /data/audio
+    volumes:
+      - khkt2627-audio:/data/audio
+    networks:
+      - internal
+      - proxy
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${TRAEFIK_NETWORK:-traefik}
+      traefik.http.routers.khkt2627-api.rule: Host(`${API_DOMAIN:-api.khkt2627.invalid}`)
+      traefik.http.routers.khkt2627-api.entrypoints: ${TRAEFIK_ENTRYPOINT:-web}
+      traefik.http.services.khkt2627-api.loadbalancer.server.port: "8080"
+
+  db:
+    image: postgres:17-alpine
+    container_name: khkt2627-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-khkt2627}
+      POSTGRES_USER: ${POSTGRES_USER:-khkt2627}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Can dat POSTGRES_PASSWORD trong .env}
+    volumes:
+      - khkt2627-pgdata:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  khkt2627-pgdata:
+    name: khkt2627-pgdata
+  khkt2627-audio:
+    name: khkt2627-audio
+
+networks:
+  internal:
+    name: khkt2627-internal
+  proxy:
+    # Mạng Docker mà Traefik đang dùng trên server (đã có sẵn, external).
+    name: ${TRAEFIK_NETWORK:-traefik}
+    external: true

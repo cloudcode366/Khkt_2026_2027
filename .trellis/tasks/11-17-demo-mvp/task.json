@@ -20,7 +20,8 @@
   "subtasks": [],
   "children": [
     "11-17-student-mobile-app",
-    "11-17-teacher-web"
+    "11-17-teacher-web",
+    "11-17-backend-api"
   ],
   "parent": null,
   "relatedFiles": [],

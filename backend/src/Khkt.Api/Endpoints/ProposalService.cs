@@ -1,0 +1,59 @@
+using Khkt.Api.Data;
+using Khkt.Api.Domain;
+using Microsoft.EntityFrameworkCore;
+
+namespace Khkt.Api.Endpoints;
+
+/// <summary>Body của ProposalAction (TS): { decision: 'ACCEPTED' } | { decision: 'EDITED', editedBody } | { decision: 'REJECTED', rejectReason? }.</summary>
+public sealed record DecisionRequest(ProposalDecision Decision, string? EditedBody, string? RejectReason);
+
+public sealed class ProposalService(AppDbContext db, AccessService access, WeekClock clock)
+{
+    private static bool IsApproved(ProposalEntity p) => p.Decision is ProposalDecision.ACCEPTED or ProposalDecision.EDITED;
+
+    /// <summary>Đề xuất liên quan tới học sinh của lớp. Ban giám hiệu chỉ thấy đề xuất đã duyệt (ACCEPTED / EDITED).</summary>
+    public async Task<List<ProposalDto>> ListAsync(UserEntity actor, string classId, CancellationToken ct)
+    {
+        var cls = await access.RequireClass(actor, classId, ct);
+        var all = await db.Proposals.AsNoTracking().ToListAsync(ct);
+        return all
+            .Where(p => p.StudentIds.Any(cls.StudentIds.Contains))
+            .Where(p => actor.Role == Role.TEACHER || IsApproved(p))
+            .OrderBy(p => p.CreatedAt)
+            .Select(p => p.ToDto())
+            .ToList();
+    }
+
+    /// <summary>Giáo viên Đồng ý / Chỉnh sửa / Không áp dụng. Chỉ xử lý được khi còn PENDING.</summary>
+    public async Task<ProposalDto> DecideAsync(UserEntity actor, string proposalId, DecisionRequest body, CancellationToken ct)
+    {
+        AccessService.RequireRole(actor, Role.TEACHER);
+        var p = await db.Proposals.FirstOrDefaultAsync(x => x.Id == proposalId, ct) ?? throw ApiException.NotFound("Không tìm thấy đề xuất.");
+        var visible = false;
+        foreach (var sid in p.StudentIds) visible |= await access.StaffCanSeeStudent(actor, sid, ct);
+        if (!visible) throw ApiException.Forbidden();
+        if (p.Decision != ProposalDecision.PENDING) throw ApiException.Conflict("Đề xuất này đã được xử lý.");
+
+        switch (body.Decision)
+        {
+            case ProposalDecision.ACCEPTED:
+                break;
+            case ProposalDecision.EDITED:
+                var edited = body.EditedBody?.Trim();
+                if (string.IsNullOrEmpty(edited)) throw ApiException.BadRequest("Nội dung chỉnh sửa không được để trống.");
+                p.EditedBody = edited;
+                break;
+            case ProposalDecision.REJECTED:
+                var reason = body.RejectReason?.Trim();
+                p.RejectReason = string.IsNullOrEmpty(reason) ? null : reason;
+                break;
+            default:
+                throw ApiException.BadRequest("Quyết định không hợp lệ.");
+        }
+        p.Decision = body.Decision;
+        p.DecidedBy = actor.Id;
+        p.DecidedAt = clock.Now;
+        await db.SaveChangesAsync(ct);
+        return p.ToDto();
+    }
+}
