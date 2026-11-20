@@ -82,7 +82,9 @@ export function createHttpClient({ baseUrl, store = createSessionStore(), fetch:
     const s = store.get();
     if (!s) return null;
     if (Date.parse(s.expiresAt) <= Date.now()) {
-      store.set(null);
+      // Báo hết phiên luôn: nếu chỉ xoá token thì request sau bị 401 nhưng expire() thấy store rỗng
+      // nên không báo ai → giao diện vẫn như đang đăng nhập mà mọi thao tác đều lỗi.
+      expire();
       return null;
     }
     return s.token;

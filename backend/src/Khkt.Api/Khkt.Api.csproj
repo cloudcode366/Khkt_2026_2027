@@ -21,6 +21,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Khkt.Api.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Content Remove="Seed\seed.json" />
     <EmbeddedResource Include="Seed\seed.json" LogicalName="Khkt.Api.Seed.seed.json" />
   </ItemGroup>

@@ -64,6 +64,7 @@ public class AuthAndRoleTests : IDisposable
         Assert.Equal(HttpStatusCode.Forbidden, (await student.GetAsync("/api/students/hs-binh/snapshots/latest")).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await student.GetAsync("/api/students/hs-an/detail")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await student.GetAsync("/api/students/hs-an/snapshots/latest")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await student.GetAsync("/api/classes")).StatusCode);
 
         var (principal, _) = await factory.LoginAsync("bgh.hung");
         Assert.Equal(HttpStatusCode.OK, (await principal.GetAsync("/api/classes/class-7a/dashboard")).StatusCode);
@@ -110,7 +111,16 @@ public class StudentFlowTests : IDisposable
         var a = await client.GetFromJsonAsync<AssessmentDto>("/api/assessments/placement", ApiFactory.Json);
         Assert.Equal("placement-nha-tran-v1", a!.Id);
         Assert.Equal(20, a.Questions.Count);
-        Assert.Contains(a.Questions, q => q.Id == "write-1" && q.Type == QuestionType.WRITE && q.KeyPoints!.Count == 3);
+        // Học sinh không nhận ý chính / đáp án mẫu / ghi chú người chấm của câu viết, nói; vẫn có đáp án MCQ để chấm offline.
+        Assert.Contains(a.Questions, q => q.Id == "write-1" && q.Type == QuestionType.WRITE);
+        Assert.All(a.Questions, q => Assert.True(q.KeyPoints is null && q.SampleAnswer is null && q.GraderNote is null));
+        Assert.Contains(a.Questions, q => q.Type == QuestionType.MCQ && q.CorrectOptionId is not null);
+        var raw = await client.GetStringAsync("/api/assessments/placement");
+        Assert.DoesNotContain("sampleAnswer", raw, StringComparison.Ordinal);
+
+        var (teacher, _) = await factory.LoginAsync("gv.lan");
+        var full = await teacher.GetFromJsonAsync<AssessmentDto>("/api/assessments/placement", ApiFactory.Json);
+        Assert.Contains(full!.Questions, q => q.Id == "write-1" && q.KeyPoints!.Count == 3);
     }
 
     [Fact]
@@ -142,6 +152,11 @@ public class StudentFlowTests : IDisposable
         var foreign = new { attempts = new[] { Attempt("x-1", "hs-an", "nb-1", new { optionId = "a" }) } };
         var rejected = await (await client.PostAsJsonAsync("/api/attempts/batch", foreign)).Content.ReadFromJsonAsync<BatchResponse>(ApiFactory.Json);
         Assert.Equal(IngestStatus.REJECTED, rejected!.Results.Single().Status);
+
+        // Mã bài có ký tự lạ (dùng làm tên file ghi âm) → từ chối.
+        var badId = new { attempts = new[] { Attempt("../hoa nb", "hs-hoa", "nb-3", new { optionId = "a" }) } };
+        var badRes = await (await client.PostAsJsonAsync("/api/attempts/batch", badId)).Content.ReadFromJsonAsync<BatchResponse>(ApiFactory.Json);
+        Assert.Equal(IngestStatus.REJECTED, badRes!.Results.Single().Status);
 
         // Học sinh chưa có điểm tuần → làm bài đầu vào xong có hồ sơ năng lực.
         var snap = await client.GetFromJsonAsync<WeeklySnapshotDto>("/api/students/hs-hoa/snapshots/latest", ApiFactory.Json);
@@ -390,6 +405,60 @@ public class StudentFlowTests : IDisposable
         })
         .AddJsonProtocol(o => JsonDefaults.Apply(o.PayloadSerializerOptions))
         .Build();
+}
+
+public class GradingRaceTests : IDisposable
+{
+    private readonly ApiFactory factory = new();
+    public void Dispose() => factory.Dispose();
+
+    /// <summary>Bộ chấm giả: trong lúc "chờ AI", giáo viên sửa điểm bài đó.</summary>
+    private sealed class TeacherEditsWhileGrading(IServiceProvider root, string attemptId) : IAnswerGrader
+    {
+        public string Name => "race-test";
+
+        public async Task<GraderOutput> GradeAsync(GradingRequest request, CancellationToken ct)
+        {
+            using var scope = root.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var a = await db.Attempts.SingleAsync(x => x.Id == attemptId, ct);
+            a.GradingStatus = GradingStatus.TEACHER_EDITED;
+            a.Rubric = Rubric.Build(3, 1, 0.5);
+            await db.SaveChangesAsync(ct);
+            return new GraderOutput(request.KeyPoints.Select(_ => KeyPointLevel.FULL).ToList(), 2, 1, [], new GradingNotes(null, null, null, null));
+        }
+    }
+
+    [Fact]
+    public async Task AiResult_DoesNotOverwrite_TeacherEditMadeDuringGrading()
+    {
+        const string id = "race-w-1";
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            db.Attempts.Add(new AttemptEntity
+            {
+                Id = id, StudentId = "hs-hoa", QuestionId = "write-1", Answer = new AttemptAnswer { Text = "Vì nhà Trần đoàn kết." },
+                StartedAt = "2026-11-17T09:00:00+07:00", SubmittedAt = "2026-11-17T09:01:00+07:00",
+                SubmittedAtUtc = DateTimeOffset.UtcNow, GradingStatus = GradingStatus.PENDING, ReceivedAt = DateTimeOffset.UtcNow,
+            });
+            await db.SaveChangesAsync();
+        }
+
+        using (var scope = factory.Services.CreateScope())
+        {
+            var processor = ActivatorUtilities.CreateInstance<GradingProcessor>(scope.ServiceProvider,
+                (IAnswerGrader)new TeacherEditsWhileGrading(factory.Services, id));
+            await processor.ProcessAsync(id, CancellationToken.None);
+        }
+
+        using (var scope = factory.Services.CreateScope())
+        {
+            var saved = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Attempts.AsNoTracking().SingleAsync(a => a.Id == id);
+            Assert.Equal(GradingStatus.TEACHER_EDITED, saved.GradingStatus);
+            Assert.Equal(4.5, saved.Rubric!.Total);
+        }
+    }
 }
 
 public class TeacherFlowTests : IDisposable

@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Anthropic;
 using Anthropic.Models.Messages;
 using Khkt.Api.Domain;
@@ -11,8 +12,11 @@ namespace Khkt.Api.Grading;
 /// Chỉ gửi đề bài, tiêu chí và câu trả lời — KHÔNG gửi tên, username, id học sinh.
 /// AI chỉ đánh giá mức từng ý chính + trọng tâm + diễn đạt; server tự tính điểm và kiểm thang (GradingRules).
 /// </summary>
-public sealed class ClaudeAnswerGrader(AnthropicClient client, ILogger<ClaudeAnswerGrader> log, string? model = null) : IAnswerGrader
+public sealed partial class ClaudeAnswerGrader(AnthropicClient client, ILogger<ClaudeAnswerGrader> log, string? model = null) : IAnswerGrader
 {
+    /// <summary>Câu trả lời 2–3 câu không cần dài hơn mức này; cắt bớt để chặn bài dán cả trang (tốn tiền, chèn lệnh dài).</summary>
+    public const int MaxAnswerChars = 3000;
+
     /// <summary>Model mặc định; đổi bằng cấu hình Grading:Model (GRADING_MODEL trong compose).</summary>
     public const string DefaultModel = "claude-haiku-5-5";
 
@@ -145,7 +149,7 @@ public sealed class ClaudeAnswerGrader(AnthropicClient client, ILogger<ClaudeAns
             new GradingNotes(raw.Reasons?.Content, raw.Reasons?.Focus, raw.Reasons?.Expression, null)) { Usage = usage };
     }
 
-    private static string BuildUserMessage(GradingRequest r)
+    internal static string BuildUserMessage(GradingRequest r)
     {
         var sb = new StringBuilder();
         sb.AppendLine($"Dạng câu: {(r.Type == QuestionType.SPEAK ? "Câu nói (chữ do máy chuyển từ giọng nói)" : "Câu viết")}");
@@ -158,11 +162,24 @@ public sealed class ClaudeAnswerGrader(AnthropicClient client, ILogger<ClaudeAns
         if (!string.IsNullOrWhiteSpace(r.GraderNote)) sb.AppendLine($"Ghi chú cho người chấm: {r.GraderNote}");
         sb.AppendLine();
         sb.AppendLine("<student_answer>");
-        sb.AppendLine(r.AnswerText.Replace("</student_answer>", "", StringComparison.OrdinalIgnoreCase));
+        sb.AppendLine(SanitizeAnswer(r.AnswerText));
         sb.AppendLine("</student_answer>");
         sb.AppendLine($"Hãy trả về đúng {r.KeyPoints.Count} phần tử trong keyPoints.");
         return sb.ToString();
     }
+
+    /// <summary>
+    /// Bỏ mọi biến thể thẻ student_answer (mở/đóng, có khoảng trắng, thuộc tính) để học sinh không "đóng thẻ" rồi chèn lệnh,
+    /// và cắt bớt câu trả lời quá dài.
+    /// </summary>
+    internal static string SanitizeAnswer(string text)
+    {
+        var cleaned = AnswerTag().Replace(text, "");
+        return cleaned.Length > MaxAnswerChars ? cleaned[..MaxAnswerChars] + " […]" : cleaned;
+    }
+
+    [GeneratedRegex(@"<\s*/?\s*student_answer\b[^>]*>", RegexOptions.IgnoreCase)]
+    private static partial Regex AnswerTag();
 
     private sealed record RawKeyPoint(int Index, KeyPointLevel Level);
     private sealed record RawReasons(string? Content, string? Focus, string? Expression);

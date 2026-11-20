@@ -105,6 +105,15 @@ public sealed class GradingProcessor(
                 new GradingNotes(null, null, null, "Hệ thống chấm tự động đang gặp sự cố. Cần giáo viên chấm."));
         }
 
+        // Trong lúc chờ AI (vài giây), giáo viên có thể đã sửa điểm bài này (vd. bài nói tới muộn được chấm lại
+        // khi giáo viên đang mở màn sửa điểm) → không ghi đè điểm giáo viên.
+        var current = await db.Attempts.AsNoTracking().Where(a => a.Id == attemptId).Select(a => a.GradingStatus).FirstOrDefaultAsync(ct);
+        if (current != GradingStatus.PENDING)
+        {
+            log.LogInformation("Bài {AttemptId} đã được giáo viên xử lý trong lúc chấm, bỏ kết quả AI.", attemptId);
+            return;
+        }
+
         attempt.Rubric = outcome.Rubric;
         attempt.Result = outcome.Result;
         attempt.ErrorCodes = outcome.ErrorCodes;

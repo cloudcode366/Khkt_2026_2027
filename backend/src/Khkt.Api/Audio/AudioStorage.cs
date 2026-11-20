@@ -26,7 +26,7 @@ public sealed class AudioStorage
     /// <summary>Lưu file, trả về đường dẫn tương đối (yyyyMM/attemptId.ext).</summary>
     public async Task<string> SaveAsync(string attemptId, string extension, Stream content, DateTimeOffset now, CancellationToken ct)
     {
-        var safeId = string.Concat(attemptId.Where(c => char.IsLetterOrDigit(c) || c is '-' or '_'));
+        var safeId = string.Concat(attemptId.Where(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_'));
         if (safeId.Length == 0) throw ApiException.BadRequest("Mã bài làm không hợp lệ.");
         var relative = Path.Combine(now.ToString("yyyyMM"), safeId + extension.ToLowerInvariant());
         var full = Resolve(relative);

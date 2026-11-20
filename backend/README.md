@@ -86,7 +86,7 @@ Mọi endpoint (trừ `/health`, `/api/auth/login`) cần header `Authorization:
 
 | Method | Đường dẫn | Ghi chú |
 |---|---|---|
-| GET | `/api/assessments/placement` | → `Assessment { id, title, questions: Question[] }` (đủ đáp án để app chấm offline) |
+| GET | `/api/assessments/placement` | → `Assessment { id, title, questions: Question[] }` (đủ đáp án MCQ/ORDER để app chấm offline; với học sinh bỏ `keyPoints`, `sampleAnswer`, `graderNote` của câu viết/nói) |
 | POST | `/api/attempts` | Body `Attempt` → `{ id, status: "ACCEPTED"\|"DUPLICATE", gradingStatus }`. 400 nếu bị từ chối |
 | POST | `/api/attempts/batch` | `{ attempts: Attempt[] }` (≤ 200) → `{ results: [{ id, status: "ACCEPTED"\|"DUPLICATE"\|"REJECTED", gradingStatus?, error? }] }` |
 | POST | `/api/attempts/{id}/audio` | multipart, field `file` (m4a/mp3/wav/webm/aac/ogg/3gp/caf, ≤ 15 MB). Gửi **sau** khi đã gửi attempt SPEAK → `{ id, gradingStatus }`. Gửi lại thì bỏ qua |

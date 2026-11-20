@@ -36,12 +36,18 @@ public static class ApiEndpoints
         });
 
         // ---------------- Học sinh ----------------
-        api.MapGet("/assessments/placement", async (IConfiguration config, AppDbContext db, CancellationToken ct) =>
+        api.MapGet("/assessments/placement", async (ClaimsPrincipal p, AccessService access, IConfiguration config, AppDbContext db, CancellationToken ct) =>
         {
+            var actor = await access.RequireUser(p, ct);
             var id = config["Assessment:PlacementId"] ?? "placement-nha-tran-v1";
             var a = await db.Assessments.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, ct) ?? throw ApiException.NotFound("Chưa có bài đánh giá đầu vào.");
             var qs = await db.Questions.AsNoTracking().Where(q => a.QuestionIds.Contains(q.Id)).ToDictionaryAsync(q => q.Id, q => q.Data, ct);
-            return new AssessmentDto(a.Id, a.Title, a.QuestionIds.Where(qs.ContainsKey).Select(qid => qs[qid]).ToList());
+            // Học sinh không cần ý chính / đáp án mẫu / ghi chú người chấm của câu viết, nói (server chấm) → không gửi xuống máy.
+            // Đáp án MCQ/ORDER vẫn gửi vì app chấm ngay trên máy khi offline (design.md).
+            var forStudent = actor.Role == Role.STUDENT;
+            return new AssessmentDto(a.Id, a.Title, a.QuestionIds.Where(qs.ContainsKey)
+                .Select(qid => forStudent ? qs[qid] with { KeyPoints = null, SampleAnswer = null, GraderNote = null } : qs[qid])
+                .ToList());
         });
 
         api.MapPost("/attempts", async (AttemptDto body, ClaimsPrincipal p, AccessService access, AttemptService svc, CancellationToken ct) =>

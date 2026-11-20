@@ -26,6 +26,8 @@ public sealed class ClassService(AppDbContext db, AccessService access, WeekCloc
 {
     public async Task<List<ClassRoomDto>> ListClassesAsync(UserEntity actor, CancellationToken ct)
     {
+        // Học sinh không cần danh sách lớp (có mã các bạn cùng lớp).
+        if (!AccessService.IsStaff(actor)) throw ApiException.Forbidden();
         var classes = await db.Classes.AsNoTracking().ToListAsync(ct);
         return classes.Where(c => actor.ClassIds.Contains(c.Id)).Select(c => c.ToDto()).ToList();
     }

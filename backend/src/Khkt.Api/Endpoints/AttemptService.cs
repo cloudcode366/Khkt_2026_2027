@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Khkt.Api.Audio;
 using Khkt.Api.Data;
@@ -43,7 +44,7 @@ public sealed class AttemptService(
         var seen = new HashSet<string>();
         foreach (var a in attempts)
         {
-            if (string.IsNullOrWhiteSpace(a.Id) || a.Id.Length > 100)
+            if (!IsValidAttemptId(a.Id))
             {
                 results.Add(new IngestResult(a.Id ?? "", IngestStatus.REJECTED, Error: "Mã bài làm không hợp lệ."));
                 continue;
@@ -93,6 +94,13 @@ public sealed class AttemptService(
         if (results.Any(r => r.Status == IngestStatus.ACCEPTED)) await snapshots.RefreshPlacementSnapshotAsync(student.Id, ct);
         return results;
     }
+
+    /// <summary>
+    /// Mã bài do app sinh (att-xxx / uuid): chỉ chữ, số, '-', '_' và tối đa 100 ký tự. Chặn mã lạ vì mã được dùng làm
+    /// tên file ghi âm — hai mã khác nhau chỉ ở ký tự đặc biệt sẽ trùng tên file sau khi lọc.
+    /// </summary>
+    public static bool IsValidAttemptId([NotNullWhen(true)] string? id) =>
+        !string.IsNullOrEmpty(id) && id.Length <= 100 && id.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_');
 
     private AttemptEntity Build(AttemptDto a, QuestionDto q, DateTimeOffset submitted)
     {

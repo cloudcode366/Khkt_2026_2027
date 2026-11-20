@@ -66,6 +66,9 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
   const audioQueueRef = useRef<AudioUpload[]>([]);
   const realtimeRef = useRef<RealtimeConnection | null>(null);
   const lastPollRef = useRef(0);
+  // Yêu cầu hỏi lại kết quả chấm (SignalR vừa kết nối lại, bấm "Đồng bộ") tới lúc đang đồng bộ dở:
+  // giữ lại để lượt sau làm, không bỏ mất.
+  const forcePollRef = useRef(false);
 
   const commitAttempts = useCallback(
     async (next: Attempt[]) => {
@@ -241,10 +244,14 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
    */
   const flush = useCallback(
     async (forcePoll = false) => {
+      if (forcePoll) forcePollRef.current = true;
       if (syncingRef.current || !isOnline() || !studentId) return;
       const hasWork =
         attemptsRef.current.some((a) => !a.synced || a.gradingStatus === 'PENDING') || audioQueueRef.current.some((e) => !e.uploadedAt);
-      if (!hasWork) return;
+      if (!hasWork) {
+        forcePollRef.current = false;
+        return;
+      }
       syncingRef.current = true;
       setSyncing(true);
       try {
@@ -257,9 +264,10 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
         const pendingIds = pendingGradingIds(attemptsRef.current);
         const realtimeUp = realtimeRef.current?.isConnected() ?? false;
         const due = Date.now() - lastPollRef.current >= SAFETY_POLL_MS;
-        if (pendingIds.length > 0 && (forcePoll || !realtimeUp || due)) {
+        if (pendingIds.length > 0 && (forcePollRef.current || !realtimeUp || due)) {
           lastPollRef.current = Date.now();
           await applyUpdates(await api.attempts.getGradingUpdates(pendingIds));
+          forcePollRef.current = false;
         }
       } catch {
         // mất mạng giữa chừng: giữ nguyên hàng đợi, lần sau gửi tiếp
