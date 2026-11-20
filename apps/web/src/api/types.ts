@@ -54,7 +54,12 @@ export interface ReviewItem extends AttemptView {
 
 export interface AuthApi {
   login(username: string, password: string): Promise<User>;
+  /** Khôi phục phiên cũ. Bản http trả null khi không còn token hợp lệ. */
   getUser(id: string): Promise<User | null>;
+  /** Xoá phiên phía client (token). */
+  logout(): void;
+  /** Gọi khi server báo hết phiên (401). Trả hàm huỷ đăng ký. */
+  onSessionExpired(listener: () => void): () => void;
 }
 
 export interface ClassApi {
@@ -71,6 +76,8 @@ export interface ReviewApi {
   listPending(classId: string): Promise<ReviewItem[]>;
   /** Giáo viên lưu điểm từng tiêu chí và loại lỗi → gradingStatus = TEACHER_EDITED. */
   saveReview(actor: User, attemptId: string, rubric: RubricScore, errorCodes: ErrorCode[]): Promise<Attempt>;
+  /** File ghi âm câu nói (đã kèm token). null khi không có / đã quá 30 ngày / bản mock. */
+  getAudio(attemptId: string): Promise<Blob | null>;
 }
 
 export type ProposalAction =
@@ -84,9 +91,26 @@ export interface ProposalApi {
   decide(actor: User, proposalId: string, action: ProposalAction): Promise<Proposal>;
 }
 
+/** Sự kiện SignalR `attemptGraded`: một bài viết/nói của lớp vừa được chấm hoặc giáo viên vừa sửa điểm. */
+export interface AttemptGradedEvent {
+  attemptId: string;
+  studentId: string;
+  questionId: string;
+  gradingStatus: Attempt['gradingStatus'];
+}
+
+export interface RealtimeApi {
+  /**
+   * Nghe bài được chấm của các lớp mình. `event = null` nghĩa là vừa kết nối lại
+   * (có thể đã sót sự kiện) → nên tải lại toàn bộ. Trả hàm huỷ đăng ký.
+   */
+  onAttemptGraded(listener: (event: AttemptGradedEvent | null) => void): () => void;
+}
+
 export interface Api {
   auth: AuthApi;
   classes: ClassApi;
   reviews: ReviewApi;
   proposals: ProposalApi;
+  realtime: RealtimeApi;
 }

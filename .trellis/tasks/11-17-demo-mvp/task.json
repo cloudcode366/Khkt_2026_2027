@@ -21,7 +21,8 @@
   "children": [
     "11-17-student-mobile-app",
     "11-17-teacher-web",
-    "11-17-backend-api"
+    "11-17-backend-api",
+    "11-20-connect-clients"
   ],
   "parent": null,
   "relatedFiles": [],

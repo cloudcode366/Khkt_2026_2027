@@ -39,6 +39,13 @@ describe('rubric', () => {
     expect(makeRubric(4.7, 1, 1).total).toBe(6.5);
   });
 
+  it('làm tròn 1 chữ số thập phân trước rồi mới làm tròn 0,5 (khớp web/backend)', () => {
+    expect(roundToHalf(6.25)).toBe(6.5); // 6,3 → 6,5
+    expect(roundToHalf(6.249)).toBe(6); // 6,2 → 6
+    expect(roundToHalf(0.1 + 0.2 + 5.45)).toBe(6); // 5,75 có sai số số thực → 5,8 → 6
+    expect(roundToHalf(2.33 + 1 + 1)).toBe(4.5);
+  });
+
   it('ngưỡng đạt 8 / 5', () => {
     expect(resultFromTotal(8)).toBe('PASS');
     expect(resultFromTotal(7.5)).toBe('PARTIAL');
@@ -69,11 +76,11 @@ describe('temporarySkillScorer (ALS tạm)', () => {
     expect(s.YC).toBeNull();
   });
 
-  it('WRITE: 9/10 vào kỹ năng chính, 1/10 vào DD theo rubric', () => {
-    // ví dụ em Bình: 4,7 + 1 + 1
+  it('WRITE: 9/10 vào kỹ năng chính, 1/10 vào DD, theo PASS/PARTIAL/FAIL', () => {
+    // ví dụ em Bình: 4,7 + 1 + 1 = 6,5 → Đạt một phần
     const s = temporarySkillScorer.score([attempt('w1', { rubric: makeRubric(4.7, 1, 1), result: 'PARTIAL', gradingStatus: 'GRADED' })], questions);
-    expect(s.NN).toBe(Math.round((5.7 / 9) * 100)); // 63
-    expect(s.DD).toBe(100);
+    expect(s.NN).toBe(50);
+    expect(s.DD).toBe(50);
     expect(s.LN).toBeNull();
   });
 
@@ -85,9 +92,9 @@ describe('temporarySkillScorer (ALS tạm)', () => {
       ],
       questions,
     );
-    // NB: (1×1 + 0,9×0) / 1,9
+    // NB: (1×1 + 0,9×0) / 1,9 ; LN theo result FAIL = 0
     expect(s.NB).toBe(Math.round((1 / 1.9) * 100));
-    expect(s.LN).toBe(50);
+    expect(s.LN).toBe(0);
   });
 
   it('bỏ qua bài đang chờ chấm', () => {
@@ -98,5 +105,10 @@ describe('temporarySkillScorer (ALS tạm)', () => {
 
   it('điểm trung bình chỉ tính kỹ năng đã có dữ liệu', () => {
     expect(averageScore({ NB: 80, YC: 60, NN: null, SX: null, DD: null, LN: null })).toBe(70);
+  });
+
+  it('điểm trung bình làm tròn số nguyên', () => {
+    expect(averageScore({ NB: 80, YC: 61, NN: null, SX: null, DD: null, LN: null })).toBe(71); // 70,5 → 71
+    expect(averageScore({ NB: 80, YC: 60, NN: 60, SX: null, DD: null, LN: null })).toBe(67); // 66,67 → 67
   });
 });

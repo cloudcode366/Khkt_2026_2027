@@ -1,0 +1,4 @@
+{"file": ".trellis/tasks/11-17-demo-mvp/design.md", "reason": "Hợp đồng API"}
+{"file": "backend/README.md", "reason": "Hợp đồng API"}
+{"file": "apps/web/src/api/types.ts", "reason": "Hợp đồng API"}
+{"file": "apps/mobile/src/api/types.ts", "reason": "Hợp đồng API"}

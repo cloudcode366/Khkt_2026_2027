@@ -1,11 +1,13 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { api, Assessment } from '../api';
+import { api, ApiError, Assessment, GradingUpdate, RealtimeConnection } from '../api';
 import { DifficultyState, initialDifficulty, nextDifficulty } from '../domain/difficulty';
 import { AttemptAnswer, buildAttempt } from '../domain/grading';
 import type { Attempt, Question, WeeklySnapshot } from '../domain/types';
-import { isOnline, subscribeNetwork } from '../net/network';
+import { isOnline, subscribeNetwork, useOnline } from '../net/network';
+import { audioFileExists, deleteAudioFile } from '../storage/audioFiles';
 import { loadJson, saveJson, saveManyJson, StorageKeys } from '../storage/storage';
 import { useSession } from './session';
+import { applyGradingUpdates, applySubmitResults, AudioUpload, audioToUpload, expiredAudio, pendingGradingIds } from './syncLogic';
 
 export interface Progress {
   assessmentId: string;
@@ -33,6 +35,8 @@ interface StudentDataValue {
 
 const StudentDataContext = createContext<StudentDataValue | null>(null);
 const SYNC_INTERVAL_MS = 3000;
+/** Khi đang có SignalR vẫn hỏi lại kết quả chấm thưa hơn, phòng khi lỡ sự kiện. */
+const SAFETY_POLL_MS = 30_000;
 
 function newId(): string {
   return `att-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -41,6 +45,7 @@ function newId(): string {
 export function StudentDataProvider({ children }: { children: ReactNode }) {
   const { user } = useSession();
   const studentId = user?.id ?? null;
+  const online = useOnline();
 
   const [loadedFor, setLoadedFor] = useState<string | null>(null);
   const loaded = studentId !== null && loadedFor === studentId;
@@ -57,6 +62,10 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
   const syncingRef = useRef(false);
   // Tiến độ mới nhất (tránh closure cũ khi bấm nộp liên tiếp)
   const progressRef = useRef<Progress | null>(null);
+  // Hàng đợi gửi file ghi âm (câu SPEAK)
+  const audioQueueRef = useRef<AudioUpload[]>([]);
+  const realtimeRef = useRef<RealtimeConnection | null>(null);
+  const lastPollRef = useRef(0);
 
   const commitAttempts = useCallback(
     async (next: Attempt[]) => {
@@ -67,16 +76,25 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
     [studentId],
   );
 
+  const commitAudioQueue = useCallback(
+    async (next: AudioUpload[]) => {
+      audioQueueRef.current = next;
+      if (studentId) await saveJson(StorageKeys.audioQueue(studentId), next);
+    },
+    [studentId],
+  );
+
   // Đọc dữ liệu đã lưu trên máy
   useEffect(() => {
     let cancelled = false;
     if (!studentId) return;
     (async () => {
-      const [a, p, list, snap] = await Promise.all([
+      const [a, p, list, snap, audioQueue] = await Promise.all([
         loadJson<Assessment>(StorageKeys.assessment),
         loadJson<Progress>(StorageKeys.progress(studentId)),
         loadJson<Attempt[]>(StorageKeys.attempts(studentId)),
         loadJson<WeeklySnapshot>(StorageKeys.snapshot(studentId)),
+        loadJson<AudioUpload[]>(StorageKeys.audioQueue(studentId)),
       ]);
       if (cancelled) return;
       setAssessment(a);
@@ -84,6 +102,7 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
       setProgress(p);
       attemptsRef.current = list ?? [];
       setAttemptsState(list ?? []);
+      audioQueueRef.current = audioQueue ?? [];
       setSnapshot(snap);
       setLoadedFor(studentId);
     })();
@@ -149,47 +168,105 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
       const finished = answeredIds.length >= assessment.questions.length;
       const next: Progress = { ...prev, answeredIds, difficulty, finishedAt: finished ? new Date().toISOString() : undefined };
 
+      // Câu nói: giữ file ghi âm trên máy tới khi gửi được lên server
+      const audioUri = attempt.answer.audioUri;
+      const nextAudio =
+        question.type === 'SPEAK' && audioUri && attempt.gradingStatus === 'PENDING'
+          ? [...audioQueueRef.current, { attemptId: attempt.id, fileUri: audioUri }]
+          : audioQueueRef.current;
+
       attemptsRef.current = nextAttempts;
       progressRef.current = next;
+      audioQueueRef.current = nextAudio;
       setAttemptsState(nextAttempts);
       setProgress(next);
-      // Lưu bài làm và tiến độ cùng lúc: app bị tắt giữa chừng cũng không bị lệch (mất câu hoặc làm lại câu cũ)
+      // Lưu bài làm, tiến độ và hàng đợi ghi âm cùng lúc: app bị tắt giữa chừng cũng không bị lệch
       await saveManyJson([
         [StorageKeys.attempts(studentId), nextAttempts],
         [StorageKeys.progress(studentId), next],
+        [StorageKeys.audioQueue(studentId), nextAudio],
       ]);
       return attempt;
     },
     [studentId, assessment],
   );
 
-  /** Gửi hàng đợi + hỏi kết quả chấm. Chỉ chạy khi có mạng. */
-  const flush = useCallback(async () => {
-    if (syncingRef.current || !isOnline() || !studentId) return;
-    const hasWork = attemptsRef.current.some((a) => !a.synced || a.gradingStatus === 'PENDING');
-    if (!hasWork) return;
-    syncingRef.current = true;
-    setSyncing(true);
-    try {
-      for (const a of attemptsRef.current.filter((x) => !x.synced)) {
-        await api.attempts.submitAttempt(a);
-        await commitAttempts(attemptsRef.current.map((x) => (x.id === a.id ? { ...x, synced: true } : x)));
-      }
-      const pendingIds = attemptsRef.current.filter((a) => a.synced && a.gradingStatus === 'PENDING').map((a) => a.id);
-      if (pendingIds.length > 0) {
-        const updates = await api.attempts.getGradingUpdates(pendingIds);
-        if (updates.length > 0) {
-          const byId = new Map(updates.map((u) => [u.id, u]));
-          await commitAttempts(attemptsRef.current.map((x) => (byId.has(x.id) ? { ...x, ...byId.get(x.id) } : x)));
+  const applyUpdates = useCallback(
+    async (updates: GradingUpdate[]) => {
+      const next = applyGradingUpdates(attemptsRef.current, updates);
+      if (next !== attemptsRef.current) await commitAttempts(next);
+    },
+    [commitAttempts],
+  );
+
+  /** Gửi file ghi âm đang chờ. Gửi xong mới đánh dấu; file trên máy xoá sau AUDIO_KEEP_DAYS ngày (K9). */
+  const uploadAudios = useCallback(async () => {
+    for (const entry of audioToUpload(audioQueueRef.current, attemptsRef.current)) {
+      if (audioFileExists(entry.fileUri)) {
+        try {
+          await api.attempts.uploadAudio(entry.attemptId, entry.fileUri);
+          const uploadedAt = new Date().toISOString();
+          await commitAudioQueue(audioQueueRef.current.map((e) => (e.attemptId === entry.attemptId ? { ...e, uploadedAt } : e)));
+          continue;
+        } catch (e) {
+          // Lỗi mạng / server: giữ lại, lần sau gửi tiếp. Server từ chối (400/404): thôi gửi.
+          if (!(e instanceof ApiError && e.kind === 'VALIDATION')) throw e;
         }
       }
-    } catch {
-      // mất mạng giữa chừng: giữ nguyên hàng đợi, lần sau gửi tiếp
-    } finally {
-      syncingRef.current = false;
-      setSyncing(false);
+      // File đã mất hoặc server từ chối: bỏ khỏi hàng đợi; không còn file để chấm → báo thầy cô xem lại
+      // thay vì để màn hình treo ở "Đang chấm…"
+      deleteAudioFile(entry.fileUri);
+      await commitAudioQueue(audioQueueRef.current.filter((e) => e.attemptId !== entry.attemptId));
+      await commitAttempts(
+        attemptsRef.current.map((x) => (x.id === entry.attemptId && x.gradingStatus === 'PENDING' ? { ...x, gradingStatus: 'NEEDS_REVIEW' } : x)),
+      );
     }
-  }, [studentId, commitAttempts]);
+    const expired = expiredAudio(audioQueueRef.current, Date.now());
+    if (expired.length > 0) {
+      expired.forEach((e) => deleteAudioFile(e.fileUri));
+      const ids = new Set(expired.map((e) => e.attemptId));
+      await commitAudioQueue(audioQueueRef.current.filter((e) => !ids.has(e.attemptId)));
+    }
+  }, [commitAttempts, commitAudioQueue]);
+
+  /**
+   * Gửi hàng đợi (theo lô) + gửi ghi âm + hỏi kết quả chấm. Chỉ chạy khi có mạng.
+   * Có SignalR thì kết quả chấm tự về; chỉ hỏi lại khi vừa kết nối (forcePoll), khi không có SignalR, hoặc định kỳ thưa.
+   */
+  const flush = useCallback(
+    async (forcePoll = false) => {
+      if (syncingRef.current || !isOnline() || !studentId) return;
+      const now = Date.now();
+      const hasWork =
+        attemptsRef.current.some((a) => !a.synced || a.gradingStatus === 'PENDING') ||
+        audioQueueRef.current.some((e) => !e.uploadedAt) ||
+        expiredAudio(audioQueueRef.current, now).length > 0;
+      if (!hasWork) return;
+      syncingRef.current = true;
+      setSyncing(true);
+      try {
+        const unsynced = attemptsRef.current.filter((x) => !x.synced);
+        if (unsynced.length > 0) {
+          const results = await api.attempts.submitBatch(unsynced);
+          await commitAttempts(applySubmitResults(attemptsRef.current, results));
+        }
+        await uploadAudios();
+        const pendingIds = pendingGradingIds(attemptsRef.current);
+        const realtimeUp = realtimeRef.current?.isConnected() ?? false;
+        const due = Date.now() - lastPollRef.current >= SAFETY_POLL_MS;
+        if (pendingIds.length > 0 && (forcePoll || !realtimeUp || due)) {
+          lastPollRef.current = Date.now();
+          await applyUpdates(await api.attempts.getGradingUpdates(pendingIds));
+        }
+      } catch {
+        // mất mạng giữa chừng: giữ nguyên hàng đợi, lần sau gửi tiếp
+      } finally {
+        syncingRef.current = false;
+        setSyncing(false);
+      }
+    },
+    [studentId, commitAttempts, uploadAudios, applyUpdates],
+  );
 
   useEffect(() => {
     if (!loaded) return;
@@ -201,6 +278,26 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
       clearInterval(timer);
     };
   }, [loaded, flush]);
+
+  // Nhận kết quả chấm qua SignalR khi có mạng. Mỗi lần kết nối (lại) thì hỏi bù các bài còn PENDING.
+  const flushRef = useRef(flush);
+  const applyUpdatesRef = useRef(applyUpdates);
+  useEffect(() => {
+    flushRef.current = flush;
+    applyUpdatesRef.current = applyUpdates;
+  }, [flush, applyUpdates]);
+  useEffect(() => {
+    if (!loaded || !online || !studentId) return;
+    const conn = api.realtime.connect({
+      onGradingUpdated: (u) => void applyUpdatesRef.current([u]),
+      onConnected: () => void flushRef.current(true),
+    });
+    realtimeRef.current = conn;
+    return () => {
+      realtimeRef.current = null;
+      void conn.stop();
+    };
+  }, [loaded, online, studentId]);
 
   const unsyncedCount = attempts.filter((a) => !a.synced).length;
   const pendingGradingCount = attempts.filter((a) => a.gradingStatus === 'PENDING').length;
@@ -218,7 +315,7 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
       unsyncedCount,
       pendingGradingCount,
       syncing,
-      syncNow: () => void flush(),
+      syncNow: () => void flush(true),
       snapshot,
     }),
     [loaded, assessment, downloading, downloadError, downloadAssessment, progress, attempts, recordAnswer, unsyncedCount, pendingGradingCount, syncing, flush, snapshot],

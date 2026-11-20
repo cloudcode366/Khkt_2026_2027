@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
 import type { ReviewItem } from '../api/types';
@@ -17,12 +17,15 @@ import {
 } from '../domain/rubric';
 import { SKILL_LABELS, type ErrorCode } from '../domain/types';
 import { useAsync } from '../hooks/useAsync';
+import { useAttemptGraded } from '../hooks/useAttemptGraded';
 import { formatDateTime, formatScore } from '../lib/format';
 
 export function ReviewPage() {
   const user = useCurrentUser();
   const classId = user.classIds[0];
   const { data, error, loading, reload } = useAsync(() => api.reviews.listPending(classId), [classId]);
+  // Có bài mới chấm xong (hoặc vừa kết nối lại) → làm mới danh sách.
+  useAttemptGraded(reload);
 
   if (error) return <ErrorBox message={error} />;
   if (loading || !data) return <Loading />;
@@ -108,11 +111,7 @@ function ReviewCard({ item, onSaved }: { item: ReviewItem; onSaved: () => void }
               {question.type === 'SPEAK' ? 'Chữ do máy chuyển từ giọng nói' : 'Bài làm của em'}
             </h3>
             <blockquote className="rounded-lg bg-slate-50 p-3 italic">{attempt.answer.text || '(bỏ trống)'}</blockquote>
-            {question.type === 'SPEAK' && (
-              <p className="mt-1 text-xs text-slate-500">
-                🔊 Ghi âm: {attempt.answer.audioUri ? 'chưa phát được trong bản demo (dữ liệu giả lập)' : 'không có'}
-              </p>
-            )}
+            {question.type === 'SPEAK' && <AudioPlayer attemptId={attempt.id} hasAudio={!!attempt.answer.audioUri} />}
           </div>
           <div>
             <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -237,5 +236,46 @@ function ChoiceRow({
         ))}
       </div>
     </div>
+  );
+}
+
+/** Phát ghi âm câu nói: tải file kèm token rồi phát bằng object URL. */
+function AudioPlayer({ attemptId, hasAudio }: { attemptId: string; hasAudio: boolean }) {
+  const [state, setState] = useState<{ url?: string; message?: string; busy?: boolean }>({});
+
+  // Giải phóng object URL khi rời trang.
+  useEffect(() => {
+    const url = state.url;
+    return () => {
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [state.url]);
+
+  if (!hasAudio) return <p className="mt-1 text-xs text-slate-500">🔊 Ghi âm: không có</p>;
+  if (state.url) return <audio className="mt-2 w-full" controls autoPlay src={state.url} />;
+
+  async function load() {
+    setState({ busy: true });
+    try {
+      const blob = await api.reviews.getAudio(attemptId);
+      if (blob) setState({ url: URL.createObjectURL(blob) });
+      else setState({ message: 'Không còn file ghi âm (đã quá 30 ngày, chưa gửi lên hoặc dữ liệu giả lập).' });
+    } catch (e) {
+      setState({ message: e instanceof Error ? e.message : String(e) });
+    }
+  }
+
+  return (
+    <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+      <button
+        type="button"
+        className="rounded border border-slate-300 px-2 py-0.5 text-sky-700 hover:bg-sky-50 disabled:opacity-50"
+        onClick={() => void load()}
+        disabled={state.busy}
+      >
+        {state.busy ? 'Đang tải…' : '🔊 Nghe ghi âm'}
+      </button>
+      {state.message && <span>{state.message}</span>}
+    </p>
   );
 }

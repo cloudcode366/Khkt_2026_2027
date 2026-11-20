@@ -63,6 +63,10 @@ export function createMockApi(): Api {
       async getUser(id) {
         return delay(db.users.find((u) => u.id === id) ?? null);
       },
+      logout() {},
+      onSessionExpired() {
+        return () => {};
+      },
     },
 
     classes: {
@@ -150,6 +154,10 @@ export function createMockApi(): Api {
         // TODO(backend): tính lại hồ sơ năng lực và bộ đếm "3 lần cùng lỗi" sau khi GV sửa điểm.
         return delay(a);
       },
+      async getAudio() {
+        // Dữ liệu giả lập không có file ghi âm thật.
+        return null;
+      },
     },
 
     proposals: {
@@ -176,6 +184,13 @@ export function createMockApi(): Api {
         if (action.decision === 'EDITED') p.editedBody = action.editedBody.trim();
         if (action.decision === 'REJECTED') p.rejectReason = action.rejectReason?.trim() || undefined;
         return delay(p);
+      },
+    },
+
+    realtime: {
+      // Mock không có server đẩy sự kiện.
+      onAttemptGraded() {
+        return () => {};
       },
     },
   };

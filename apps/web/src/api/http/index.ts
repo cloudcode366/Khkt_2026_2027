@@ -1,0 +1,87 @@
+// Bản cài đặt http gọi backend ASP.NET Core (hợp đồng: backend/README.md).
+import type { Attempt, ClassRoom, Proposal, User } from '../../domain/types';
+import type { Api, ClassDashboard, ReviewItem, StudentDetail } from '../types';
+import { ApiError, createHttpClient, type HttpClientOptions } from './client';
+import { createRealtime } from './realtime';
+
+export { ApiError } from './client';
+
+interface AuthResponse {
+  token: string;
+  expiresAt: string;
+  user: User;
+}
+
+const enc = encodeURIComponent;
+
+export function createHttpApi(options: HttpClientOptions): Api {
+  const http = createHttpClient(options);
+  const realtime = createRealtime(http);
+
+  return {
+    auth: {
+      async login(username, password) {
+        const res = await http.json<AuthResponse>(
+          'POST',
+          '/api/auth/login',
+          { username: username.trim(), password, app: 'WEB' },
+          { auth: false },
+        );
+        await realtime.stop();
+        http.store.set({ token: res.token, expiresAt: res.expiresAt });
+        return res.user;
+      },
+      async getUser(id) {
+        if (!http.token()) return null;
+        try {
+          return await http.json<User>('GET', `/api/users/${enc(id)}`);
+        } catch (e) {
+          if (e instanceof ApiError && (e.status === 401 || e.status === 404)) return null;
+          throw e;
+        }
+      },
+      logout() {
+        http.store.set(null);
+        void realtime.stop();
+      },
+      onSessionExpired: http.onSessionExpired,
+    },
+
+    classes: {
+      listClasses: () => http.json<ClassRoom[]>('GET', '/api/classes'),
+      getDashboard: (classId) => http.json<ClassDashboard>('GET', `/api/classes/${enc(classId)}/dashboard`),
+      getStudentDetail: (studentId) => http.json<StudentDetail>('GET', `/api/students/${enc(studentId)}/detail`),
+      overrideStatus: (_actor, studentId, color, reason) =>
+        http.noContent('PUT', `/api/students/${enc(studentId)}/status-override`, { color, reason }),
+      clearOverride: (_actor, studentId) => http.noContent('DELETE', `/api/students/${enc(studentId)}/status-override`),
+    },
+
+    reviews: {
+      listPending: (classId) => http.json<ReviewItem[]>('GET', `/api/classes/${enc(classId)}/reviews`),
+      // Server tự tính lại tổng; chỉ gửi 3 tiêu chí.
+      saveReview: (_actor, attemptId, rubric, errorCodes) =>
+        http.json<Attempt>('PUT', `/api/attempts/${enc(attemptId)}/review`, {
+          rubric: { content: rubric.content, focus: rubric.focus, expression: rubric.expression },
+          errorCodes,
+        }),
+      async getAudio(attemptId) {
+        try {
+          return await http.blob(`/api/attempts/${enc(attemptId)}/audio`);
+        } catch (e) {
+          if (e instanceof ApiError && e.status === 404) return null;
+          throw e;
+        }
+      },
+    },
+
+    proposals: {
+      list: (_actor, classId) => http.json<Proposal[]>('GET', `/api/classes/${enc(classId)}/proposals`),
+      decide: (_actor, proposalId, action) =>
+        http.json<Proposal>('POST', `/api/proposals/${enc(proposalId)}/decision`, action),
+    },
+
+    realtime: {
+      onAttemptGraded: realtime.onAttemptGraded,
+    },
+  };
+}

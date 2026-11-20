@@ -11,6 +11,7 @@ import { STATUS_ICONS, STATUS_LABELS } from '../domain/labels';
 import { effectiveColor, effectiveReason } from '../domain/status';
 import type { StatusColor } from '../domain/types';
 import { useAsync } from '../hooks/useAsync';
+import { useAttemptGraded } from '../hooks/useAttemptGraded';
 import { formatWeekRange } from '../lib/format';
 
 const COLORS: StatusColor[] = ['RED', 'YELLOW', 'GREEN', 'NO_DATA'];
@@ -20,6 +21,8 @@ export function DashboardPage() {
   const classId = user.classIds[0];
   const { data, error, loading, reload } = useAsync(() => api.classes.getDashboard(classId), [classId]);
   const [editing, setEditing] = useState<DashboardRow>();
+  // Bài được chấm có thể đổi hồ sơ tuần đầu của học sinh → tải lại bảng.
+  useAttemptGraded(reload);
 
   if (error) return <ErrorBox message={error} />;
   if (loading || !data) return <Loading />;

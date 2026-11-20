@@ -26,9 +26,11 @@ export async function removeKey(key: string): Promise<void> {
 
 export const StorageKeys = {
   session: 'session.v1',
+  authToken: 'auth.token.v1',
   assessment: 'assessment.placement.v1',
   progress: (studentId: string) => `progress.v1.${studentId}`,
   attempts: (studentId: string) => `attempts.v1.${studentId}`,
   snapshot: (studentId: string) => `snapshot.v1.${studentId}`,
+  audioQueue: (studentId: string) => `audioQueue.v1.${studentId}`,
   mockServer: 'mockServer.v1',
 };

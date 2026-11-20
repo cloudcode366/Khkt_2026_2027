@@ -10,7 +10,7 @@ import {
   WEEKLY_SNAPSHOTS,
 } from '../mock/seed';
 import { mockGrade } from '../mock/mockGrader';
-import { Api, ApiError, GradingUpdate } from './types';
+import { Api, ApiError, GradingUpdate, SubmitResult } from './types';
 
 /** Thời gian giả lập AI chấm một câu viết/nói (sau này kết quả đến qua SignalR). */
 export const MOCK_GRADING_DELAY_MS = 6000;
@@ -67,6 +67,12 @@ export const mockApi: Api = {
       await persist();
       return withServerFlags(user, s);
     },
+    async logout() {
+      // mock không có token
+    },
+    onUnauthorized() {
+      return () => undefined;
+    },
   },
 
   assessment: {
@@ -84,6 +90,19 @@ export const mockApi: Api = {
         s.received[attempt.id] = { attempt: { ...attempt, synced: true }, receivedAt: Date.now() };
         await persist();
       }
+    },
+    async submitBatch(attempts) {
+      const results: SubmitResult[] = [];
+      for (const a of attempts) {
+        const dup = Boolean((await state()).received[a.id]);
+        await mockApi.attempts.submitAttempt(a);
+        results.push({ id: a.id, status: dup ? 'DUPLICATE' : 'ACCEPTED', gradingStatus: a.gradingStatus });
+      }
+      return results;
+    },
+    async uploadAudio() {
+      // mock: chấm giả không cần file, coi như gửi thành công
+      await network();
     },
     async getGradingUpdates(attemptIds) {
       await network();
@@ -105,6 +124,12 @@ export const mockApi: Api = {
       await network();
       const list = WEEKLY_SNAPSHOTS.filter((x) => x.studentId === studentId).sort((a, b) => b.weekStart.localeCompare(a.weekStart));
       return list[0] ?? null;
+    },
+  },
+  realtime: {
+    // mock không có SignalR: app tự hỏi kết quả chấm định kỳ
+    connect() {
+      return { isConnected: () => false, stop: async () => undefined };
     },
   },
 };

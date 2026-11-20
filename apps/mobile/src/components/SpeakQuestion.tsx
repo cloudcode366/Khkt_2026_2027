@@ -10,21 +10,13 @@ import {
 import { Directory, File, Paths } from 'expo-file-system';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { deleteAudioFile as deleteFile } from '../storage/audioFiles';
 import { colors, font } from '../theme/theme';
 import type { QuestionProps } from './questions';
 import { BigButton, Card, Notice } from './ui';
 
 /** K9: tối đa 2 bản ghi, nghe lại, chọn 1 bản; bản không chọn xoá khỏi máy ngay. */
 export const MAX_TAKES = 2;
-
-function deleteFile(uri: string) {
-  try {
-    const f = new File(uri);
-    if (f.exists) f.delete();
-  } catch {
-    // bỏ qua: file có thể đã bị hệ thống dọn
-  }
-}
 
 /** Chuyển bản được chọn từ thư mục cache sang thư mục tài liệu để không bị hệ thống xoá khi còn chờ gửi. */
 async function keepChosen(uri: string): Promise<string> {

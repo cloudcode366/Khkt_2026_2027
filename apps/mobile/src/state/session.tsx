@@ -43,9 +43,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   );
 
   const logout = useCallback(async () => {
+    await api.auth.logout();
     await removeKey(StorageKeys.session);
     setUser(null);
   }, []);
+
+  // Server báo hết phiên (401) → tự đăng xuất. Bài làm chưa gửi vẫn nằm trên máy, đăng nhập lại sẽ gửi tiếp.
+  useEffect(() => api.auth.onUnauthorized(() => void logout()), [logout]);
 
   const value = useMemo(() => ({ ready, user, login, changePassword, logout }), [ready, user, login, changePassword, logout]);
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

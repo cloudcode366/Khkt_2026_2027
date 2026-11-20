@@ -1,6 +1,6 @@
 # Web giáo viên và ban giám hiệu (demo)
 
-Vite + React + TypeScript + React Router + Tailwind CSS + Vitest. Hiện chạy bằng **dữ liệu giả lập (mock)** trong bộ nhớ: tải lại trang thì dữ liệu về như cũ.
+Vite + React + TypeScript + React Router + Tailwind CSS + Vitest. Mặc định chạy bằng **dữ liệu giả lập (mock)** trong bộ nhớ (tải lại trang thì dữ liệu về như cũ); đặt `VITE_API_MODE=http` để gọi backend thật (`backend/`).
 
 ## Chạy
 
@@ -32,10 +32,34 @@ Tài khoản demo (mật khẩu `123456`):
 ```
 src/
   domain/   kiểu dữ liệu chung (types.ts chép từ design.md), xếp màu (status.ts), rubric, ALS tạm (skillScorer.ts) và unit test
-  api/      interface (types.ts), chọn bản cài đặt (index.ts), mock/ (seed.ts chứa toàn bộ dữ liệu giả lập)
+  api/      interface (types.ts), chọn bản cài đặt (index.ts), mock/ (seed.ts chứa toàn bộ dữ liệu giả lập),
+            http/ (gọi REST + SignalR của backend)
   auth/     đăng nhập (context)
   pages/    các màn hình
   components/
 ```
 
-Chọn API qua biến môi trường `VITE_API_MODE` (`mock` mặc định; `http` chưa làm), xem `.env.example`.
+## Trỏ vào backend
+
+Tạo `apps/web/.env.local` (xem `.env.example`):
+
+```bash
+VITE_API_MODE=http                 # mock (mặc định) | http
+VITE_API_URL=http://localhost:5047 # địa chỉ backend, mặc định http://localhost:5047
+```
+
+Chạy backend (`cd backend/src/Khkt.Api && dotnet run`, DB trong bộ nhớ + dữ liệu demo) rồi `npm run dev`. Khi deploy backend riêng, nhớ thêm origin của web vào `CORS_ORIGINS` của backend.
+
+Bản http:
+
+- Đăng nhập gửi `app: "WEB"` (tài khoản học sinh bị chặn), lưu JWT trong `sessionStorage` (`teacher-web.session`). Server trả 401 → tự đăng xuất, về trang đăng nhập.
+- Lỗi hiển thị câu `detail` (tiếng Việt) trong ProblemDetails của server.
+- SignalR `/hubs/grading`: nhận `attemptGraded` → "Cần xem lại" và bảng theo dõi tự tải lại; kết nối lại cũng tải lại để không sót.
+- "Nghe ghi âm" trong "Cần xem lại" tải `GET /api/attempts/{id}/audio` kèm token rồi phát trên trình duyệt.
+
+Kiểm tra bản http với backend thật (test bị bỏ qua nếu không có `API_E2E_URL`; test sửa dữ liệu nên khởi động lại backend trước mỗi lần chạy):
+
+```bash
+cd backend/src/Khkt.Api && ASPNETCORE_URLS=http://localhost:5102 dotnet run   # cửa sổ khác
+cd apps/web && API_E2E_URL=http://localhost:5102 npx vitest run src/api/http
+```

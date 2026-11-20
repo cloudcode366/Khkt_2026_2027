@@ -15,8 +15,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     api.auth
       .getUser(id)
       .then((u) => setUser(u && u.role !== 'STUDENT' ? u : null))
+      .catch(() => setUser(null))
       .finally(() => setRestoring(false));
   }, []);
+
+  // Server báo hết phiên (401) → đăng xuất; RequireAuth sẽ đưa về trang đăng nhập.
+  useEffect(
+    () =>
+      api.auth.onSessionExpired(() => {
+        sessionStorage.removeItem(SESSION_KEY);
+        setUser(null);
+      }),
+    [],
+  );
 
   const login = useCallback(async (username: string, password: string) => {
     const u = await api.auth.login(username, password);
@@ -26,6 +37,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(() => {
+    api.auth.logout();
     sessionStorage.removeItem(SESSION_KEY);
     setUser(null);
   }, []);
