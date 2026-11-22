@@ -1,0 +1,14 @@
+node_modules
+dist
+web-build
+.expo
+android
+ios
+.kotlin
+.env
+.env.*
+*.jks
+*.p8
+*.p12
+*.key
+*.pem

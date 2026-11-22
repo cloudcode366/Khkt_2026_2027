@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useOnline } from '../net/network';
 import { colors, font, radius, spacing } from '../theme/theme';
@@ -110,7 +110,13 @@ export function ProgressBar({ value, color = colors.primary }: { value: number; 
 
 export const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
-  content: { padding: spacing, gap: spacing, paddingBottom: spacing * 3 },
+  content: {
+    padding: spacing,
+    gap: spacing,
+    paddingBottom: spacing * 3,
+    // Web trên màn hình rộng: giữ nội dung ~600px ở giữa, không kéo giãn hết bề ngang
+    ...Platform.select({ web: { width: '100%', maxWidth: 600, alignSelf: 'center' } as const, default: {} }),
+  },
   title: { fontSize: font.title, fontWeight: '700', color: colors.text },
   body: { fontSize: font.body, color: colors.text, lineHeight: font.body * 1.4 },
   label: { fontSize: font.small, color: colors.muted, fontWeight: '600' },

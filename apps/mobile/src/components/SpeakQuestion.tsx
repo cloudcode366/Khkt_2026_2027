@@ -7,29 +7,16 @@ import {
   useAudioRecorder,
   useAudioRecorderState,
 } from 'expo-audio';
-import { Directory, File, Paths } from 'expo-file-system';
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { deleteAudioFile as deleteFile } from '../storage/audioFiles';
+import { Platform, StyleSheet, Text, View } from 'react-native';
+import { useOnline } from '../net/network';
+import { deleteAudioFile as deleteFile, keepAudioFile } from '../storage/audioFiles';
 import { colors, font } from '../theme/theme';
 import type { QuestionProps } from './questions';
 import { BigButton, Card, Notice } from './ui';
 
 /** K9: tối đa 2 bản ghi, nghe lại, chọn 1 bản; bản không chọn xoá khỏi máy ngay. */
 export const MAX_TAKES = 2;
-
-/** Chuyển bản được chọn từ thư mục cache sang thư mục tài liệu để không bị hệ thống xoá khi còn chờ gửi. */
-async function keepChosen(uri: string): Promise<string> {
-  try {
-    const dir = new Directory(Paths.document, 'recordings');
-    dir.create({ intermediates: true, idempotent: true });
-    const f = new File(uri);
-    await f.move(dir);
-    return f.uri;
-  } catch {
-    return uri;
-  }
-}
 
 function formatSeconds(ms: number): string {
   const sec = Math.floor(ms / 1000);
@@ -46,6 +33,7 @@ export function SpeakQuestion({ question, onSubmit, submitting }: QuestionProps)
   const [chosen, setChosen] = useState<number | null>(null);
   const [playingIdx, setPlayingIdx] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const online = useOnline();
   // Đã nộp/bỏ qua chưa (chống bấm 2 lần) + danh sách bản ghi mới nhất cho bước dọn dẹp khi rời màn hình
   const doneRef = useRef(false);
   const takesRef = useRef<string[]>([]);
@@ -112,7 +100,8 @@ export function SpeakQuestion({ question, onSubmit, submitting }: QuestionProps)
     takes.forEach((uri, i) => {
       if (i !== chosen) deleteFile(uri);
     });
-    const audioUri = await keepChosen(takes[chosen]);
+    // Native: chuyển sang thư mục tài liệu; web: ghi nhận blob URL để hàng đợi gửi (mất nếu tải lại trang)
+    const audioUri = await keepAudioFile(takes[chosen]);
     onSubmit({ audioUri });
   };
 
@@ -132,6 +121,10 @@ export function SpeakQuestion({ question, onSubmit, submitting }: QuestionProps)
       {question.hint ? <Text style={st.helper}>Gợi ý: {question.hint}</Text> : null}
       <Text style={st.helper}>Em được ghi âm tối đa {MAX_TAKES} lần, nghe lại rồi chọn một bản để nộp.</Text>
       {error ? <Notice text={error} tone="error" /> : null}
+      {Platform.OS === 'web' && !online ? (
+        // Bản web giữ bản ghi trong bộ nhớ trang: tải lại/đóng trang trước khi gửi được thì bản ghi mất
+        <Notice text="Em đang mất mạng: bản ghi sẽ được gửi khi có mạng lại. Đừng tải lại hay đóng trang trước khi gửi xong nhé." />
+      ) : null}
 
       {isRecording ? (
         <Card style={{ alignItems: 'center' }}>

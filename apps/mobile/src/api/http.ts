@@ -23,7 +23,7 @@ export interface HttpApiOptions {
   tokenStore: TokenStore;
   /** Công tắc "giả lập mất mạng" của app: đang offline thì không gọi server. */
   isOnline?: () => boolean;
-  /** Mặc định dùng kiểu React Native { uri, name, type }. */
+  /** Mặc định dùng kiểu React Native { uri, name, type }. Web: ./audioPart.web.ts đọc blob URL thành File. */
   makeAudioPart?: (fileUri: string, name: string, type: string) => Promise<AudioPart>;
   timeoutMs?: number;
 }
@@ -180,8 +180,11 @@ export function createHttpApi(options: HttpApiOptions): Api {
         const ext = (name.split('.').pop() ?? '').toLowerCase();
         const type = AUDIO_TYPES[ext] ?? 'audio/mp4';
         const form = new FormData();
-        // React Native fetch đọc file từ { uri, name, type }; kiểu FormData của TS chỉ biết Blob
-        form.append('file', (await makeAudioPart(fileUri, name, type)) as Blob, name);
+        // React Native fetch đọc file từ { uri, name, type }; kiểu FormData của TS chỉ biết Blob.
+        // Web: phần trả về là File có tên riêng (đuôi theo blob.type, vì blob URL không có đuôi) → ưu tiên tên đó.
+        const part = await makeAudioPart(fileUri, name, type);
+        const partName = (part as { name?: unknown }).name;
+        form.append('file', part as Blob, typeof partName === 'string' && partName ? partName : name);
         await request('POST', `/api/attempts/${encodeURIComponent(attemptId)}/audio`, { form });
       },
       async getGradingUpdates(attemptIds) {

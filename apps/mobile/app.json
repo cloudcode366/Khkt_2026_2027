@@ -34,7 +34,12 @@
       ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "lang": "vi",
+      "themeColor": "#2F6FED",
+      "description": "Ứng dụng học tập thích ứng cho học sinh"
     },
     "plugins": [
       "expo-router",
@@ -66,7 +71,8 @@
     },
     "platforms": [
       "ios",
-      "android"
+      "android",
+      "web"
     ]
   }
 }

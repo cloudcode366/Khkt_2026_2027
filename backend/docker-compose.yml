@@ -58,6 +58,26 @@ services:
       traefik.http.routers.khkt2627-web.tls.certresolver: ${TRAEFIK_CERTRESOLVER:-letsencrypt}
       traefik.http.services.khkt2627-web.loadbalancer.server.port: "80"
 
+  # Bản web của app học sinh (Expo web, cho iPhone dùng qua Safari). Địa chỉ API gắn lúc build (STUDENT_API_URL).
+  student:
+    build:
+      context: ../apps/mobile
+      dockerfile: Dockerfile.web
+      args:
+        EXPO_PUBLIC_API_URL: ${STUDENT_API_URL:-${WEB_API_URL:-https://api.khkt2627.invalid}}
+    image: khkt2627-student:latest
+    container_name: khkt2627-student
+    restart: unless-stopped
+    networks:
+      - proxy
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${TRAEFIK_NETWORK:-traefik}
+      traefik.http.routers.khkt2627-student.rule: Host(`${STUDENT_DOMAIN:-hs.khkt2627.invalid}`)
+      traefik.http.routers.khkt2627-student.entrypoints: ${TRAEFIK_ENTRYPOINT:-websecure}
+      traefik.http.routers.khkt2627-student.tls.certresolver: ${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      traefik.http.services.khkt2627-student.loadbalancer.server.port: "80"
+
   db:
     image: postgres:17-alpine
     container_name: khkt2627-db

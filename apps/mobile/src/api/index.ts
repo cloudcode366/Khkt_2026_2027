@@ -1,5 +1,6 @@
 import { isOnline } from '../net/network';
 import { loadJson, removeKey, saveJson, StorageKeys } from '../storage/storage';
+import { makeAudioPart } from './audioPart';
 import { createHttpApi, TokenStore } from './http';
 import { mockApi } from './mock';
 import type { Api } from './types';
@@ -26,5 +27,5 @@ const tokenStore: TokenStore = {
   },
 };
 
-export const api: Api = mode === 'http' ? createHttpApi({ baseUrl: API_URL, tokenStore, isOnline }) : mockApi;
+export const api: Api = mode === 'http' ? createHttpApi({ baseUrl: API_URL, tokenStore, isOnline, makeAudioPart }) : mockApi;
 export * from './types';
