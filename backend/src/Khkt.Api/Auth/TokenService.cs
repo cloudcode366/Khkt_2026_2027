@@ -89,11 +89,11 @@ public static class TokenChecks
         var state = id is null
             ? null
             : await db.Users.AsNoTracking().Where(u => u.Id == id)
-                .Select(u => new { u.TokenVersion, u.MustChangePassword })
+                .Select(u => new { u.TokenVersion, u.MustChangePassword, u.DisabledAt })
                 .FirstOrDefaultAsync(ctx.HttpContext.RequestAborted);
         // Token phát hành trước khi có claim "tv" coi như phiên bản 0 (vẫn bị thu hồi ở lần đổi mật khẩu kế tiếp).
         var claimed = ctx.Principal?.FindFirst(Claims.TokenVersion)?.Value ?? "0";
-        if (state is null || claimed != state.TokenVersion.ToString(System.Globalization.CultureInfo.InvariantCulture))
+        if (state is null || state.DisabledAt is not null || claimed != state.TokenVersion.ToString(System.Globalization.CultureInfo.InvariantCulture))
         {
             ctx.Fail("Phiên đăng nhập đã hết hiệu lực.");
             return;

@@ -42,6 +42,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return u;
   }, []);
 
+  const refreshUser = useCallback(async () => {
+    const id = sessionStorage.getItem(SESSION_KEY);
+    if (!id) return;
+    const u = await api.auth.getUser(id);
+    if (u && u.role !== 'STUDENT') setUser(u);
+  }, []);
+
   const logout = useCallback(() => {
     api.auth.logout();
     sessionStorage.removeItem(SESSION_KEY);
@@ -49,8 +56,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<AuthState>(
-    () => ({ user, restoring, login, changePassword, logout }),
-    [user, restoring, login, changePassword, logout],
+    () => ({ user, restoring, login, changePassword, refreshUser, logout }),
+    [user, restoring, login, changePassword, refreshUser, logout],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

@@ -10,14 +10,43 @@ import { ApiError, createHttpApi } from '.';
 const URL_ = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.API_E2E_URL;
 const PASSWORD = '123456';
 
-async function studentToken(username: string): Promise<{ token: string; id: string }> {
-  const res = await fetch(`${URL_}/api/auth/login`, {
+interface AuthBody {
+  token: string;
+  user: { id: string; mustChangePassword: boolean };
+}
+
+async function postJson(path: string, body: unknown, token?: string): Promise<AuthBody> {
+  const res = await fetch(`${URL_}${path}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, password: PASSWORD, app: 'MOBILE' }),
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: JSON.stringify(body),
   });
-  const body = (await res.json()) as { token: string; user: { id: string } };
-  return { token: body.token, id: body.user.id };
+  expect(res.status).toBe(200);
+  return (await res.json()) as AuthBody;
+}
+
+/**
+ * Học sinh seed bị bắt đổi mật khẩu lần đầu (K13): server trả 403 cho mọi API khác tới khi đổi. Đổi một lần rồi giữ
+ * token mới cho cả lượt chạy (đổi mật khẩu thu hồi token cũ, và mật khẩu 123456 không còn dùng được).
+ */
+const studentSessions = new Map<string, Promise<{ token: string; id: string }>>();
+function studentToken(username: string): Promise<{ token: string; id: string }> {
+  let session = studentSessions.get(username);
+  if (!session) {
+    session = (async () => {
+      let auth = await postJson('/api/auth/login', { username, password: PASSWORD, app: 'MOBILE' });
+      if (auth.user.mustChangePassword) {
+        auth = await postJson(
+          '/api/auth/change-password',
+          { oldPassword: PASSWORD, newPassword: `e2e-${Date.now()}` },
+          auth.token,
+        );
+      }
+      return { token: auth.token, id: auth.user.id };
+    })();
+    studentSessions.set(username, session);
+  }
+  return session;
 }
 
 async function submitAsStudent(username: string, questionId: string, answer: Record<string, string>) {
@@ -112,7 +141,10 @@ describe.skipIf(!URL_)('http api (backend thật)', () => {
     );
     const speak = await submitAsStudent('binh.220713', 'speak-1', { audioUri: 'file:///data/rec.m4a' });
     const form = new FormData();
-    form.append('file', new Blob([new Uint8Array(2048)], { type: 'audio/mp4' }), 'rec.m4a');
+    // Server kiểm magic bytes: file "m4a" giả phải có hộp ftyp ở byte 4–7.
+    const m4a = new Uint8Array(2048);
+    m4a.set([0, 0, 0, 0x18, ...new TextEncoder().encode('ftypM4A ')]);
+    form.append('file', new Blob([m4a], { type: 'audio/mp4' }), 'rec.m4a');
     const up = await fetch(`${URL_}/api/attempts/${speak.id}/audio`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${speak.token}` },
@@ -186,5 +218,31 @@ describe.skipIf(!URL_)('http api (backend thật)', () => {
     });
     const studentId = (await api.classes.getDashboard(classId)).rows[0].student.id;
     await expect(api.classes.overrideStatus(bgh, studentId, 'RED', 'x')).rejects.toMatchObject({ status: 403 });
+  });
+
+  it('quản lý tài khoản: thêm học sinh, cấp lại mật khẩu, gỡ khỏi lớp; BGH tạo giáo viên + lớp', async () => {
+    const api = createHttpApi({ baseUrl: URL_! });
+    const gv = await api.auth.login('gv.lan', PASSWORD);
+    const classId = gv.classIds[0];
+    const before = await api.accounts.listStudents(classId);
+    const [created] = await api.accounts.addStudents(classId, [{ fullName: 'Học Sinh Thử E2E', dateOfBirth: '2013-04-05' }]);
+    expect(created.username).toMatch(/^eehst\d*$/); // chữ số bị bỏ khi sinh tên đăng nhập
+    expect(created.tempPassword).toHaveLength(8);
+    expect(await api.accounts.listStudents(classId)).toHaveLength(before.length + 1);
+    const login = await postJson('/api/auth/login', { username: created.username, password: created.tempPassword, app: 'MOBILE' });
+    expect(login.user.mustChangePassword).toBe(true);
+
+    const reset = await api.accounts.resetPassword(created.id);
+    expect(reset.username).toBe(created.username);
+    await api.accounts.removeStudent(classId, created.id);
+    expect((await api.accounts.listStudents(classId)).some((s) => s.id === created.id)).toBe(false);
+    await expect(api.accounts.listTeachers()).rejects.toMatchObject({ status: 403 });
+
+    const bghApi = createHttpApi({ baseUrl: URL_! });
+    await bghApi.auth.login('bgh.hung', PASSWORD);
+    const teacher = await bghApi.accounts.createTeacher('Giáo Viên Thử E2E');
+    const cls = await bghApi.accounts.createClass(`E2E-${Date.now()}`, teacher.id);
+    expect((await bghApi.accounts.listTeachers()).find((t) => t.id === teacher.id)?.classIds).toEqual([cls.id]);
+    await expect(api.accounts.listStudents(cls.id)).rejects.toMatchObject({ status: 403 });
   });
 });

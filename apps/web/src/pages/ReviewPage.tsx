@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { api } from '../api';
 import type { ReviewItem } from '../api/types';
 import { useCurrentUser } from '../auth/authContext';
+import { useSelectedClass } from '../classes/selectedClass';
+import { NoClass } from '../components/NoClass';
 import { ErrorTags } from '../components/ErrorTags';
 import { Button, Card, ErrorBox, Loading } from '../components/ui';
 import { ERROR_CODES, ERROR_LABELS } from '../domain/labels';
@@ -21,8 +23,12 @@ import { useAttemptGraded } from '../hooks/useAttemptGraded';
 import { formatDateTime, formatScore } from '../lib/format';
 
 export function ReviewPage() {
-  const user = useCurrentUser();
-  const classId = user.classIds[0];
+  const { classId } = useSelectedClass();
+  if (!classId) return <NoClass />;
+  return <ReviewView key={classId} classId={classId} />;
+}
+
+function ReviewView({ classId }: { classId: string }) {
   const { data, error, loading, reload } = useAsync(() => api.reviews.listPending(classId), [classId]);
   // Có bài mới chấm xong (hoặc vừa kết nối lại) → làm mới danh sách.
   useAttemptGraded(reload);

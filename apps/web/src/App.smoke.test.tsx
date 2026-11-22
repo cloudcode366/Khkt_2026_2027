@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
 // Kiểm tra khói: các màn hình chính render được với dữ liệu mock.
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import App from './App';
+import { api } from './api';
+import { SELECTED_CLASS_KEY } from './classes/selectedClass';
 
 function openAs(userId: string, path: string) {
   sessionStorage.setItem('teacher-web.userId', userId);
@@ -13,6 +15,7 @@ function openAs(userId: string, path: string) {
 afterEach(() => {
   cleanup();
   sessionStorage.clear();
+  localStorage.clear();
 });
 
 describe('App', () => {
@@ -59,5 +62,65 @@ describe('App', () => {
     openAs('gv-lan', '/doi-mat-khau');
     expect(await screen.findByRole('heading', { name: 'Đổi mật khẩu' })).toBeTruthy();
     expect(screen.getByLabelText('Nhập lại mật khẩu mới')).toBeTruthy();
+  });
+
+  it('giáo viên mở trang học sinh của lớp, dán danh sách thấy xem trước', async () => {
+    openAs('gv-lan', '/lop/class-7a/hoc-sinh');
+    expect(await screen.findByText('an.150313')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Thêm học sinh' }));
+    fireEvent.change(screen.getByLabelText('Danh sách học sinh'), {
+      target: { value: 'Nguyễn Văn Mới; 01/02/2013\nA' },
+    });
+    expect(screen.getByText('Xem trước: 1 học sinh')).toBeTruthy();
+    expect(screen.getByText(/Họ và tên cần dài/)).toBeTruthy();
+    expect((screen.getByRole('button', { name: 'Tạo 1 tài khoản' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('ban giám hiệu mở trang quản trị; giáo viên không vào được', async () => {
+    openAs('bgh-hung', '/quan-tri');
+    expect(await screen.findByRole('heading', { name: 'Quản trị tài khoản và lớp' })).toBeTruthy();
+    expect(await screen.findByText('gv.lan')).toBeTruthy();
+    cleanup();
+    openAs('gv-lan', '/quan-tri');
+    expect(await screen.findByText('Lê Văn Cường')).toBeTruthy();
+    expect(screen.queryByText('Quản trị')).toBeNull();
+  });
+
+  // Chạy sau cùng: tạo thêm lớp 7B trong api mock dùng chung (dữ liệu giữ tới hết file test).
+  it('một lớp thì không có ô chọn lớp; nhiều lớp thì chọn được, nhớ lựa chọn và dùng cho mọi trang', async () => {
+    openAs('gv-lan', '/lop');
+    expect(await screen.findByText('Lê Văn Cường')).toBeTruthy();
+    expect(screen.queryByLabelText('Chọn lớp')).toBeNull();
+    cleanup();
+
+    await api.auth.login('bgh.hung', '123456');
+    await api.accounts.createClass('7B', 'gv-lan');
+
+    openAs('gv-lan', '/lop');
+    const select = (await screen.findByLabelText('Chọn lớp')) as HTMLSelectElement;
+    expect(Array.from(select.options, (o) => o.text)).toEqual(['7A', '7B']);
+    expect(await screen.findByText('Lê Văn Cường')).toBeTruthy();
+    fireEvent.change(select, { target: { value: select.options[1].value } });
+    expect(await screen.findByText(/Lớp 7B/)).toBeTruthy();
+    expect(screen.queryByText('Lê Văn Cường')).toBeNull();
+    expect(localStorage.getItem(SELECTED_CLASS_KEY)).toBe(select.options[1].value);
+    const class7b = select.options[1].value;
+    cleanup();
+
+    // Mở lại: vẫn lớp 7B, trang học sinh của lớp theo lớp đang chọn.
+    localStorage.setItem(SELECTED_CLASS_KEY, class7b);
+    openAs('gv-lan', '/lop');
+    expect(await screen.findByText(/Lớp 7B/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('link', { name: 'Học sinh của lớp' }));
+    expect(await screen.findByText(/Lớp chưa có học sinh/)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Chọn lớp'), { target: { value: 'class-7a' } });
+    expect(await screen.findByText('an.150313')).toBeTruthy();
+    expect(window.location.pathname).toBe('/lop/class-7a/hoc-sinh');
+    cleanup();
+
+    // Lớp đã nhớ không còn thuộc tài khoản → về lớp đầu tiên.
+    localStorage.setItem(SELECTED_CLASS_KEY, 'class-khong-co');
+    openAs('gv-lan', '/lop');
+    expect(await screen.findByText('Lê Văn Cường')).toBeTruthy();
   });
 });

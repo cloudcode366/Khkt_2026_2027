@@ -1,10 +1,51 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth, useCurrentUser } from '../auth/authContext';
+import { SelectedClassProvider } from '../classes/SelectedClassProvider';
+import { useSelectedClass } from '../classes/selectedClass';
 import type { Role } from '../domain/types';
 
 const ROLE_LABEL: Record<Role, string> = { TEACHER: 'Giáo viên', PRINCIPAL: 'Ban giám hiệu', STUDENT: 'Học sinh' };
 
 export function Layout() {
+  return (
+    <SelectedClassProvider>
+      <LayoutShell />
+    </SelectedClassProvider>
+  );
+}
+
+const CLASS_STUDENTS_PATH = /^\/lop\/[^/]+\/hoc-sinh$/;
+
+/** Chọn lớp đang xem; ẩn khi người dùng chỉ có một lớp. */
+function ClassSelector() {
+  const { classId, classes, setClassId } = useSelectedClass();
+  const location = useLocation();
+  const navigate = useNavigate();
+  if (classes.length < 2) return null;
+  return (
+    <label className="flex items-center gap-1.5 text-sm text-slate-600">
+      Lớp
+      <select
+        aria-label="Chọn lớp"
+        className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-slate-800"
+        value={classId}
+        onChange={(e) => {
+          setClassId(e.target.value);
+          // Trang học sinh của lớp lấy lớp từ URL → chuyển sang lớp vừa chọn.
+          if (CLASS_STUDENTS_PATH.test(location.pathname)) navigate(`/lop/${e.target.value}/hoc-sinh`);
+        }}
+      >
+        {classes.map((c) => (
+          <option key={c.id} value={c.id}>
+            {c.name}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function LayoutShell() {
   const user = useCurrentUser();
   const { logout } = useAuth();
   const navigate = useNavigate();
@@ -14,6 +55,7 @@ export function Layout() {
     { to: '/lop', label: 'Bảng theo dõi lớp' },
     ...(isTeacher ? [{ to: '/can-xem-lai', label: 'Cần xem lại' }] : []),
     { to: '/de-xuat', label: isTeacher ? 'Đề xuất chờ duyệt' : 'Đề xuất đã duyệt' },
+    ...(user.role === 'PRINCIPAL' ? [{ to: '/quan-tri', label: 'Quản trị' }] : []),
   ];
 
   return (
@@ -34,6 +76,7 @@ export function Layout() {
               </NavLink>
             ))}
           </nav>
+          <ClassSelector />
           <div className="ml-auto flex items-center gap-3 text-sm">
             <span>
               {user.fullName} <span className="text-slate-500">· {ROLE_LABEL[user.role]}</span>
@@ -55,7 +98,7 @@ export function Layout() {
         </div>
         {!isTeacher && (
           <p className="bg-slate-100 px-6 py-1.5 text-center text-xs text-slate-600">
-            Chế độ chỉ xem dành cho ban giám hiệu.
+            Ban giám hiệu chỉ xem kết quả học tập; tài khoản và lớp quản lý ở trang Quản trị.
           </p>
         )}
       </header>

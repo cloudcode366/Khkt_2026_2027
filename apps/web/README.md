@@ -22,10 +22,13 @@ Tài khoản demo (mật khẩu `123456`):
 
 ## Màn hình
 
+- Tài khoản có nhiều lớp: ô **Chọn lớp** trên thanh tiêu đề (ẩn khi chỉ có một lớp) đổi lớp cho bảng theo dõi, cần xem lại, đề xuất và học sinh của lớp; lựa chọn được nhớ trong `localStorage` (`teacher-web.classId`).
 - `/lop`: bảng theo dõi lớp. Đếm 🔴🟡🟢⚪, danh sách sắp 🔴 → 🟡 → 🟢 → ⚪, giáo viên đổi màu kèm lý do bắt buộc.
 - `/hoc-sinh/:id`: 6 kỹ năng kèm mũi tên, biểu đồ điểm trung bình theo tuần, bài làm kèm mã và tên loại lỗi.
 - `/can-xem-lai` (chỉ giáo viên): sửa từng tiêu chí 7/2/1 và loại lỗi. Câu nói máy nghe không rõ được tô nổi.
 - `/de-xuat`: [Đồng ý] / [Chỉnh sửa] / [Không áp dụng]. Đề xuất chưa xử lý từ 3 ngày trở lên có nhãn nhắc.
+- `/lop/:classId/hoc-sinh` (giáo viên của lớp, ban giám hiệu; nút "Học sinh của lớp" trên bảng theo dõi): danh sách tài khoản học sinh, **thêm hàng loạt** bằng cách dán danh sách (`Họ và tên` hoặc `Họ và tên; dd/mm/yyyy`, dán từ Excel được; có xem trước và báo dòng lỗi), cấp lại mật khẩu, gỡ khỏi lớp (khoá tài khoản, có hộp xác nhận). Mật khẩu tạm chỉ hiện một lần: **In phiếu** (mỗi em một phiếu cắt được) và **Tải CSV** (UTF-8 có BOM cho Excel).
+- `/quan-tri` (chỉ ban giám hiệu): tạo giáo viên (tên đăng nhập tuỳ chọn), cấp lại mật khẩu giáo viên, tạo lớp, đổi tên lớp, đổi giáo viên phụ trách.
 
 ## Cấu trúc
 
@@ -46,6 +49,7 @@ Tạo `apps/web/.env.local` (xem `.env.example`):
 ```bash
 VITE_API_MODE=http                 # mock (mặc định) | http
 VITE_API_URL=http://localhost:5047 # địa chỉ backend, mặc định http://localhost:5047
+VITE_STUDENT_APP_URL=              # địa chỉ app học sinh in trên phiếu tài khoản (trống → không in dòng này)
 ```
 
 Chạy backend (`cd backend/src/Khkt.Api && dotnet run`, DB trong bộ nhớ + dữ liệu demo) rồi `npm run dev`. Khi deploy backend riêng, nhớ thêm origin của web vào `CORS_ORIGINS` của backend.

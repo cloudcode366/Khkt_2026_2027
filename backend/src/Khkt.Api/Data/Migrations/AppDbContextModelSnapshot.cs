@@ -280,6 +280,9 @@ namespace Khkt.Api.Data.Migrations
                     b.Property<string>("DateOfBirth")
                         .HasColumnType("text");
 
+                    b.Property<DateTimeOffset?>("DisabledAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("FullName")
                         .IsRequired()
                         .HasColumnType("text");

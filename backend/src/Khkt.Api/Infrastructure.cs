@@ -101,8 +101,10 @@ public sealed class AccessService(AppDbContext db)
     public async Task<UserEntity> RequireUser(ClaimsPrincipal principal, CancellationToken ct)
     {
         var id = principal.UserId() ?? throw ApiException.Unauthorized("Phiên đăng nhập không hợp lệ.");
-        return await db.Users.FirstOrDefaultAsync(u => u.Id == id, ct)
+        var user = await db.Users.FirstOrDefaultAsync(u => u.Id == id, ct)
             ?? throw ApiException.Unauthorized("Tài khoản không còn tồn tại.");
+        if (user.DisabledAt is not null) throw ApiException.Unauthorized(Endpoints.AuthService.DisabledMessage);
+        return user;
     }
 
     public static void RequireRole(UserEntity actor, params Role[] roles)

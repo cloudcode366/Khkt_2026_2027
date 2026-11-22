@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { api } from '../api';
 import type { DashboardRow } from '../api/types';
 import { useCurrentUser } from '../auth/authContext';
+import { useSelectedClass } from '../classes/selectedClass';
 import { Modal } from '../components/Modal';
+import { NoClass } from '../components/NoClass';
 import { StatusBadge } from '../components/StatusBadge';
 import { TrendArrow } from '../components/TrendArrow';
 import { Button, Card, ErrorBox, Loading } from '../components/ui';
@@ -19,8 +21,13 @@ import { WEEKLY_RULES } from '../domain/weekly';
 const COLORS: StatusColor[] = ['RED', 'YELLOW', 'GREEN', 'NO_DATA'];
 
 export function DashboardPage() {
+  const { classId } = useSelectedClass();
+  if (!classId) return <NoClass />;
+  return <ClassDashboardView key={classId} classId={classId} />;
+}
+
+function ClassDashboardView({ classId }: { classId: string }) {
   const user = useCurrentUser();
-  const classId = user.classIds[0];
   const { data, error, loading, reload } = useAsync(() => api.classes.getDashboard(classId), [classId]);
   const [editing, setEditing] = useState<DashboardRow>();
   const [reevaluating, setReevaluating] = useState(false);
@@ -68,11 +75,19 @@ export function DashboardPage() {
             {canEdit ? ' hoặc khi cô bấm "Đánh giá lại".' : '.'}
           </p>
         </div>
-        {canEdit && (
-          <Button className="ml-auto" disabled={reevaluating} onClick={reevaluate}>
-            {reevaluating ? 'Đang đánh giá lại…' : 'Đánh giá lại'}
-          </Button>
-        )}
+        <div className="ml-auto flex items-center gap-2">
+          <Link
+            to={`/lop/${classId}/hoc-sinh`}
+            className="rounded-lg px-3 py-1.5 text-sm font-medium text-sky-700 ring-1 ring-inset ring-sky-200 hover:bg-sky-50"
+          >
+            Học sinh của lớp
+          </Link>
+          {canEdit && (
+            <Button disabled={reevaluating} onClick={reevaluate}>
+              {reevaluating ? 'Đang đánh giá lại…' : 'Đánh giá lại'}
+            </Button>
+          )}
+        </div>
       </div>
 
       {notice && (

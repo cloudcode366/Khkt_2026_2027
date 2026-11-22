@@ -14,6 +14,7 @@ public sealed record AuthResponse(string Token, string ExpiresAt, UserDto User);
 public sealed class AuthService(AppDbContext db, IPasswordHasher<UserEntity> hasher, TokenService tokens, LoginThrottle throttle)
 {
     public const int MinPasswordLength = 6;
+    public const string DisabledMessage = "Tài khoản đã bị khoá, em liên hệ giáo viên nhé.";
     private const int MaxUsernameLength = 100;
 
     /// <summary>Đăng nhập. Giới hạn theo IP và khoá tài khoản sau nhiều lần sai (<see cref="LoginThrottle"/>) → 429.</summary>
@@ -33,6 +34,8 @@ public sealed class AuthService(AppDbContext db, IPasswordHasher<UserEntity> has
             throw ApiException.Unauthorized("Tên đăng nhập hoặc mật khẩu chưa đúng.");
         }
         throttle.RecordSuccess(username);
+        // Chỉ báo bị khoá sau khi mật khẩu đúng, để không lộ việc tài khoản có tồn tại hay không.
+        if (user!.DisabledAt is not null) throw ApiException.Unauthorized(DisabledMessage);
 
         var app = body.App?.Trim().ToUpperInvariant();
         if (app == "MOBILE" && user!.Role != Role.STUDENT)

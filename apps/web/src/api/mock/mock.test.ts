@@ -102,4 +102,37 @@ describe('mock api + dữ liệu mẫu', () => {
     expect(d.errorCounts?.length).toBeGreaterThan(0);
     expect(d.currentWeek?.attemptCount).toBeGreaterThan(0);
   });
+
+  it('quản lý tài khoản: giáo viên thêm / cấp lại / gỡ học sinh lớp mình, ban giám hiệu tạo giáo viên và lớp', async () => {
+    const api = createMockApi();
+    await api.auth.login('gv.lan', DEFAULT_PASSWORD);
+    const created = await api.accounts.addStudents(CLASS_ID, [
+      { fullName: 'Nguyễn Văn An', dateOfBirth: '2013-01-02' },
+      { fullName: 'Nguyễn  Văn An' },
+    ]);
+    expect(created.map((c) => c.username)).toEqual(['annv', 'annv2']);
+    let list = await api.accounts.listStudents(CLASS_ID);
+    expect(list).toHaveLength(17);
+    const reset = await api.accounts.resetPassword('hs-an');
+    expect(reset.tempPassword).toHaveLength(8);
+    await expect(api.accounts.resetPassword('bgh-hung')).rejects.toThrow();
+    await expect(api.accounts.listTeachers()).rejects.toThrow();
+    await api.accounts.removeStudent(CLASS_ID, created[0].id);
+    list = await api.accounts.listStudents(CLASS_ID);
+    expect(list.some((s) => s.id === created[0].id)).toBe(false);
+    expect((await api.classes.getDashboard(CLASS_ID)).rows).toHaveLength(16);
+
+    await api.auth.login('bgh.hung', DEFAULT_PASSWORD);
+    const mai = await api.accounts.createTeacher('Lê Thị Mai');
+    expect(mai.username).toBe('mailt');
+    await expect(api.accounts.createTeacher('Lê Thị Mai', 'gv.lan')).rejects.toThrow('Tên đăng nhập này đã có người dùng.');
+    const cls = await api.accounts.createClass('7B', mai.id);
+    expect((await api.accounts.listTeachers()).find((t) => t.id === mai.id)?.classIds).toEqual([cls.id]);
+    const bgh = await api.auth.getUser(PRINCIPAL.id);
+    expect(bgh?.classIds).toContain(cls.id);
+
+    // Cô Lan không thao tác được lớp 7B.
+    await api.auth.login('gv.lan', DEFAULT_PASSWORD);
+    await expect(api.accounts.listStudents(cls.id)).rejects.toThrow();
+  });
 });

@@ -14,6 +14,8 @@ public sealed class UserEntity
     public int TokenVersion { get; set; }
     public string? DateOfBirth { get; set; }
     public List<string> ClassIds { get; set; } = [];
+    /// <summary>Tài khoản bị khoá (học sinh bị gỡ khỏi lớp): không đăng nhập được, token cũ bị từ chối. Không xoá cứng.</summary>
+    public DateTimeOffset? DisabledAt { get; set; }
 
     public UserDto ToDto() => new()
     {

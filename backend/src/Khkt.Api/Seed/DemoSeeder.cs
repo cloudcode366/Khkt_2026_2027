@@ -8,13 +8,14 @@ using Microsoft.EntityFrameworkCore;
 namespace Khkt.Api.Seed;
 
 /// <summary>
-/// Nạp dữ liệu demo khi DB trống (bật bằng <c>Seed:Enabled=true</c>).
+/// Nạp dữ liệu demo (tài khoản, lớp, điểm tuần, bài làm, đề xuất) khi DB chưa có user (bật bằng <c>Seed:Enabled=true</c>).
+/// Câu hỏi và bài đánh giá đầu vào không thuộc demo: <see cref="ContentSeeder"/> luôn nạp, phải chạy trước.
 /// seed.json được sinh từ seed TS của 2 app (backend/tools/seed-dump): câu hỏi đánh giá đầu vào lấy của mobile,
 /// điểm tuần, bài làm, đề xuất lấy của web (kèm các câu hỏi q-* mà bài làm của web tham chiếu).
 /// </summary>
 public sealed class DemoSeeder(AppDbContext db, IPasswordHasher<UserEntity> hasher, WeekClock clock, ILogger<DemoSeeder> log)
 {
-    private sealed record SeedProposal
+    internal sealed record SeedProposal
     {
         public required string Id { get; init; }
         public ProposalKind Kind { get; init; }
@@ -27,10 +28,10 @@ public sealed class DemoSeeder(AppDbContext db, IPasswordHasher<UserEntity> hash
         public string? EditedBody { get; init; }
     }
 
-    private sealed record SeedPlacement(string Id, string Title, List<string> QuestionIds);
-    private sealed record SeedProgress(int Assigned, int Completed);
+    internal sealed record SeedPlacement(string Id, string Title, List<string> QuestionIds);
+    internal sealed record SeedProgress(int Assigned, int Completed);
 
-    private sealed record SeedFile
+    internal sealed record SeedFile
     {
         public required string DefaultPassword { get; init; }
         public required string CurrentWeek { get; init; }
@@ -46,7 +47,7 @@ public sealed class DemoSeeder(AppDbContext db, IPasswordHasher<UserEntity> hash
 
     public static string DefaultPassword => Load().DefaultPassword;
 
-    private static SeedFile Load()
+    internal static SeedFile Load()
     {
         using var stream = typeof(DemoSeeder).Assembly.GetManifestResourceStream("Khkt.Api.Seed.seed.json")
             ?? throw new InvalidOperationException("Không tìm thấy seed.json (EmbeddedResource).");
@@ -69,8 +70,6 @@ public sealed class DemoSeeder(AppDbContext db, IPasswordHasher<UserEntity> hash
         db.Users.AddRange(users);
 
         db.Classes.AddRange(seed.Classes.Select(c => new ClassEntity { Id = c.Id, Name = c.Name, TeacherId = c.TeacherId, StudentIds = [.. c.StudentIds] }));
-        db.Questions.AddRange(seed.Questions.Select(q => new QuestionEntity { Id = q.Id, Data = q }));
-        db.Assessments.Add(new AssessmentEntity { Id = seed.Placement.Id, Title = seed.Placement.Title, QuestionIds = [.. seed.Placement.QuestionIds] });
         db.Snapshots.AddRange(seed.Snapshots.Select(s => new WeeklySnapshotEntity
         {
             StudentId = s.StudentId, WeekStart = s.WeekStart, Scores = new(s.Scores), Average = s.Average, Source = SnapshotSource.Seed,
@@ -98,7 +97,6 @@ public sealed class DemoSeeder(AppDbContext db, IPasswordHasher<UserEntity> hash
         }));
 
         await db.SaveChangesAsync(ct);
-        log.LogInformation("Đã nạp dữ liệu demo: {Users} tài khoản, {Questions} câu hỏi, {Attempts} bài làm.",
-            users.Count, seed.Questions.Count, seed.Attempts.Count);
+        log.LogInformation("Đã nạp dữ liệu demo: {Users} tài khoản, {Attempts} bài làm.", users.Count, seed.Attempts.Count);
     }
 }

@@ -93,6 +93,9 @@ public sealed class LoginThrottle(TimeProvider time, IConfiguration config)
         lock (gate) accounts.Remove(username);
     }
 
+    /// <summary>Mở khoá tài khoản (cấp lại mật khẩu): xoá bộ đếm sai và thời hạn khoá.</summary>
+    public void Unlock(string username) => RecordSuccess(username);
+
     private void PruneIfLarge(DateTimeOffset now)
     {
         if (accounts.Count > PruneThreshold)

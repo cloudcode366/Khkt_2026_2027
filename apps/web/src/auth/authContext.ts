@@ -8,6 +8,8 @@ export interface AuthState {
   login(username: string, password: string): Promise<User>;
   /** Đổi mật khẩu; phiên dùng token mới ngay (không bị đăng xuất). */
   changePassword(oldPassword: string, newPassword: string): Promise<User>;
+  /** Tải lại thông tin người dùng (ví dụ classIds sau khi ban giám hiệu tạo lớp). */
+  refreshUser(): Promise<void>;
   logout(): void;
 }
 

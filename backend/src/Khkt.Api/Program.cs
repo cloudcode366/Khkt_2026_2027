@@ -88,9 +88,12 @@ builder.Services.AddScoped<AttemptService>();
 builder.Services.AddScoped<ClassService>();
 builder.Services.AddScoped<ProposalService>();
 builder.Services.AddScoped<WeeklyService>();
+builder.Services.AddScoped<AccountService>();
 builder.Services.Configure<WeeklyOptions>(config.GetSection("Weekly"));
 if (config.GetValue("Weekly:JobEnabled", true)) builder.Services.AddHostedService<WeeklyCloseService>();
+builder.Services.AddScoped<ContentSeeder>();
 builder.Services.AddScoped<DemoSeeder>();
+builder.Services.AddScoped<PrincipalBootstrap>();
 
 // ---------------- Chấm nền (K16) ----------------
 builder.Services.Configure<GradingOptions>(config.GetSection("Grading"));
@@ -142,7 +145,10 @@ using (var scope = app.Services.CreateScope())
         log.LogWarning("Đang dùng DB trong bộ nhớ (thiếu ConnectionStrings:Default). Dữ liệu mất khi tắt server.");
         await db.Database.EnsureCreatedAsync();
     }
+    // Thứ tự: nội dung (câu hỏi, bài đầu vào) luôn nạp → dữ liệu demo (chỉ khi bật và DB chưa có user) → BGH từ cấu hình.
+    await scope.ServiceProvider.GetRequiredService<ContentSeeder>().EnsureContentAsync();
     if (config.GetValue("Seed:Enabled", false)) await scope.ServiceProvider.GetRequiredService<DemoSeeder>().SeedIfEmptyAsync();
+    await scope.ServiceProvider.GetRequiredService<PrincipalBootstrap>().EnsurePrincipalAsync();
     log.LogInformation("Bộ chấm: {Grader}; chuyển giọng nói: {Transcriber}",
         scope.ServiceProvider.GetRequiredService<IAnswerGrader>().Name, scope.ServiceProvider.GetRequiredService<ITranscriber>().Name);
 }

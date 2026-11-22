@@ -2,10 +2,28 @@
 import { buildRubric, resultFromTotal } from '../../domain/rubric';
 import { compareStatus, computeStudentStatus, skillTrends, sortHistoryDesc } from '../../domain/status';
 import { weightedRatioScorer } from '../../domain/skillScorer';
-import type { Proposal, Question, StudentStatus, User } from '../../domain/types';
+import type { ClassRoom, Proposal, Question, StudentStatus, User } from '../../domain/types';
 import { WEEKLY_RULES, countErrors, inWeek } from '../../domain/weekly';
-import type { Api, AttemptView, ClassDashboard, ReevaluateResult, ReviewItem, StudentDetail } from '../types';
-import { MAX_PLAN_COUNT, MIN_PASSWORD_LENGTH } from '../../domain/limits';
+import type {
+  Api,
+  AttemptView,
+  ClassDashboard,
+  CreatedAccount,
+  ReevaluateResult,
+  ReviewItem,
+  StudentAccount,
+  StudentDetail,
+  TeacherAccount,
+} from '../types';
+import {
+  MAX_CLASS_NAME_LENGTH,
+  MAX_FULL_NAME_LENGTH,
+  MAX_PLAN_COUNT,
+  MAX_STUDENTS_PER_BATCH,
+  MIN_FULL_NAME_LENGTH,
+  MIN_PASSWORD_LENGTH,
+} from '../../domain/limits';
+import { baseUsername, generateTempPassword, uniqueUsername } from '../../lib/accounts';
 import { daysSince } from '../../lib/format';
 import * as seed from './seed';
 
@@ -61,7 +79,47 @@ export function createMockApi(): Api {
 
   // Mật khẩu đã đổi trong phiên mock (mặc định ai cũng là DEFAULT_PASSWORD).
   const passwords = new Map<string, string>();
+  /** Học sinh bị gỡ khỏi lớp (tài khoản bị khoá). */
+  const disabled = new Set<string>();
   let currentUserId: string | null = null;
+
+  const FORBIDDEN = 'Bạn không có quyền thực hiện thao tác này.';
+  const actor = () => {
+    const u = db.users.find((x) => x.id === currentUserId);
+    if (!u) throw new Error('Phiên đăng nhập đã hết, vui lòng đăng nhập lại.');
+    return u;
+  };
+  /** Giống AccessService.RequireClass: GV/BGH có lớp trong classIds. */
+  const requireClass = (classId: string): ClassRoom => {
+    const a = actor();
+    if (a.role === 'STUDENT' || !a.classIds.includes(classId)) throw new Error(FORBIDDEN);
+    const c = db.classes.find((x) => x.id === classId);
+    if (!c) throw new Error('Không tìm thấy lớp.');
+    return c;
+  };
+  const requirePrincipal = () => {
+    if (actor().role !== 'PRINCIPAL') throw new Error(FORBIDDEN);
+  };
+  const cleanName = (raw: string) => {
+    const name = raw.replace(/\s+/g, ' ').trim();
+    if (name.length < MIN_FULL_NAME_LENGTH || name.length > MAX_FULL_NAME_LENGTH)
+      throw new Error(`Họ và tên cần dài ${MIN_FULL_NAME_LENGTH}–${MAX_FULL_NAME_LENGTH} ký tự.`);
+    return name;
+  };
+  const cleanClassName = (raw: string, selfId?: string) => {
+    const name = raw.replace(/\s+/g, ' ').trim();
+    if (!name || name.length > MAX_CLASS_NAME_LENGTH) throw new Error(`Tên lớp cần dài 1–${MAX_CLASS_NAME_LENGTH} ký tự.`);
+    if (db.classes.some((c) => c.id !== selfId && c.name.toLowerCase() === name.toLowerCase()))
+      throw new Error('Đã có lớp trùng tên.');
+    return name;
+  };
+  const findTeacher = (id: string) => {
+    const t = db.users.find((u) => u.id === id && u.role === 'TEACHER');
+    if (!t) throw new Error('Không tìm thấy giáo viên.');
+    return t;
+  };
+  const newId = (prefix: string) => `${prefix}-${crypto.randomUUID().replace(/-/g, '')}`;
+  const lastWord = (fullName: string) => fullName.split(' ').at(-1) ?? fullName;
 
   return {
     auth: {
@@ -92,6 +150,129 @@ export function createMockApi(): Api {
       },
       onSessionExpired() {
         return () => {};
+      },
+    },
+
+    accounts: {
+      async listStudents(classId) {
+        const c = requireClass(classId);
+        const rows: StudentAccount[] = c.studentIds.map(findUser).map((u) => ({
+          id: u.id,
+          fullName: u.fullName,
+          username: u.username,
+          dateOfBirth: u.dateOfBirth,
+          mustChangePassword: u.mustChangePassword,
+        }));
+        rows.sort((a, b) => lastWord(a.fullName).localeCompare(lastWord(b.fullName), 'vi') || a.fullName.localeCompare(b.fullName, 'vi'));
+        return delay(rows);
+      },
+      async addStudents(classId, students) {
+        const c = requireClass(classId);
+        if (students.length === 0) throw new Error('Danh sách học sinh đang trống.');
+        if (students.length > MAX_STUDENTS_PER_BATCH) throw new Error(`Mỗi lần thêm tối đa ${MAX_STUDENTS_PER_BATCH} học sinh.`);
+        const names = students.map((s) => cleanName(s.fullName));
+        const taken = new Set(db.users.map((u) => u.username));
+        const created: CreatedAccount[] = students.map((s, i) => {
+          const user: User = {
+            id: newId('hs'),
+            role: 'STUDENT',
+            fullName: names[i],
+            username: uniqueUsername(baseUsername(names[i]), taken),
+            mustChangePassword: true,
+            classIds: [classId],
+            dateOfBirth: s.dateOfBirth,
+          };
+          const tempPassword = generateTempPassword();
+          db.users.push(user);
+          c.studentIds.push(user.id);
+          passwords.set(user.id, tempPassword);
+          return { id: user.id, fullName: user.fullName, username: user.username, tempPassword };
+        });
+        return delay(created);
+      },
+      async removeStudent(classId, studentId) {
+        const c = requireClass(classId);
+        if (!c.studentIds.includes(studentId)) throw new Error('Không tìm thấy học sinh trong lớp.');
+        c.studentIds = c.studentIds.filter((id) => id !== studentId);
+        const u = findUser(studentId);
+        u.classIds = u.classIds.filter((id) => id !== classId);
+        disabled.add(studentId);
+        return delay(undefined);
+      },
+      async resetPassword(userId) {
+        const a = actor();
+        const target = findUser(userId);
+        const allowed =
+          target.role === 'STUDENT'
+            ? a.role === 'PRINCIPAL' ||
+              (a.role === 'TEACHER' && db.classes.some((c) => a.classIds.includes(c.id) && c.studentIds.includes(userId)))
+            : target.role === 'TEACHER' && a.role === 'PRINCIPAL';
+        if (!allowed) throw new Error(FORBIDDEN);
+        if (disabled.has(userId)) throw new Error('Tài khoản này đã bị khoá.');
+        const tempPassword = generateTempPassword();
+        passwords.set(userId, tempPassword);
+        target.mustChangePassword = true;
+        return delay({ username: target.username, tempPassword });
+      },
+      async listTeachers() {
+        requirePrincipal();
+        const rows: TeacherAccount[] = db.users
+          .filter((u) => u.role === 'TEACHER')
+          .map((u) => ({
+            id: u.id,
+            fullName: u.fullName,
+            username: u.username,
+            mustChangePassword: u.mustChangePassword,
+            classIds: u.classIds,
+          }));
+        return delay(rows);
+      },
+      async createTeacher(fullName, username) {
+        requirePrincipal();
+        const name = cleanName(fullName);
+        const taken = new Set(db.users.map((u) => u.username));
+        const requested = username?.trim().toLowerCase();
+        if (requested) {
+          if (!/^[a-z0-9._-]{3,32}$/.test(requested))
+            throw new Error('Tên đăng nhập dài 3–32 ký tự, chỉ gồm chữ không dấu, số, dấu chấm, gạch dưới, gạch ngang.');
+          if (taken.has(requested)) throw new Error('Tên đăng nhập này đã có người dùng.');
+        }
+        const user: User = {
+          id: newId('gv'),
+          role: 'TEACHER',
+          fullName: name,
+          username: requested || uniqueUsername(baseUsername(name), taken),
+          mustChangePassword: true,
+          classIds: [],
+        };
+        const tempPassword = generateTempPassword();
+        db.users.push(user);
+        passwords.set(user.id, tempPassword);
+        return delay({ id: user.id, fullName: user.fullName, username: user.username, tempPassword });
+      },
+      async createClass(name, teacherId) {
+        requirePrincipal();
+        const clean = cleanClassName(name);
+        const teacher = findTeacher(teacherId);
+        const c: ClassRoom = { id: newId('class'), name: clean, teacherId, studentIds: [] };
+        db.classes.push(c);
+        teacher.classIds.push(c.id);
+        db.users.filter((u) => u.role === 'PRINCIPAL').forEach((u) => u.classIds.push(c.id));
+        return delay(c);
+      },
+      async updateClass(classId, changes) {
+        requirePrincipal();
+        const c = db.classes.find((x) => x.id === classId);
+        if (!c) throw new Error('Không tìm thấy lớp.');
+        if (changes.name !== undefined) c.name = cleanClassName(changes.name, c.id);
+        if (changes.teacherId && changes.teacherId !== c.teacherId) {
+          const next = findTeacher(changes.teacherId);
+          const prev = db.users.find((u) => u.id === c.teacherId);
+          if (prev) prev.classIds = prev.classIds.filter((id) => id !== c.id);
+          if (!next.classIds.includes(c.id)) next.classIds.push(c.id);
+          c.teacherId = next.id;
+        }
+        return delay(c);
       },
     },
 

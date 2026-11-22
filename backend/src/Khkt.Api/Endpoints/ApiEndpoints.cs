@@ -122,5 +122,27 @@ public static class ApiEndpoints
 
         api.MapPost("/proposals/{id}/decision", async (string id, DecisionRequest body, ClaimsPrincipal p, AccessService access, ProposalService svc, CancellationToken ct) =>
             await svc.DecideAsync(await access.RequireUser(p, ct), id, body, ct));
+
+        // ---------------- Quản lý tài khoản, lớp ----------------
+        api.MapGet("/classes/{id}/students", async (string id, ClaimsPrincipal p, AccessService access, AccountService svc, CancellationToken ct) =>
+            await svc.ListStudentsAsync(await access.RequireUser(p, ct), id, ct));
+        api.MapPost("/classes/{id}/students", async (string id, AddStudentsRequest body, ClaimsPrincipal p, AccessService access, AccountService svc, CancellationToken ct) =>
+            await svc.AddStudentsAsync(await access.RequireUser(p, ct), id, body, ct));
+        api.MapDelete("/classes/{id}/students/{studentId}", async (string id, string studentId, ClaimsPrincipal p, AccessService access, AccountService svc, CancellationToken ct) =>
+        {
+            await svc.RemoveStudentAsync(await access.RequireUser(p, ct), id, studentId, ct);
+            return Results.NoContent();
+        });
+        api.MapPost("/users/{id}/reset-password", async (string id, ClaimsPrincipal p, AccessService access, AccountService svc, CancellationToken ct) =>
+            await svc.ResetPasswordAsync(await access.RequireUser(p, ct), id, ct));
+
+        api.MapGet("/admin/teachers", async (ClaimsPrincipal p, AccessService access, AccountService svc, CancellationToken ct) =>
+            await svc.ListTeachersAsync(await access.RequireUser(p, ct), ct));
+        api.MapPost("/admin/teachers", async (CreateTeacherRequest body, ClaimsPrincipal p, AccessService access, AccountService svc, CancellationToken ct) =>
+            await svc.CreateTeacherAsync(await access.RequireUser(p, ct), body, ct));
+        api.MapPost("/classes", async (ClassRequest body, ClaimsPrincipal p, AccessService access, AccountService svc, CancellationToken ct) =>
+            await svc.CreateClassAsync(await access.RequireUser(p, ct), body, ct));
+        api.MapPut("/classes/{id}", async (string id, ClassRequest body, ClaimsPrincipal p, AccessService access, AccountService svc, CancellationToken ct) =>
+            await svc.UpdateClassAsync(await access.RequireUser(p, ct), id, body, ct));
     }
 }

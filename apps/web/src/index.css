@@ -9,3 +9,46 @@ body,
 body {
   @apply bg-slate-50 text-slate-800 antialiased;
 }
+
+/* Phiếu tài khoản (CredentialsPanel): ẩn trên màn hình, khi in chỉ in phiếu. */
+.print-slips {
+  display: none;
+}
+
+@media print {
+  #root {
+    display: none;
+  }
+
+  .print-slips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    font-size: 11pt;
+    color: #000;
+  }
+
+  .print-slip {
+    break-inside: avoid;
+    border: 1px dashed #666;
+    padding: 10pt 12pt;
+    line-height: 1.5;
+  }
+
+  .print-slip-title {
+    font-weight: 700;
+    font-size: 12pt;
+  }
+
+  .print-slip-code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 13pt;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .print-slip-note {
+    font-size: 9pt;
+    color: #444;
+  }
+}

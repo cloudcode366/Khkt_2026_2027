@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { api } from '../api';
 import type { ProposalAction } from '../api/types';
 import { useCurrentUser } from '../auth/authContext';
+import { useSelectedClass } from '../classes/selectedClass';
+import { NoClass } from '../components/NoClass';
 import { Button, Card, ErrorBox, Loading } from '../components/ui';
 import { PROPOSAL_KIND_LABELS, SUPPORT_LABELS, SUPPORT_MODES } from '../domain/labels';
 import { MAX_PLAN_COUNT, MAX_PROPOSAL_TEXT_LENGTH } from '../domain/limits';
@@ -31,8 +33,13 @@ const DECISION_VIEW: Record<Exclude<ProposalDecision, 'PENDING'>, { label: strin
 };
 
 export function ProposalsPage() {
+  const { classId } = useSelectedClass();
+  if (!classId) return <NoClass />;
+  return <ProposalsView key={classId} classId={classId} />;
+}
+
+function ProposalsView({ classId }: { classId: string }) {
   const user = useCurrentUser();
-  const classId = user.classIds[0];
   const { data, error, loading, reload } = useAsync(
     () => Promise.all([api.proposals.list(user, classId), api.classes.getDashboard(classId)]),
     [user, classId],

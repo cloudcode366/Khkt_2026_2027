@@ -141,8 +141,66 @@ export interface RealtimeApi {
   onAttemptGraded(listener: (event: AttemptGradedEvent | null) => void): () => void;
 }
 
+/** Học sinh trong trang "Học sinh của lớp". */
+export interface StudentAccount {
+  id: string;
+  fullName: string;
+  username: string;
+  /** yyyy-MM-dd */
+  dateOfBirth?: string;
+  /** true = chưa đổi mật khẩu tạm. */
+  mustChangePassword: boolean;
+}
+
+export interface NewStudent {
+  fullName: string;
+  /** yyyy-MM-dd */
+  dateOfBirth?: string;
+}
+
+/** Tài khoản vừa tạo / vừa cấp lại mật khẩu. `tempPassword` chỉ có một lần trong phản hồi, server không lưu dạng rõ. */
+export interface CreatedAccount {
+  id: string;
+  fullName: string;
+  username: string;
+  tempPassword: string;
+}
+
+export interface ResetPasswordResult {
+  username: string;
+  tempPassword: string;
+}
+
+export interface TeacherAccount {
+  id: string;
+  fullName: string;
+  username: string;
+  mustChangePassword: boolean;
+  classIds: string[];
+}
+
+/**
+ * Quản lý tài khoản và lớp. Giáo viên (lớp mình) và ban giám hiệu: học sinh của lớp.
+ * Chỉ ban giám hiệu: giáo viên, tạo lớp, đổi tên / đổi giáo viên của lớp.
+ */
+export interface AccountApi {
+  listStudents(classId: string): Promise<StudentAccount[]>;
+  /** Tối đa 60 em mỗi lần. Server tự sinh tên đăng nhập và mật khẩu tạm. */
+  addStudents(classId: string, students: NewStudent[]): Promise<CreatedAccount[]>;
+  /** Gỡ khỏi lớp: tài khoản bị khoá, bài làm cũ giữ nguyên. */
+  removeStudent(classId: string, studentId: string): Promise<void>;
+  /** Mật khẩu tạm mới, bắt đổi lại, đăng xuất mọi phiên cũ của tài khoản đó. */
+  resetPassword(userId: string): Promise<ResetPasswordResult>;
+  listTeachers(): Promise<TeacherAccount[]>;
+  /** `username` bỏ trống thì server tự sinh từ họ tên. Trùng → lỗi 409. */
+  createTeacher(fullName: string, username?: string): Promise<CreatedAccount>;
+  createClass(name: string, teacherId: string): Promise<ClassRoom>;
+  updateClass(classId: string, changes: { name?: string; teacherId?: string }): Promise<ClassRoom>;
+}
+
 export interface Api {
   auth: AuthApi;
+  accounts: AccountApi;
   classes: ClassApi;
   reviews: ReviewApi;
   proposals: ProposalApi;

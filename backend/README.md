@@ -14,7 +14,7 @@ backend/
     Grading/                hàng đợi chấm nền, Claude/OpenAI và bản Fake
     Realtime/GradingHub.cs  SignalR
     Audio/                  lưu ghi âm + job xoá sau 30 ngày
-    Seed/                   seed.json + DemoSeeder
+    Seed/                   seed.json + ContentSeeder (câu hỏi, bài đầu vào: luôn nạp) + DemoSeeder + PrincipalBootstrap
   tests/Khkt.Api.Tests/     xUnit (domain + tích hợp qua WebApplicationFactory)
   tools/seed-dump/          sinh lại seed.json từ seed TS của 2 app
 ```
@@ -25,13 +25,15 @@ Cần .NET SDK 10.
 
 ```bash
 cd backend
-dotnet test                                   # 89 test, không gọi mạng ngoài
+dotnet test                                   # 108 test, không gọi mạng ngoài
 cd src/Khkt.Api
 dotnet run                                    # http://localhost:5047, DB trong bộ nhớ + dữ liệu demo
 ```
 
 - Không đặt `ConnectionStrings__Default` → dùng DB trong bộ nhớ (mất khi tắt). Có chuỗi kết nối → Postgres, tự chạy migration khi khởi động.
 - Môi trường Development tự nạp dữ liệu demo (`Seed:Enabled=true`) và tự sinh khoá JWT tạm nếu thiếu `JWT_SIGNING_KEY`.
+- **Câu hỏi + bài đánh giá đầu vào luôn được nạp** mỗi lần khởi động (`ContentSeeder`, thêm cái còn thiếu theo id, không ghi đè), kể cả khi tắt dữ liệu demo. Dữ liệu demo (tài khoản, lớp, bài làm, đề xuất) chỉ nạp khi `Seed:Enabled=true` **và** DB chưa có user.
+- **Dùng thật (không demo)**: đặt `Bootstrap__PrincipalUsername` + `Bootstrap__PrincipalPassword` (+ `Bootstrap__PrincipalFullName`) → khởi động tạo tài khoản ban giám hiệu đầu tiên (chỉ khi chưa có tên đăng nhập đó, bắt đổi mật khẩu lần đầu). BGH đăng nhập web → tạo giáo viên + lớp → giáo viên thêm học sinh.
 - **Mặc định luôn chấm bằng bản Fake**, kể cả khi máy có sẵn `ANTHROPIC_API_KEY`. Muốn gọi AI thật: `Grading__UseRealAi=true` và có khoá.
 - Chạy với Postgres local:
   ```bash
@@ -61,7 +63,8 @@ Container `khkt2627-api` + `khkt2627-db` (Postgres riêng), volume `khkt2627-pgd
 | `ANTHROPIC_API_KEY` | Khoá Claude; chỉ dùng khi `Grading__UseRealAi=true` (chấm bằng `claude-haiku-5-5`) |
 | `OPENAI_API_KEY` | Khoá OpenAI; chỉ dùng khi `Grading__UseRealAi=true` (`gpt-4o-mini-transcribe`) |
 | `CORS_ORIGINS` | Origin web được phép, cách nhau dấu phẩy (trống: Dev cho mọi origin, Production chặn) |
-| `Seed__Enabled` (`SEED_DEMO` trong compose) | Nạp dữ liệu demo khi DB trống |
+| `Seed__Enabled` (`SEED_DEMO` trong compose) | Nạp dữ liệu demo khi DB chưa có user (câu hỏi + bài đầu vào thì luôn nạp) |
+| `Bootstrap__PrincipalUsername`, `Bootstrap__PrincipalPassword`, `Bootstrap__PrincipalFullName` | Tạo tài khoản ban giám hiệu đầu tiên khi khởi động (chỉ khi chưa có tên đăng nhập đó; mật khẩu ≥ 6 ký tự; bắt đổi mật khẩu lần đầu). Không ghi log mật khẩu |
 | `Demo__CurrentWeek` (`DEMO_CURRENT_WEEK`) | Ghim "tuần hiện tại" (yyyy-MM-dd, thứ Hai). Trống = theo ngày thật (giờ VN) |
 | `Grading__UseRealAi` (`USE_REAL_AI`) | Mặc định `false` = luôn dùng bản Fake. `true` + có khoá = gọi AI thật (tốn tiền) |
 | `Grading__MaxTries`, `Grading__RetryDelayMs` | Số lần thử chấm khi lỗi mạng/API trước khi chuyển `NEEDS_REVIEW` |
@@ -134,6 +137,21 @@ Quy tắc nhận bài:
 | GET | `/api/attempts/{id}/audio` | Nghe ghi âm (hỗ trợ Range). 404 khi đã quá 30 ngày | GV/BGH của lớp, chính học sinh |
 | GET | `/api/classes/{id}/proposals` | → `Proposal[]` (mở rộng `weekStart?`, `data?` với đề xuất do hệ thống sinh); BGH chỉ nhận ACCEPTED/EDITED | GV, BGH |
 | POST | `/api/proposals/{id}/decision` | `{ decision: "ACCEPTED" }` \| `{ decision: "EDITED", editedBody, editedPlan? }` \| `{ decision: "REJECTED", rejectReason? }` → `Proposal`. `editedBody`/`rejectReason` ≤ 2.000 ký tự (vượt → 400). `editedPlan: { count (1–50), level? (1–3), support? }` chỉ cho WEEKLY_PLAN, lưu vào `data.edited`. 409 nếu không còn PENDING | GV |
+
+### Quản lý tài khoản và lớp
+
+| Method | Đường dẫn | Ghi chú | Ai |
+|---|---|---|---|
+| GET | `/api/classes/{id}/students` | → `[{ id, fullName, username, dateOfBirth?, mustChangePassword }]` (học sinh đang trong lớp, xếp theo tên) | GV của lớp, BGH |
+| POST | `/api/classes/{id}/students` | `{ students: [{ fullName, dateOfBirth? }] }` (1–60 em; họ tên 2–80 ký tự; `dateOfBirth` dạng `yyyy-MM-dd`, không ở tương lai) → `{ created: [{ id, fullName, username, tempPassword }] }`. Tên đăng nhập tự sinh: không dấu, chữ thường, tên + chữ cái đầu họ đệm (`Nguyễn Văn An` → `annv`), trùng thì `annv2`, `annv3`… Mật khẩu tạm 8 ký tự (không có 0/O/1/l/I), **chỉ trả về một lần**, không lưu dạng rõ, không ghi log. Học sinh mới `mustChangePassword = true`. 400 kèm "Dòng n: …" khi dữ liệu sai | GV của lớp, BGH |
+| DELETE | `/api/classes/{id}/students/{studentId}` | Gỡ khỏi lớp: khoá tài khoản (`users.DisabledAt`), bỏ khỏi `studentIds`, thu hồi token. Bài làm giữ nguyên, không xoá cứng → 204. 404 nếu em không trong lớp | GV của lớp, BGH |
+| POST | `/api/users/{id}/reset-password` | → `{ username, tempPassword }`. Mật khẩu tạm mới, `mustChangePassword = true`, tăng `TokenVersion` (đăng xuất mọi phiên), mở khoá đăng nhập sai. 409 nếu tài khoản đã bị khoá | GV (học sinh lớp mình), BGH (học sinh + giáo viên) |
+| GET | `/api/admin/teachers` | → `[{ id, fullName, username, mustChangePassword, classIds }]` | BGH |
+| POST | `/api/admin/teachers` | `{ fullName, username? }` → `{ id, fullName, username, tempPassword }`. `username` tuỳ chọn (3–32 ký tự `a-z0-9._-`), trống thì tự sinh như học sinh; trùng → 409 | BGH |
+| POST | `/api/classes` | `{ name, teacherId }` → `ClassRoom`. Tên lớp 1–50 ký tự, trùng tên → 409. Lớp được thêm vào `classIds` của giáo viên và **mọi** tài khoản BGH | BGH |
+| PUT | `/api/classes/{id}` | `{ name?, teacherId? }` → `ClassRoom`. Đổi giáo viên: bỏ lớp khỏi `classIds` của giáo viên cũ, thêm cho giáo viên mới | BGH |
+
+Tài khoản bị khoá: đăng nhập đúng mật khẩu → 401 "Tài khoản đã bị khoá, em liên hệ giáo viên nhé." (sai mật khẩu thì vẫn báo chung chung, không lộ tài khoản); token cũ → 401.
 
 `Attempt` trả cho giáo viên có thêm trường mở rộng `gradingNotes?: { content?, focus?, expression?, summary? }` (lý do ngắn của AI). Client TS bỏ qua được.
 

@@ -23,6 +23,9 @@ services:
       Grading__Model: ${GRADING_MODEL:-claude-haiku-5-5}
       CORS_ORIGINS: ${CORS_ORIGINS:-}
       Seed__Enabled: ${SEED_DEMO:-true}
+      Bootstrap__PrincipalUsername: ${BOOTSTRAP_PRINCIPAL_USERNAME:-}
+      Bootstrap__PrincipalPassword: ${BOOTSTRAP_PRINCIPAL_PASSWORD:-}
+      Bootstrap__PrincipalFullName: ${BOOTSTRAP_PRINCIPAL_FULLNAME:-}
       Demo__CurrentWeek: ${DEMO_CURRENT_WEEK:-}
       Audio__Root: /data/audio
     volumes:
@@ -45,6 +48,7 @@ services:
       dockerfile: Dockerfile
       args:
         VITE_API_URL: ${WEB_API_URL:-https://api.khkt2627.invalid}
+        VITE_STUDENT_APP_URL: ${STUDENT_APP_URL:-}
     image: khkt2627-web:latest
     container_name: khkt2627-web
     restart: unless-stopped

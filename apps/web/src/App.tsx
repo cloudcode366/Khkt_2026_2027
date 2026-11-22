@@ -2,6 +2,8 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthProvider';
 import { Layout } from './components/Layout';
 import { RequireAuth } from './components/RequireAuth';
+import { AdminPage } from './pages/AdminPage';
+import { ClassStudentsPage } from './pages/ClassStudentsPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ChangePasswordPage } from './pages/ChangePasswordPage';
 import { LoginPage } from './pages/LoginPage';
@@ -34,6 +36,15 @@ export default function App() {
               }
             />
             <Route path="/de-xuat" element={<ProposalsPage />} />
+            <Route path="/lop/:classId/hoc-sinh" element={<ClassStudentsPage />} />
+            <Route
+              path="/quan-tri"
+              element={
+                <RequireAuth roles={['PRINCIPAL']}>
+                  <AdminPage />
+                </RequireAuth>
+              }
+            />
           </Route>
           <Route path="*" element={<Navigate to="/lop" replace />} />
         </Routes>

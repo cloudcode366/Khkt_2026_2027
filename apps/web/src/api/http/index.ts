@@ -1,6 +1,16 @@
 // Bản cài đặt http gọi backend ASP.NET Core (hợp đồng: backend/README.md).
 import type { Attempt, ClassRoom, Proposal, User } from '../../domain/types';
-import type { Api, ClassDashboard, ReevaluateResult, ReviewItem, StudentDetail } from '../types';
+import type {
+  Api,
+  ClassDashboard,
+  CreatedAccount,
+  ReevaluateResult,
+  ResetPasswordResult,
+  ReviewItem,
+  StudentAccount,
+  StudentDetail,
+  TeacherAccount,
+} from '../types';
 import { ApiError, createHttpClient, type HttpClientOptions } from './client';
 import { createRealtime } from './realtime';
 
@@ -51,6 +61,24 @@ export function createHttpApi(options: HttpClientOptions): Api {
         void realtime.stop();
       },
       onSessionExpired: http.onSessionExpired,
+    },
+
+    accounts: {
+      listStudents: (classId) => http.json<StudentAccount[]>('GET', `/api/classes/${enc(classId)}/students`),
+      async addStudents(classId, students) {
+        const res = await http.json<{ created: CreatedAccount[] }>('POST', `/api/classes/${enc(classId)}/students`, {
+          students,
+        });
+        return res.created;
+      },
+      removeStudent: (classId, studentId) =>
+        http.noContent('DELETE', `/api/classes/${enc(classId)}/students/${enc(studentId)}`),
+      resetPassword: (userId) => http.json<ResetPasswordResult>('POST', `/api/users/${enc(userId)}/reset-password`),
+      listTeachers: () => http.json<TeacherAccount[]>('GET', '/api/admin/teachers'),
+      createTeacher: (fullName, username) =>
+        http.json<CreatedAccount>('POST', '/api/admin/teachers', { fullName, username: username || undefined }),
+      createClass: (name, teacherId) => http.json<ClassRoom>('POST', '/api/classes', { name, teacherId }),
+      updateClass: (classId, changes) => http.json<ClassRoom>('PUT', `/api/classes/${enc(classId)}`, changes),
     },
 
     classes: {
