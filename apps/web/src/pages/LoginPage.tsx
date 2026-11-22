@@ -37,7 +37,7 @@ export function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center p-6">
       <Card className="w-full max-w-sm">
-        <h1 className="text-xl font-semibold text-sky-800">Theo dõi lớp học – Lịch sử 7</h1>
+        <h1 className="text-xl font-semibold text-sky-800">Học tập thích ứng – Giáo viên</h1>
         <p className="mb-5 text-sm text-slate-500">Dành cho giáo viên và ban giám hiệu</p>
         <form onSubmit={submit} className="space-y-3">
           <label className="block text-sm">
