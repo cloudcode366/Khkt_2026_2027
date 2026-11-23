@@ -113,6 +113,7 @@ Bảo mật đăng nhập (giữ trong bộ nhớ, 1 instance):
 | POST | `/api/attempts/{id}/audio` | multipart, field `file` (m4a/mp3/wav/webm/aac/ogg/3gp/caf, ≤ 15 MB). Server kiểm cả **magic bytes**: nội dung không phải định dạng âm thanh nào kể trên → 400; đuôi lệch nhưng nội dung hợp lệ (ví dụ WAV đặt tên .m4a) → nhận, lưu theo định dạng thật. Gửi **sau** khi đã gửi attempt SPEAK → `{ id, gradingStatus }`. Gửi lại thì bỏ qua |
 | GET | `/api/attempts/grading-updates?ids=a,b,c` | → `GradingUpdate[]` (chỉ bài đã có kết quả). Đường dự phòng khi mất SignalR |
 | GET | `/api/students/{id}/snapshots/latest` | → `WeeklySnapshot` hoặc `null` |
+| GET | `/api/practice/session` | Chỉ học sinh (GV/BGH → 403) → `PracticeSession { weekStart, assigned, completed, plan: { skill?, level, support? } \| null, focusSkill?, startLevel, questions: Question[] }`. `assigned`/`completed` và kế hoạch hiệu lực theo K17 (WeeklyService). Chưa có kế hoạch: `focusSkill` = kỹ năng yếu nhất của điểm tuần gần nhất (không có điểm → bỏ trống = trộn), `startLevel` 1. `questions`: ≤ 30 câu, ~70% kỹ năng trọng tâm, câu chưa làm trước rồi câu làm lâu nhất; bỏ câu ẩn và câu bài đầu vào em chưa làm; bỏ `keyPoints`/`sampleAnswer`/`graderNote` như bài đầu vào |
 
 Quy tắc nhận bài:
 - **Không bao giờ gửi `errorCodes` cho học sinh** (batch, upload ghi âm, `grading-updates`, SignalR). Chỉ endpoint giáo viên/BGH có mã lỗi.
@@ -150,6 +151,10 @@ Quy tắc nhận bài:
 | POST | `/api/admin/teachers` | `{ fullName, username? }` → `{ id, fullName, username, tempPassword }`. `username` tuỳ chọn (3–32 ký tự `a-z0-9._-`), trống thì tự sinh như học sinh; trùng → 409 | BGH |
 | POST | `/api/classes` | `{ name, teacherId }` → `ClassRoom`. Tên lớp 1–50 ký tự, trùng tên → 409. Lớp được thêm vào `classIds` của giáo viên và **mọi** tài khoản BGH | BGH |
 | PUT | `/api/classes/{id}` | `{ name?, teacherId? }` → `ClassRoom`. Đổi giáo viên: bỏ lớp khỏi `classIds` của giáo viên cũ, thêm cho giáo viên mới | BGH |
+| GET | `/api/questions?topic&skill&level&type&includeHidden` | → `[{ question, hidden, attemptCount, createdBy?, createdAt? }]`. Mặc định bỏ câu ẩn; `topic` so khớp không phân biệt hoa thường | GV, BGH |
+| GET | `/api/questions/topics` | → `string[]` các chủ đề | GV, BGH |
+| POST | `/api/questions/import` | `{ questions: Question[], dryRun }` → `{ created, errors: [{ row, message }], questions }`. `row` = thứ tự trong mảng (từ 1). Mã trống → tự sinh `gv-xxxxxxxx`; trùng mã (ngân hàng / trong file) → lỗi. Có lỗi thì không nhập câu nào. Tối đa 500 câu. Câu sắp xếp có `items` đúng bằng `correctOrder` (nhập từ Excel) → server xáo `items` (app hiển thị nguyên thứ tự lưu) | GV, BGH |
+| PUT | `/api/questions/{id}/hidden` | `{ hidden }` → item như GET. Câu ẩn không giao trong luyện tập; bài làm cũ giữ nguyên | GV, BGH |
 
 Tài khoản bị khoá: đăng nhập đúng mật khẩu → 401 "Tài khoản đã bị khoá, em liên hệ giáo viên nhé." (sai mật khẩu thì vẫn báo chung chung, không lộ tài khoản); token cũ → 401.
 

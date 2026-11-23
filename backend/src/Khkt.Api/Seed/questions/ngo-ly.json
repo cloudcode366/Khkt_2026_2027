@@ -1,0 +1,2761 @@
+[
+  {
+    "id": "nl-nb-001",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Thời Ngô",
+    "prompt": "Năm 939, Ngô Quyền xưng vương và đóng đô ở đâu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hoa Lư",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Thăng Long",
+        "errorCode": "A3"
+      },
+      {
+        "id": "c",
+        "text": "Đại La",
+        "errorCode": "A3"
+      },
+      {
+        "id": "d",
+        "text": "Cổ Loa"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Kinh đô này từng là kinh đô của nước Âu Lạc thời An Dương Vương. Em nhớ lại nhé!"
+  },
+  {
+    "id": "nl-nb-002",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Thời Ngô",
+    "prompt": "Sau chiến thắng Bạch Đằng, năm 939 Ngô Quyền đã làm gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lên ngôi hoàng đế, đặt tên nước là Đại Cồ Việt",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Bỏ chức tiết độ sứ, xưng vương"
+      },
+      {
+        "id": "c",
+        "text": "Dời đô ra Thăng Long",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Tiết độ sứ là chức quan do phương Bắc đặt ra. Em nghĩ xem Ngô Quyền có muốn giữ chức đó không nhé."
+  },
+  {
+    "id": "nl-nb-003",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Ai là người dẹp loạn 12 sứ quân, thống nhất đất nước?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ngô Quyền",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Đinh Bộ Lĩnh"
+      },
+      {
+        "id": "c",
+        "text": "Lê Hoàn",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Lý Công Uẩn",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Người này quê ở vùng Hoa Lư (Ninh Bình) và sau đó lên ngôi hoàng đế năm 968."
+  },
+  {
+    "id": "nl-nb-004",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Năm 968, Đinh Bộ Lĩnh lên ngôi và đặt tên nước là gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Đại Cồ Việt"
+      },
+      {
+        "id": "b",
+        "text": "Đại Việt",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Vạn Xuân",
+        "errorCode": "A3"
+      },
+      {
+        "id": "d",
+        "text": "Âu Lạc",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Tên nước này có chữ \"Cồ\", nghĩa là lớn. Tên Đại Việt thì có muộn hơn nhé."
+  },
+  {
+    "id": "nl-nb-005",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Năm 1010, Lý Công Uẩn dời đô từ Hoa Lư về đâu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cổ Loa",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Đại La, rồi đổi tên là Thăng Long"
+      },
+      {
+        "id": "c",
+        "text": "Phú Xuân",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Nơi đó ngày nay là thủ đô Hà Nội. Em nhớ tên cũ và tên mới của nơi này nhé."
+  },
+  {
+    "id": "nl-nb-006",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Ai là tổng chỉ huy cuộc kháng chiến chống quân Tống (1075–1077)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lê Hoàn",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Trần Hưng Đạo",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Lý Thường Kiệt"
+      },
+      {
+        "id": "d",
+        "text": "Ngô Quyền",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Lê Hoàn đánh Tống năm 981. Cuộc kháng chiến này diễn ra dưới thời nhà Lý, em nhớ vị Thái úy nhà Lý nhé."
+  },
+  {
+    "id": "nl-nb-007",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Ai chỉ huy quân Tống sang xâm lược Đại Cồ Việt năm 981?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Quách Quỳ",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Hầu Nhân Bảo"
+      },
+      {
+        "id": "c",
+        "text": "Ô Mã Nhi",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Triệu Tiết",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Quách Quỳ và Triệu Tiết là tướng Tống ở cuộc chiến năm 1077. Tướng giặc năm 981 đã tử trận ở nước ta."
+  },
+  {
+    "id": "nl-nb-008",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Bộ luật thành văn đầu tiên của nước ta, ban hành năm 1042 thời Lý, có tên là gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hình thư"
+      },
+      {
+        "id": "b",
+        "text": "Quốc triều hình luật",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Hoàng Việt luật lệ",
+        "errorCode": "A2"
+      },
+      {
+        "id": "d",
+        "text": "Chiếu dời đô",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Tên bộ luật này chỉ có hai chữ. Các bộ luật kia có từ những triều đại sau này."
+  },
+  {
+    "id": "nl-nb-009",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Năm 1054, nhà Lý đổi tên nước thành gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Đại Cồ Việt",
+        "errorCode": "A2"
+      },
+      {
+        "id": "b",
+        "text": "Đại Nam",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Vạn Xuân",
+        "errorCode": "A3"
+      },
+      {
+        "id": "d",
+        "text": "Đại Việt"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Đại Cồ Việt là tên nước từ năm 968. Đến năm 1054, tên nước được đổi và còn dùng rất lâu về sau."
+  },
+  {
+    "id": "nl-nb-010",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Văn Miếu được nhà Lý xây dựng năm 1070 là nơi thờ ai?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lý Công Uẩn",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Đức Phật",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Khổng Tử"
+      },
+      {
+        "id": "d",
+        "text": "Lý Thường Kiệt",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Văn Miếu gắn với Nho giáo. Em nhớ người sáng lập ra Nho giáo nhé."
+  },
+  {
+    "id": "nl-nb-011",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Năm 1077, nhà Lý xây phòng tuyến chặn quân Tống bên bờ sông nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sông Bạch Đằng",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Sông Như Nguyệt"
+      },
+      {
+        "id": "c",
+        "text": "Sông Hồng",
+        "errorCode": "A3"
+      },
+      {
+        "id": "d",
+        "text": "Sông Mã",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Phòng tuyến này nằm ở phía bắc Thăng Long, trên một khúc của sông Cầu."
+  },
+  {
+    "id": "nl-nb-012",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Khi quân Tống sắp sang xâm lược, triều thần nhà Đinh đã suy tôn ai lên làm vua?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lê Hoàn"
+      },
+      {
+        "id": "b",
+        "text": "Đinh Liễn",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Lý Công Uẩn",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Dương Tam Kha",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Người này đang là tướng giỏi của nhà Đinh, sau đó lập ra nhà Tiền Lê."
+  },
+  {
+    "id": "nl-nb-013",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Năm 1075, quân nhà Lý tiến vào đất Tống và hạ những châu nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lục Đầu Giang, Bạch Đằng, Tây Kết",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Hoa Lư, Cổ Loa, Đại La",
+        "errorCode": "A3"
+      },
+      {
+        "id": "c",
+        "text": "Như Nguyệt, Thị Cầu, Phấn Động",
+        "errorCode": "A3"
+      },
+      {
+        "id": "d",
+        "text": "Khâm Châu, Liêm Châu, Ung Châu"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Đây là các châu nằm trên đất nhà Tống, không phải địa danh trên đất nước ta. Tên các châu đều có chữ \"Châu\"."
+  },
+  {
+    "id": "nl-nb-014",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 3,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Trong kháng chiến chống Tống năm 981, quân ta đánh địch ở những nơi nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Khâm Châu, Liêm Châu, Ung Châu",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Phòng tuyến sông Như Nguyệt",
+        "errorCode": "A3"
+      },
+      {
+        "id": "c",
+        "text": "Lục Đầu Giang, Bạch Đằng, Tây Kết"
+      },
+      {
+        "id": "d",
+        "text": "Cổ Loa và Hoa Lư",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Sông Như Nguyệt và các châu Khâm, Liêm, Ung gắn với cuộc chiến năm 1075–1077. Năm 981 có trận trên sông Bạch Đằng nữa đấy."
+  },
+  {
+    "id": "nl-nb-015",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 3,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Thời Lý, cả nước được chia thành bao nhiêu lộ, phủ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "12",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "24"
+      },
+      {
+        "id": "c",
+        "text": "10",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "64",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Số 12 làm em nhớ đến loạn 12 sứ quân đấy, đừng nhầm nhé. Con số đúng gấp đôi số 12."
+  },
+  {
+    "id": "nl-nb-016",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 3,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Thời Lý, nơi nào là cảng buôn bán với nước ngoài rất sầm uất?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cảng Vân Đồn (Quảng Ninh ngày nay)"
+      },
+      {
+        "id": "b",
+        "text": "Phố Hiến",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Hội An",
+        "errorCode": "A2"
+      },
+      {
+        "id": "d",
+        "text": "Hoa Lư",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Cảng này nằm ở vùng biển Đông Bắc nước ta. Phố Hiến và Hội An nổi tiếng vào những thế kỉ sau."
+  },
+  {
+    "id": "nl-nb-017",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Năm 1077, cánh quân thủy của nhà Tống bị quân ta chặn ở đâu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Phòng tuyến sông Như Nguyệt",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Thành Ung Châu",
+        "errorCode": "A3"
+      },
+      {
+        "id": "c",
+        "text": "Lục Đầu Giang",
+        "errorCode": "A3"
+      },
+      {
+        "id": "d",
+        "text": "Vùng ven biển Đông Bắc (vùng Đông Kênh)"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Sông Như Nguyệt là nơi chặn quân bộ của Quách Quỳ. Quân thủy đi theo đường biển nên bị chặn ở vùng biển."
+  },
+  {
+    "id": "nl-yc-001",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Thời Ngô",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Sau chiến thắng Bạch Đằng năm 938, Ngô Quyền bắt tay xây dựng đất nước. Năm 939, ông bỏ chức tiết độ sứ, xưng vương và đóng đô ở Cổ Loa. Ông đặt các chức quan văn, quan võ, quy định lễ nghi trong triều và trang phục của quan lại. Ông cử các tướng có công trấn giữ những châu quan trọng. Một chính quyền độc lập của người Việt được hình thành.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ngô Quyền đóng đô ở Cổ Loa",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Ngô Quyền quy định trang phục cho quan lại",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Ngô Quyền xây dựng một chính quyền độc lập của người Việt"
+      },
+      {
+        "id": "d",
+        "text": "Ngô Quyền lên ngôi năm 968",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Em thử tự hỏi: tất cả các việc Ngô Quyền làm trong đoạn văn đều nhằm mục đích chung là gì?"
+  },
+  {
+    "id": "nl-yc-002",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Năm 944, Ngô Quyền mất, nhà Ngô dần suy yếu. Các thế lực ở địa phương nổi dậy, chiếm giữ từng vùng, gọi là loạn 12 sứ quân. Ở vùng Hoa Lư, Đinh Bộ Lĩnh xây dựng lực lượng và liên kết với sứ quân Trần Lãm. Ông lần lượt đánh bại hoặc thu phục các sứ quân khác. Đến cuối năm 967, đất nước được thống nhất.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Năm 944, Ngô Quyền mất",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, thống nhất đất nước"
+      },
+      {
+        "id": "c",
+        "text": "Đinh Bộ Lĩnh liên kết với sứ quân Trần Lãm",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Đất nước bị quân Tống chia cắt",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Câu đầu và câu giữa chỉ kể chi tiết. Em đọc câu cuối xem kết quả quan trọng nhất là gì nhé."
+  },
+  {
+    "id": "nl-yc-003",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Năm 1009, Lý Công Uẩn lên ngôi, lập ra nhà Lý. Năm 1010, nhà vua quyết định dời đô từ Hoa Lư về Đại La. Theo Chiếu dời đô, Đại La ở vào nơi trung tâm của đất nước, đất rộng mà bằng phẳng, cao mà thoáng. Đây là nơi thuận lợi để đất nước phát triển lâu dài. Kinh đô mới được đổi tên là Thăng Long.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lý Công Uẩn dời đô về Đại La vì đây là nơi thuận lợi để đất nước phát triển lâu dài"
+      },
+      {
+        "id": "b",
+        "text": "Lý Công Uẩn lên ngôi năm 1009",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Đại La có đất cao mà thoáng",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Lý đóng đô ở Hoa Lư mãi mãi",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Có một câu nói về vị trí, một câu nói về đất đai. Ý chính phải bao gồm việc dời đô và lí do chung nhé."
+  },
+  {
+    "id": "nl-yc-004",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Năm 1070, vua Lý Thánh Tông cho xây dựng Văn Miếu ở Thăng Long để thờ Khổng Tử. Năm 1075, nhà Lý mở khoa thi đầu tiên để chọn người tài ra làm quan. Năm 1076, Quốc Tử Giám được thành lập, là trường đại học đầu tiên của nước ta. Những việc làm này cho thấy nhà Lý rất quan tâm đến giáo dục.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Văn Miếu là nơi thờ Khổng Tử",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Năm 1075 nhà Lý mở khoa thi",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Nhà Lý chăm lo đắp đê, làm thủy lợi",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Lý quan tâm phát triển giáo dục, đào tạo người tài"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Văn Miếu, khoa thi, Quốc Tử Giám đều thuộc về một lĩnh vực. Em gọi tên lĩnh vực đó nhé."
+  },
+  {
+    "id": "nl-yc-005",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Thời Lý, nông nghiệp là ngành kinh tế chủ yếu. Nhà vua làm lễ cày ruộng tịch điền để khuyến khích nhân dân sản xuất. Nhà nước ra lệnh bảo vệ trâu bò, khuyến khích khai khẩn đất hoang, đào kênh mương. Nhờ vậy, nhiều năm được mùa.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nhà vua làm lễ cày ruộng tịch điền",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Nhiều năm được mùa",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Nhà Lý có nhiều chính sách khuyến khích sản xuất nông nghiệp"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Lý chủ yếu phát triển buôn bán với nước ngoài",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Em tìm câu bao quát được cả việc cày tịch điền, bảo vệ trâu bò và đào kênh mương nhé."
+  },
+  {
+    "id": "nl-yc-006",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Đầu năm 981, quân Tống do Hầu Nhân Bảo chỉ huy tiến sang xâm lược nước ta theo hai đường thủy và bộ. Lê Hoàn trực tiếp tổ chức và chỉ huy cuộc kháng chiến. Quân ta đánh địch ở Lục Đầu Giang, Bạch Đằng, Tây Kết. Hầu Nhân Bảo tử trận, quân Tống phải rút về nước. Nền độc lập được giữ vững.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Quân Tống tiến sang theo hai đường thủy và bộ",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Lê Hoàn lãnh đạo quân dân đánh tan quân Tống, giữ vững nền độc lập"
+      },
+      {
+        "id": "c",
+        "text": "Hầu Nhân Bảo là tướng chỉ huy quân Tống",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Quân Tống chiếm được kinh đô Hoa Lư",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Em hãy tìm câu trả lời được cả hai điều: ai lãnh đạo, và kết quả ra sao."
+  },
+  {
+    "id": "nl-yc-007",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Xã hội thời Đinh – Tiền Lê gồm hai tầng lớp chính. Tầng lớp thống trị gồm vua và quan lại. Tầng lớp bị trị gồm nông dân, thợ thủ công, người buôn bán và nô tì. Trong đó, nông dân là đông đảo nhất. Nô tì có địa vị thấp nhất nhưng số lượng không nhiều.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Xã hội thời Đinh – Tiền Lê chia thành tầng lớp thống trị và tầng lớp bị trị"
+      },
+      {
+        "id": "b",
+        "text": "Nô tì có địa vị thấp nhất trong xã hội",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Nông dân là đông đảo nhất",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Xã hội thời này chỉ có vua và quan",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Đoạn văn nói về nhiều nhóm người. Em tìm câu nói về cách chia xã hội thành hai phần lớn nhé."
+  },
+  {
+    "id": "nl-yc-008",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Thời Đinh – Tiền Lê, giáo dục chưa phát triển, Nho giáo chưa có ảnh hưởng sâu rộng. Phật giáo thì được truyền bá rộng rãi. Các nhà sư thường là người có học. Họ được triều đình coi trọng và được nhân dân kính trọng.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Giáo dục chưa phát triển",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Nhà sư thường là người có học",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Nho giáo có ảnh hưởng sâu rộng nhất",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Thời Đinh – Tiền Lê, Phật giáo phát triển và nhà sư được coi trọng"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Đoạn văn nhắc đến Phật giáo và nhà sư nhiều nhất. Em chọn câu nói được điều đó nhé."
+  },
+  {
+    "id": "nl-yc-009",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Nhà Tống chuẩn bị đem quân xâm lược Đại Việt. Nhà Lý giao cho Thái úy Lý Thường Kiệt chỉ huy kháng chiến. Ông thực hiện chủ trương \"tiến công trước để tự vệ\". Tháng 10 năm 1075, hơn 10 vạn quân chia làm hai đường thủy, bộ tiến vào đất Tống. Sau khi hạ thành Ung Châu, quân ta nhanh chóng rút về nước.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Quân Lý chia làm hai đường thủy và bộ",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Quân Lý có hơn 10 vạn người",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Lý Thường Kiệt chủ động tiến công sang đất Tống để tự vệ"
+      },
+      {
+        "id": "d",
+        "text": "Lý Thường Kiệt tiến sang đất Tống để chiếm đất lâu dài",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Chủ trương của Lý Thường Kiệt được ghi trong ngoặc kép. Em đọc kĩ câu đó nhé."
+  },
+  {
+    "id": "nl-yc-010",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Sau khi rút quân về, Lý Thường Kiệt cho xây dựng phòng tuyến trên sông Như Nguyệt, phía bắc Thăng Long. Chiến lũy được đắp bằng đất, có nhiều tầng cọc tre. Dưới bãi sông có những hố chông ngầm. Quân ta đóng thành nhiều trại dọc bờ sông, quan trọng nhất là ở Như Nguyệt, Thị Cầu, Phấn Động. Đây là một phòng tuyến rất vững chắc.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Chiến lũy được đắp bằng đất",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Phòng tuyến sông Như Nguyệt được xây dựng rất vững chắc"
+      },
+      {
+        "id": "c",
+        "text": "Quân ta đóng trại ở Thị Cầu",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Phòng tuyến được xây dựng ở phía nam Thăng Long",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Mỗi câu trong đoạn kể một phần của phòng tuyến. Câu cuối nói chung về cả phòng tuyến đấy."
+  },
+  {
+    "id": "nl-yc-011",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Thời Lý, nghề thủ công trong nhân dân như dệt lụa, làm gốm, làm đồ trang sức phát triển. Nhà nước cũng tổ chức đúc tiền, làm vũ khí và may trang phục cho triều đình. Nhiều chợ được hình thành. Cảng Vân Đồn là nơi buôn bán với nước ngoài rất sầm uất.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thủ công nghiệp và buôn bán thời Lý phát triển"
+      },
+      {
+        "id": "b",
+        "text": "Nhà nước đúc tiền, làm vũ khí",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Cảng Vân Đồn ở Quảng Ninh ngày nay",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Thời Lý chưa có chợ",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Đoạn văn nói về hai ngành: làm đồ thủ công và buôn bán. Ý chính cần có cả hai ngành nhé."
+  },
+  {
+    "id": "nl-yc-012",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Quân đội thời Lý gồm quân triều đình và quân địa phương. Nhà Lý thực hiện chính sách \"ngụ binh ư nông\". Binh lính thay phiên nhau về quê làm ruộng. Khi có chiến tranh, tất cả đều được gọi ra đánh giặc. Nhờ vậy, nhà Lý vừa có quân đội mạnh, vừa có người sản xuất.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Quân đội có quân triều đình và quân địa phương",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Binh lính được về quê làm ruộng",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Binh lính nhà Lý không phải làm ruộng",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Lý tổ chức quân đội theo cách vừa giữ nước vừa sản xuất"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Chính sách \"ngụ binh ư nông\" có hai mặt. Em chọn câu nói được cả hai mặt đó nhé."
+  },
+  {
+    "id": "nl-yc-013",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Năm 1077, quân Tống bị chặn ở phòng tuyến sông Như Nguyệt, nhiều lần vượt sông đều thất bại. Lý Thường Kiệt mở cuộc tấn công lớn, quân Tống thua nặng. Đang ở thế thắng, ông lại chủ động đề nghị giảng hòa. Quân Tống rút về nước. Cách kết thúc này thể hiện thiện chí hòa bình của Đại Việt.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Quân Tống bị thua nặng ở sông Như Nguyệt",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Quân Tống rút về nước",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Lý Thường Kiệt chủ động giảng hòa để kết thúc chiến tranh, thể hiện thiện chí hòa bình"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Lý giảng hòa vì sắp thua",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Câu cuối của đoạn văn cho em biết việc giảng hòa thể hiện điều gì. Đó là ý quan trọng nhất."
+  },
+  {
+    "id": "nl-yc-014",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Thời Đinh và Tiền Lê, vua đứng đầu triều đình, nắm mọi quyền hành. Giúp vua có các quan văn, quan võ. Thời Tiền Lê, giúp vua bàn việc nước còn có thái sư và các đại sư. Ở địa phương, đất nước được chia thành nhiều đơn vị. So với thời Ngô, chính quyền chặt chẽ hơn, nhưng nhìn chung vẫn còn đơn giản.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thời Tiền Lê có thái sư và đại sư",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Chính quyền thời Đinh – Tiền Lê được tổ chức chặt chẽ hơn thời Ngô nhưng còn đơn giản"
+      },
+      {
+        "id": "c",
+        "text": "Vua đứng đầu triều đình",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Chính quyền thời Đinh – Tiền Lê đã rất hoàn chỉnh",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Câu cuối có hai ý: so với thời Ngô thế nào, và nhìn chung còn ra sao. Em chọn câu có đủ hai ý."
+  },
+  {
+    "id": "nl-yc-015",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Thời Lý, Phật giáo được tôn sùng và truyền bá rộng rãi, nhiều chùa được xây dựng. Chùa Một Cột ở Thăng Long có kiến trúc độc đáo. Tượng A Di Đà ở chùa Phật Tích được chạm khắc tinh xảo. Chèo, múa rối nước, đá cầu, đấu vật, đua thuyền được nhân dân ưa thích. Văn hóa thời Lý rất phong phú.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Văn hóa thời Lý phát triển phong phú, chịu ảnh hưởng lớn của Phật giáo"
+      },
+      {
+        "id": "b",
+        "text": "Chùa Một Cột được xây dựng thời Lý",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Tượng A Di Đà ở chùa Phật Tích",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Thời Lý, Nho giáo được tôn sùng nhất",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Có nhiều công trình được kể ra. Em tìm câu nói chung về cả nền văn hóa nhé."
+  },
+  {
+    "id": "nl-yc-016",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Giữa thế kỉ XI, nhà Tống âm mưu xâm lược Đại Việt. Nhà Tống xúi giục vua Chăm-pa đánh lên phía nam Đại Việt. Họ ngăn cản việc buôn bán giữa hai nước. Họ còn dụ dỗ các tù trưởng dân tộc ít người ở vùng biên giới phía bắc theo mình.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nhà Tống xúi giục Chăm-pa đánh Đại Việt",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Nhà Tống ngăn cản việc buôn bán",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Nhà Tống muốn giữ hòa bình với Đại Việt",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Tống dùng nhiều thủ đoạn để chuẩn bị xâm lược Đại Việt"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Ba câu sau là ba việc làm cụ thể. Em tìm câu nói chung cho cả ba việc đó."
+  },
+  {
+    "id": "nl-nn-001",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Thời Ngô",
+    "prompt": "Vì sao việc Ngô Quyền xưng vương năm 939 có ý nghĩa quan trọng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì nó khẳng định nước ta đã có chính quyền độc lập, không còn lệ thuộc phương Bắc"
+      },
+      {
+        "id": "b",
+        "text": "Vì Ngô Quyền vừa đánh thắng quân Nam Hán trên sông Bạch Đằng",
+        "errorCode": "B2"
+      },
+      {
+        "id": "c",
+        "text": "Vì Ngô Quyền đã dời đô ra Thăng Long",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Ngô Quyền bỏ chức tiết độ sứ của phương Bắc rồi tự xưng vương. Điều đó cho thấy nước ta thế nào?"
+  },
+  {
+    "id": "nl-nn-002",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Vì sao giữa thế kỉ X lại xảy ra loạn 12 sứ quân?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì quân Tống sang xâm lược nước ta",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Vì Ngô Quyền mất, nhà Ngô suy yếu, các thế lực địa phương nổi dậy chiếm cứ từng vùng"
+      },
+      {
+        "id": "c",
+        "text": "Vì Đinh Bộ Lĩnh lên ngôi hoàng đế",
+        "errorCode": "B4"
+      },
+      {
+        "id": "d",
+        "text": "Vì Lý Công Uẩn dời đô",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Em nghĩ xem: chuyện gì xảy ra với nhà Ngô sau khi Ngô Quyền mất năm 944?"
+  },
+  {
+    "id": "nl-nn-003",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Vì sao Lý Công Uẩn quyết định dời đô về Đại La?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì Đại La ở trung tâm, đất rộng và bằng phẳng, thuận lợi để đất nước phát triển lâu dài"
+      },
+      {
+        "id": "b",
+        "text": "Vì quân Tống đã chiếm Hoa Lư",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Vì Đại La là nơi Ngô Quyền đóng đô",
+        "errorCode": "A3"
+      },
+      {
+        "id": "d",
+        "text": "Vì Hoa Lư ở sát biên giới phía bắc",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Em nhớ lại những điều Chiếu dời đô nói về vị trí và đất đai của Đại La nhé."
+  },
+  {
+    "id": "nl-nn-004",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Vì sao nhà Lý dựng Văn Miếu, mở khoa thi và lập Quốc Tử Giám?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Để thờ các vị vua nhà Lý",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Để chuẩn bị quân đánh nhà Tống",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Để thay thế việc thờ Phật",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Để đào tạo và tuyển chọn người tài giúp nước"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Khoa thi dùng để chọn ai ra làm quan? Trường học thì để làm gì? Em nối hai ý lại nhé."
+  },
+  {
+    "id": "nl-nn-005",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Vì sao năm 981 nhà Tống đem quân xâm lược nước ta?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì Lê Hoàn đã đánh sang đất Tống trước",
+        "errorCode": "A2"
+      },
+      {
+        "id": "b",
+        "text": "Vì Hầu Nhân Bảo tử trận",
+        "errorCode": "B2"
+      },
+      {
+        "id": "c",
+        "text": "Vì nhân lúc triều Đinh rối loạn: Đinh Tiên Hoàng bị sát hại, vua mới còn nhỏ tuổi"
+      },
+      {
+        "id": "d",
+        "text": "Vì nước ta đổi tên là Đại Việt",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Hầu Nhân Bảo tử trận là kết quả, không phải lí do. Em nghĩ xem triều Đinh lúc đó đang gặp chuyện gì."
+  },
+  {
+    "id": "nl-nn-006",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Vì sao triều thần nhà Đinh suy tôn Lê Hoàn lên làm vua?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì Lê Hoàn là con trai của Đinh Tiên Hoàng",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Vì vua mới còn nhỏ, đất nước cần một người tài giỏi lãnh đạo chống quân Tống"
+      },
+      {
+        "id": "c",
+        "text": "Vì Lê Hoàn đã dẹp loạn 12 sứ quân",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Vì Lê Hoàn đã dời đô ra Thăng Long",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Lúc đó vua Đinh Toàn mới khoảng 6 tuổi, còn giặc Tống sắp kéo sang. Em nghĩ triều đình cần người thế nào?"
+  },
+  {
+    "id": "nl-nn-007",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Vì sao nhà Lý thực hiện chính sách \"ngụ binh ư nông\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Để vừa có quân khi có chiến tranh, vừa có người làm ruộng lúc bình thường"
+      },
+      {
+        "id": "b",
+        "text": "Để binh lính không phải luyện tập",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Vì thời Lý không có chiến tranh",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Để binh lính được ở mãi trong kinh thành",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "\"Ngụ binh ư nông\" nghĩa là gửi binh ở nhà nông. Em nghĩ xem lính được làm hai việc gì nhé."
+  },
+  {
+    "id": "nl-nn-008",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Vì sao năm 1075 Lý Thường Kiệt chủ động đem quân đánh sang đất Tống?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Để chiếm đất nhà Tống làm của Đại Việt",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Vì quân Tống đã chiếm được Thăng Long",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Vì quân Tống bị chặn ở sông Như Nguyệt",
+        "errorCode": "B4"
+      },
+      {
+        "id": "d",
+        "text": "Để phá nơi chuẩn bị của giặc, chặn trước mũi nhọn tấn công của chúng"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Chủ trương của ông là \"tiến công trước để tự vệ\". Chữ \"tự vệ\" cho em biết mục đích đấy."
+  },
+  {
+    "id": "nl-nn-009",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Vì sao Lý Thường Kiệt cho xây phòng tuyến trên sông Như Nguyệt?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì đây là nơi quân Tống đóng thuyền",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Vì sông Như Nguyệt ở gần Hoa Lư",
+        "errorCode": "A3"
+      },
+      {
+        "id": "c",
+        "text": "Vì nơi đây chặn ngang đường quân Tống từ phía bắc tiến về Thăng Long"
+      },
+      {
+        "id": "d",
+        "text": "Vì quân Tống đã rút về nước",
+        "errorCode": "B2"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Em nhớ phòng tuyến này nằm ở phía nào của kinh đô Thăng Long, và giặc tiến từ hướng nào sang."
+  },
+  {
+    "id": "nl-nn-010",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Vì sao Lý Thường Kiệt chủ động đề nghị giảng hòa khi quân ta đang thắng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì quân ta sắp bị thua",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Để kết thúc chiến tranh, giữ hòa hiếu giữa hai nước, thể hiện thiện chí hòa bình"
+      },
+      {
+        "id": "c",
+        "text": "Vì quân Tống đã chiếm được Thăng Long",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Vì quân ta đã hạ được thành Ung Châu",
+        "errorCode": "B4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Khi đang thắng mà vẫn đề nghị hòa, điều đó cho thấy nhà Lý mong muốn điều gì cho nhân dân hai nước?"
+  },
+  {
+    "id": "nl-nn-011",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Câu nào nêu đầy đủ nhất nguyên nhân thắng lợi của kháng chiến chống Tống (1075–1077)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Quân dân đoàn kết, cách đánh sáng tạo và sự chỉ huy của các tướng tài như Lý Thường Kiệt"
+      },
+      {
+        "id": "b",
+        "text": "Chỉ nhờ phòng tuyến sông Như Nguyệt vững chắc",
+        "errorCode": "B3"
+      },
+      {
+        "id": "c",
+        "text": "Chỉ nhờ tài chỉ huy của Lý Thường Kiệt",
+        "errorCode": "B3"
+      },
+      {
+        "id": "d",
+        "text": "Nhờ quân Tống tự rút về nước",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Chữ \"chỉ\" là dấu hiệu một câu chưa đủ ý. Em tìm câu có nhiều nguyên nhân nhất nhé."
+  },
+  {
+    "id": "nl-nn-012",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Chiến thắng chống Tống (1075–1077) có ý nghĩa gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Đại Việt chiếm thêm được đất của nhà Tống",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Lý Thường Kiệt chủ động đề nghị giảng hòa",
+        "errorCode": "B2"
+      },
+      {
+        "id": "c",
+        "text": "Quân Tống bị chặn ở sông Như Nguyệt",
+        "errorCode": "B2"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Tống phải từ bỏ ý định xâm lược, nền độc lập của Đại Việt được giữ vững"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Giảng hòa và bị chặn ở Như Nguyệt là những việc xảy ra trong cuộc chiến. Ý nghĩa là điều cuộc chiến mang lại sau đó."
+  },
+  {
+    "id": "nl-nn-013",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Vì sao nhà Lý làm lễ cày tịch điền, bảo vệ trâu bò, đào kênh mương?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì nhà Lý muốn bán trâu bò ra nước ngoài",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Vì nhân dân thời Lý chưa biết làm ruộng",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Vì nông nghiệp là ngành kinh tế chủ yếu, cần được khuyến khích để có nhiều lương thực"
+      },
+      {
+        "id": "d",
+        "text": "Vì nhà Lý chỉ chú trọng buôn bán",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Trâu bò để kéo cày, kênh mương để đưa nước vào ruộng. Em nghĩ xem các việc đó giúp ngành nào phát triển?"
+  },
+  {
+    "id": "nl-nn-014",
+    "type": "WRITE",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Vì sao Đinh Bộ Lĩnh dẹp được loạn 12 sứ quân? Em hãy trả lời bằng 2–3 câu.",
+    "keyPoints": [
+      "Đinh Bộ Lĩnh có tài, xây dựng được lực lượng ở vùng Hoa Lư",
+      "Biết liên kết với sứ quân khác (Trần Lãm), vừa dùng cách mềm dẻo vừa dùng cách cứng rắn"
+    ],
+    "sampleAnswer": "Đinh Bộ Lĩnh là người có tài, xây dựng được lực lượng mạnh ở vùng Hoa Lư. Ông biết liên kết với sứ quân Trần Lãm, vừa thu phục vừa đánh bại các sứ quân khác nên thống nhất được đất nước.",
+    "graderNote": "Chấp nhận nếu học sinh nêu ý \"vừa đánh vừa thu phục\" mà không nhắc tên Trần Lãm.",
+    "hint": "Em có thể viết: \"Đinh Bộ Lĩnh dẹp được loạn vì ông… Ngoài ra ông còn biết…\""
+  },
+  {
+    "id": "nl-nn-015",
+    "type": "WRITE",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Việc Lý Công Uẩn dời đô về Thăng Long năm 1010 có ý nghĩa gì? Em hãy trả lời bằng 2–3 câu.",
+    "keyPoints": [
+      "Thăng Long (Đại La) có vị trí trung tâm, đất rộng, bằng phẳng, thuận lợi hơn Hoa Lư",
+      "Mở ra thời kì phát triển lâu dài của đất nước và của kinh đô Thăng Long"
+    ],
+    "sampleAnswer": "Thăng Long ở vị trí trung tâm, đất rộng và bằng phẳng nên thuận lợi hơn Hoa Lư. Việc dời đô mở ra thời kì phát triển lâu dài của đất nước, Thăng Long trở thành kinh đô trong nhiều thế kỉ.",
+    "hint": "Em thử so sánh Đại La với Hoa Lư, rồi nói việc dời đô giúp đất nước như thế nào về sau."
+  },
+  {
+    "id": "nl-nn-016",
+    "type": "WRITE",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Vì sao cuộc kháng chiến chống Tống (1075–1077) giành thắng lợi? Em hãy trả lời bằng 2–3 câu.",
+    "keyPoints": [
+      "Quân dân Đại Việt đoàn kết, quyết tâm đánh giặc",
+      "Cách đánh sáng tạo: tiến công trước để tự vệ, xây phòng tuyến Như Nguyệt, chặn quân thủy",
+      "Sự chỉ huy tài giỏi của Lý Thường Kiệt và các tướng"
+    ],
+    "sampleAnswer": "Cuộc kháng chiến thắng lợi vì quân dân Đại Việt đoàn kết, quyết tâm đánh giặc. Lý Thường Kiệt chỉ huy tài giỏi, chủ động tiến công trước rồi xây phòng tuyến Như Nguyệt vững chắc để chặn và đánh bại quân Tống.",
+    "graderNote": "Chấp nhận nếu nêu tên Tông Đản, Thân Cảnh Phúc cùng các tướng khác.",
+    "hint": "Em có thể viết theo ba ý: con người (đoàn kết), cách đánh, và người chỉ huy."
+  },
+  {
+    "id": "nl-nn-017",
+    "type": "WRITE",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Vì sao nói Lê Hoàn có vai trò rất quan trọng trong cuộc kháng chiến chống Tống năm 981? Trả lời bằng 2–3 câu.",
+    "keyPoints": [
+      "Được suy tôn lên làm vua đúng lúc đất nước gặp nguy hiểm",
+      "Trực tiếp tổ chức, chỉ huy kháng chiến, đánh thắng ở Lục Đầu Giang, Bạch Đằng, Tây Kết",
+      "Nhờ đó nền độc lập của đất nước được giữ vững"
+    ],
+    "sampleAnswer": "Khi quân Tống sắp sang xâm lược, Lê Hoàn được suy tôn làm vua để lãnh đạo đất nước. Ông trực tiếp chỉ huy quân dân đánh địch ở Lục Đầu Giang, Bạch Đằng, Tây Kết, khiến quân Tống thua chạy. Nhờ vậy, nền độc lập được giữ vững.",
+    "graderNote": "Không bắt buộc nêu đủ ba địa danh; nêu ít nhất một trận là được.",
+    "hint": "Em nghĩ xem Lê Hoàn đã làm gì trước, trong và sau cuộc kháng chiến nhé."
+  },
+  {
+    "id": "nl-sx-001",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Thời Ngô",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "dinhlenngoi",
+        "text": "Đinh Bộ Lĩnh lên ngôi hoàng đế (năm 968)"
+      },
+      {
+        "id": "doido",
+        "text": "Lý Công Uẩn dời đô về Thăng Long (năm 1010)"
+      },
+      {
+        "id": "xungvuong",
+        "text": "Ngô Quyền xưng vương (năm 939)"
+      }
+    ],
+    "correctOrder": [
+      "xungvuong",
+      "dinhlenngoi",
+      "doido"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Em nhìn vào năm diễn ra của từng sự kiện, năm nhỏ hơn thì xếp trước nhé."
+  },
+  {
+    "id": "nl-sx-002",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "quoctugiam",
+        "text": "Thành lập Quốc Tử Giám (năm 1076)"
+      },
+      {
+        "id": "vanmieu",
+        "text": "Xây dựng Văn Miếu (năm 1070)"
+      },
+      {
+        "id": "khoathi",
+        "text": "Mở khoa thi đầu tiên (năm 1075)"
+      }
+    ],
+    "correctOrder": [
+      "vanmieu",
+      "khoathi",
+      "quoctugiam"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Ba năm này rất gần nhau. Em so sánh hai chữ số cuối của mỗi năm nhé."
+  },
+  {
+    "id": "nl-sx-003",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "daiviet",
+        "text": "Đổi tên nước thành Đại Việt (năm 1054)"
+      },
+      {
+        "id": "vanmieu",
+        "text": "Xây dựng Văn Miếu (năm 1070)"
+      },
+      {
+        "id": "hinhthu",
+        "text": "Ban hành bộ luật Hình thư (năm 1042)"
+      }
+    ],
+    "correctOrder": [
+      "hinhthu",
+      "daiviet",
+      "vanmieu"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Em nhìn vào năm ghi trong ngoặc của từng sự kiện nhé."
+  },
+  {
+    "id": "nl-sx-004",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "daicoviet",
+        "text": "Đặt tên nước là Đại Cồ Việt (năm 968)"
+      },
+      {
+        "id": "ngoquyenmat",
+        "text": "Ngô Quyền mất (năm 944)"
+      },
+      {
+        "id": "thongnhat",
+        "text": "Đinh Bộ Lĩnh thống nhất đất nước (năm 967)"
+      }
+    ],
+    "correctOrder": [
+      "ngoquyenmat",
+      "thongnhat",
+      "daicoviet"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Đất nước phải được thống nhất trước, rồi mới lên ngôi và đặt tên nước."
+  },
+  {
+    "id": "nl-sx-005",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "loan12",
+        "text": "Loạn 12 sứ quân"
+      },
+      {
+        "id": "thongnhat",
+        "text": "Đinh Bộ Lĩnh thống nhất đất nước"
+      },
+      {
+        "id": "chongtong981",
+        "text": "Lê Hoàn lãnh đạo kháng chiến chống Tống"
+      },
+      {
+        "id": "xungvuong",
+        "text": "Ngô Quyền xưng vương, đóng đô ở Cổ Loa"
+      }
+    ],
+    "correctOrder": [
+      "xungvuong",
+      "loan12",
+      "thongnhat",
+      "chongtong981"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Em nhớ thứ tự các nhà: Ngô → Đinh → Tiền Lê. Loạn 12 sứ quân xảy ra sau khi Ngô Quyền mất."
+  },
+  {
+    "id": "nl-sx-006",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "tongsang",
+        "text": "Quân Tống do Hầu Nhân Bảo chỉ huy tiến sang nước ta"
+      },
+      {
+        "id": "tongthua",
+        "text": "Hầu Nhân Bảo tử trận, quân Tống rút về nước"
+      },
+      {
+        "id": "dinhbisathai",
+        "text": "Đinh Tiên Hoàng và con trai Đinh Liễn bị sát hại"
+      },
+      {
+        "id": "lehoanlenngoi",
+        "text": "Lê Hoàn được suy tôn làm vua"
+      }
+    ],
+    "correctOrder": [
+      "dinhbisathai",
+      "lehoanlenngoi",
+      "tongsang",
+      "tongthua"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Triều Đinh rối loạn trước, giặc mới nhân cơ hội kéo sang. Lê Hoàn lên ngôi để lãnh đạo kháng chiến."
+  },
+  {
+    "id": "nl-sx-007",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "doido",
+        "text": "Dời đô về Thăng Long"
+      },
+      {
+        "id": "lehoanmat",
+        "text": "Lê Hoàn mất"
+      },
+      {
+        "id": "longdinh",
+        "text": "Lê Long Đĩnh lên ngôi"
+      },
+      {
+        "id": "lyconguan",
+        "text": "Lý Công Uẩn được tôn lên làm vua, lập nhà Lý"
+      }
+    ],
+    "correctOrder": [
+      "lehoanmat",
+      "longdinh",
+      "lyconguan",
+      "doido"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Nhà Tiền Lê kết thúc trước rồi nhà Lý mới ra đời. Dời đô là việc làm của vua nhà Lý."
+  },
+  {
+    "id": "nl-sx-008",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "hauung",
+        "text": "Quân Lý hạ thành Ung Châu"
+      },
+      {
+        "id": "phongtuyen",
+        "text": "Quân Lý rút về, xây phòng tuyến sông Như Nguyệt"
+      },
+      {
+        "id": "bichan",
+        "text": "Quân Tống bị chặn ở sông Như Nguyệt"
+      },
+      {
+        "id": "danhsang",
+        "text": "Quân Lý tiến vào đất Tống"
+      }
+    ],
+    "correctOrder": [
+      "danhsang",
+      "hauung",
+      "phongtuyen",
+      "bichan"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Giai đoạn đầu ta đánh sang đất Tống, giai đoạn sau ta chặn giặc trên đất nước mình."
+  },
+  {
+    "id": "nl-sx-009",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Em hãy sắp xếp các triều đại sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "tienle",
+        "text": "Nhà Tiền Lê"
+      },
+      {
+        "id": "ly",
+        "text": "Nhà Lý"
+      },
+      {
+        "id": "ngo",
+        "text": "Nhà Ngô"
+      },
+      {
+        "id": "dinh",
+        "text": "Nhà Đinh"
+      }
+    ],
+    "correctOrder": [
+      "ngo",
+      "dinh",
+      "tienle",
+      "ly"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Ngô Quyền là người mở đầu. Nhà Lý ra đời năm 1009, sau ba nhà còn lại."
+  },
+  {
+    "id": "nl-sx-010",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "rutquan",
+        "text": "Quân Tống rút về nước"
+      },
+      {
+        "id": "quachquy",
+        "text": "Quách Quỳ dẫn quân Tống tiến vào Đại Việt"
+      },
+      {
+        "id": "vuotsong",
+        "text": "Quân Tống nhiều lần vượt sông Như Nguyệt nhưng thất bại"
+      },
+      {
+        "id": "phancong",
+        "text": "Lý Thường Kiệt mở cuộc tấn công lớn"
+      },
+      {
+        "id": "gianghoa",
+        "text": "Lý Thường Kiệt đề nghị giảng hòa"
+      }
+    ],
+    "correctOrder": [
+      "quachquy",
+      "vuotsong",
+      "phancong",
+      "gianghoa",
+      "rutquan"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Giặc đến trước, bị chặn lại, ta phản công rồi mới giảng hòa. Giặc rút về là việc cuối cùng."
+  },
+  {
+    "id": "nl-sx-011",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "chongtong",
+        "text": "Lê Hoàn đánh tan quân Tống xâm lược"
+      },
+      {
+        "id": "tichdien",
+        "text": "Lê Hoàn làm lễ cày ruộng tịch điền ở Đọi Sơn"
+      },
+      {
+        "id": "doido",
+        "text": "Lý Công Uẩn dời đô về Thăng Long"
+      },
+      {
+        "id": "daiviet",
+        "text": "Đổi tên nước thành Đại Việt"
+      },
+      {
+        "id": "daicoviet",
+        "text": "Đinh Bộ Lĩnh đặt tên nước là Đại Cồ Việt"
+      }
+    ],
+    "correctOrder": [
+      "daicoviet",
+      "chongtong",
+      "tichdien",
+      "doido",
+      "daiviet"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Hai sự kiện của Lê Hoàn nằm giữa nhà Đinh và nhà Lý. Giặc phải bị đánh tan trước khi đất nước yên ổn làm ruộng nhé."
+  },
+  {
+    "id": "nl-sx-012",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "daiviet",
+        "text": "Đổi tên nước thành Đại Việt"
+      },
+      {
+        "id": "danhtong",
+        "text": "Lý Thường Kiệt tiến công sang đất Tống"
+      },
+      {
+        "id": "quoctugiam",
+        "text": "Thành lập Quốc Tử Giám"
+      },
+      {
+        "id": "doido",
+        "text": "Lý Công Uẩn dời đô về Thăng Long"
+      },
+      {
+        "id": "hinhthu",
+        "text": "Ban hành bộ luật Hình thư"
+      }
+    ],
+    "correctOrder": [
+      "doido",
+      "hinhthu",
+      "daiviet",
+      "danhtong",
+      "quoctugiam"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Dời đô là việc làm đầu tiên của nhà Lý. Quốc Tử Giám được lập chỉ một năm sau khi quân Lý bắt đầu đánh sang đất Tống."
+  },
+  {
+    "id": "nl-sx-013",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Thời Ngô",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "thaibinh",
+        "text": "Đinh Tiên Hoàng đặt niên hiệu Thái Bình"
+      },
+      {
+        "id": "chongtong",
+        "text": "Lê Hoàn lãnh đạo kháng chiến chống Tống"
+      },
+      {
+        "id": "tamkha",
+        "text": "Dương Tam Kha cướp ngôi nhà Ngô"
+      },
+      {
+        "id": "ngotanra",
+        "text": "Nhà Ngô tan rã, đất nước chia cắt"
+      },
+      {
+        "id": "thongnhat",
+        "text": "Đinh Bộ Lĩnh thống nhất đất nước"
+      }
+    ],
+    "correctOrder": [
+      "tamkha",
+      "ngotanra",
+      "thongnhat",
+      "thaibinh",
+      "chongtong"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Dương Tam Kha cướp ngôi ngay sau khi Ngô Quyền mất. Niên hiệu Thái Bình có sau khi Đinh Bộ Lĩnh đã lên ngôi."
+  },
+  {
+    "id": "nl-sx-014",
+    "type": "MCQ",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Thời Ngô",
+    "prompt": "Sự kiện nào diễn ra sớm nhất?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ngô Quyền xưng vương"
+      },
+      {
+        "id": "b",
+        "text": "Lý Công Uẩn dời đô về Thăng Long",
+        "errorCode": "B4"
+      },
+      {
+        "id": "c",
+        "text": "Đinh Bộ Lĩnh lên ngôi hoàng đế",
+        "errorCode": "B4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Em nhớ thứ tự: Ngô → Đinh → Tiền Lê → Lý nhé."
+  },
+  {
+    "id": "nl-sx-015",
+    "type": "MCQ",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Triều đại nào nối tiếp ngay sau nhà Đinh?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nhà Lý",
+        "errorCode": "B4"
+      },
+      {
+        "id": "b",
+        "text": "Nhà Ngô",
+        "errorCode": "B4"
+      },
+      {
+        "id": "c",
+        "text": "Nhà Trần",
+        "errorCode": "B4"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Tiền Lê"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Sau khi Đinh Tiên Hoàng mất, ai lên làm vua? Triều đại người đó lập ra là đáp án."
+  },
+  {
+    "id": "nl-sx-016",
+    "type": "MCQ",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Trong các sự kiện thời Lý dưới đây, sự kiện nào diễn ra sau cùng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Xây dựng Văn Miếu",
+        "errorCode": "B4"
+      },
+      {
+        "id": "b",
+        "text": "Ban hành bộ luật Hình thư",
+        "errorCode": "B4"
+      },
+      {
+        "id": "c",
+        "text": "Thành lập Quốc Tử Giám"
+      },
+      {
+        "id": "d",
+        "text": "Đổi tên nước thành Đại Việt",
+        "errorCode": "B4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Văn Miếu là nơi thờ Khổng Tử, còn trường học bên cạnh thì được lập sau đó vài năm."
+  },
+  {
+    "id": "nl-sx-017",
+    "type": "MCQ",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Kháng chiến chống Tống của Lê Hoàn (981) diễn ra trước kháng chiến của Lý Thường Kiệt (1075–1077) khoảng bao lâu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Khoảng 100 năm"
+      },
+      {
+        "id": "b",
+        "text": "Khoảng 10 năm",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Khoảng 300 năm",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Em lấy 1075 trừ đi 981 rồi làm tròn nhé."
+  },
+  {
+    "id": "nl-dd-001",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Thời Ngô",
+    "prompt": "Câu nào giới thiệu đúng và đủ ý về việc Ngô Quyền xưng vương?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Năm 939, Ngô Quyền xưng vương và đóng đô ở Cổ Loa."
+      },
+      {
+        "id": "b",
+        "text": "Ngô Quyền, năm 939, ở Cổ Loa.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "c",
+        "text": "Cổ Loa có nhiều vòng thành bao quanh.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "d",
+        "text": "Năm 968, Ngô Quyền xưng vương và đóng đô ở Hoa Lư.",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Một câu tốt cần có: ai, làm gì, khi nào, ở đâu. Em kiểm tra từng câu nhé."
+  },
+  {
+    "id": "nl-dd-002",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Câu nào giới thiệu đúng và đủ ý về việc Đinh Bộ Lĩnh lên ngôi?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Đinh Bộ Lĩnh lên ngôi, Đại Cồ Việt.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "b",
+        "text": "Hoa Lư ngày nay thuộc tỉnh Ninh Bình.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "c",
+        "text": "Năm 968, Đinh Bộ Lĩnh lên ngôi, đặt tên nước là Đại Việt.",
+        "errorCode": "A2"
+      },
+      {
+        "id": "d",
+        "text": "Năm 968, Đinh Bộ Lĩnh lên ngôi hoàng đế, đặt tên nước là Đại Cồ Việt, đóng đô ở Hoa Lư."
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Em chọn câu trọn vẹn, nói đúng tên nước và kinh đô của nhà Đinh."
+  },
+  {
+    "id": "nl-dd-003",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Câu nào viết đúng và đủ ý nhất? (về việc dời đô năm 1010)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Năm 1010, dời đô, Thăng Long.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "b",
+        "text": "Thăng Long ngày nay là thủ đô Hà Nội.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "c",
+        "text": "Năm 1010, Lý Công Uẩn dời đô từ Hoa Lư về Đại La và đổi tên là Thăng Long."
+      },
+      {
+        "id": "d",
+        "text": "Năm 1010, Lý Thường Kiệt dời đô về Thăng Long.",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Câu đúng cần nói rõ ai dời đô, dời từ đâu, về đâu."
+  },
+  {
+    "id": "nl-dd-004",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Câu nào viết đúng và đủ ý nhất? (về kháng chiến chống Tống năm 981)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Năm 981, Lê Hoàn, quân Tống, Hầu Nhân Bảo.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "b",
+        "text": "Năm 981, Lê Hoàn lãnh đạo quân dân đánh tan quân Tống, tướng giặc Hầu Nhân Bảo tử trận."
+      },
+      {
+        "id": "c",
+        "text": "Quân Tống tiến sang theo hai đường thủy và bộ.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "d",
+        "text": "Năm 981, Lý Thường Kiệt đánh tan quân Tống ở sông Như Nguyệt.",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Một câu kể về cuộc kháng chiến nên có: người lãnh đạo, kẻ thù và kết quả."
+  },
+  {
+    "id": "nl-dd-005",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Câu nào viết đúng và đủ ý nhất? (về Văn Miếu – Quốc Tử Giám)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Năm 1070, nhà Lý dựng Văn Miếu thờ Khổng Tử; năm 1076 lập Quốc Tử Giám, trường đại học đầu tiên của nước ta."
+      },
+      {
+        "id": "b",
+        "text": "Văn Miếu, Quốc Tử Giám, Khổng Tử, đại học.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "c",
+        "text": "Văn Miếu ngày nay có rất nhiều khách du lịch.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "d",
+        "text": "Năm 1076, nhà Lý dựng Văn Miếu thờ Lý Thường Kiệt.",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Em chọn câu trọn vẹn, nêu được Văn Miếu để làm gì và Quốc Tử Giám là gì."
+  },
+  {
+    "id": "nl-dd-006",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Câu nào viết đúng và đủ ý nhất? (về phòng tuyến sông Như Nguyệt)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Phòng tuyến, sông Như Nguyệt, quân Tống.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "b",
+        "text": "Sông Như Nguyệt là một khúc của sông Cầu.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "c",
+        "text": "Lê Hoàn cho xây phòng tuyến trên sông Như Nguyệt.",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Lý Thường Kiệt cho xây phòng tuyến trên sông Như Nguyệt để chặn quân Tống tiến về Thăng Long."
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Câu đúng cần nói ai xây, xây ở đâu và để làm gì."
+  },
+  {
+    "id": "nl-dd-007",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Câu nào nêu đúng trọng tâm ý nghĩa của chiến thắng chống Tống (1075–1077)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Quân Tống có rất nhiều bộ binh, kị binh và dân phu.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "b",
+        "text": "Chiến thắng làm cho Đại Việt.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "c",
+        "text": "Chiến thắng buộc nhà Tống từ bỏ ý định xâm lược, giữ vững độc lập, tự chủ của Đại Việt."
+      },
+      {
+        "id": "d",
+        "text": "Chiến thắng giúp Đại Việt chiếm được Ung Châu mãi mãi.",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "\"Ý nghĩa\" là điều chiến thắng mang lại cho đất nước. Câu kể về quân giặc là chưa đúng trọng tâm."
+  },
+  {
+    "id": "nl-dd-008",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Câu nào giới thiệu đầy đủ và đúng về bộ luật Hình thư?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hình thư, năm 1042, đầu tiên.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "b",
+        "text": "Hình thư được nhà Lý ban hành năm 1042, là bộ luật thành văn đầu tiên của nước ta."
+      },
+      {
+        "id": "c",
+        "text": "Nhà Lý có quân triều đình và quân địa phương.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "d",
+        "text": "Hình thư được nhà Đinh ban hành năm 968.",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Em chọn câu nói được: ai ban hành, năm nào, và vì sao bộ luật này đặc biệt."
+  },
+  {
+    "id": "nl-dd-009",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Câu nào nói đúng trọng tâm nội dung bài thơ \"Nam quốc sơn hà\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bài thơ khẳng định sông núi nước Nam là của người Nam, kẻ nào xâm phạm sẽ bị đánh bại."
+      },
+      {
+        "id": "b",
+        "text": "Bài thơ có bốn câu, viết bằng chữ Hán.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "c",
+        "text": "Bài thơ nói rằng sông núi.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "d",
+        "text": "Bài thơ kể lại việc dời đô về Thăng Long.",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Số câu và chữ viết chỉ là hình thức. Em tìm câu nói về điều bài thơ muốn khẳng định nhé."
+  },
+  {
+    "id": "nl-dd-010",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Thời Ngô",
+    "prompt": "Em hãy viết 2–3 câu giới thiệu những việc Ngô Quyền làm sau chiến thắng Bạch Đằng.",
+    "keyPoints": [
+      "Năm 939, Ngô Quyền bỏ chức tiết độ sứ, xưng vương",
+      "Đóng đô ở Cổ Loa",
+      "Đặt các chức quan văn, võ, quy định lễ nghi và trang phục"
+    ],
+    "sampleAnswer": "Năm 939, Ngô Quyền bỏ chức tiết độ sứ, xưng vương và đóng đô ở Cổ Loa. Ông đặt các chức quan văn, quan võ và quy định lễ nghi trong triều.",
+    "hint": "Em có thể bắt đầu bằng: \"Năm 939, Ngô Quyền…\""
+  },
+  {
+    "id": "nl-dd-011",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Em hãy viết 2–3 câu kể về việc dời đô năm 1010.",
+    "keyPoints": [
+      "Lý Công Uẩn dời đô từ Hoa Lư về Đại La",
+      "Đổi tên kinh đô là Thăng Long",
+      "Đại La ở trung tâm, đất rộng bằng phẳng, thuận lợi phát triển"
+    ],
+    "sampleAnswer": "Năm 1010, vua Lý Công Uẩn dời đô từ Hoa Lư về Đại La và đổi tên là Thăng Long. Đại La ở trung tâm đất nước, đất rộng và bằng phẳng, thuận lợi cho đất nước phát triển.",
+    "hint": "Em nói rõ: ai dời đô, dời từ đâu về đâu, và tên mới của kinh đô."
+  },
+  {
+    "id": "nl-dd-012",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Em hãy viết 2–3 câu giới thiệu về việc thành lập nhà Đinh.",
+    "keyPoints": [
+      "Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, thống nhất đất nước",
+      "Năm 968 lên ngôi hoàng đế (Đinh Tiên Hoàng)",
+      "Đặt tên nước là Đại Cồ Việt, đóng đô ở Hoa Lư"
+    ],
+    "sampleAnswer": "Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, thống nhất đất nước. Năm 968, ông lên ngôi hoàng đế, đặt tên nước là Đại Cồ Việt và đóng đô ở Hoa Lư.",
+    "hint": "Em kể theo thứ tự: dẹp loạn → lên ngôi → đặt tên nước và kinh đô."
+  },
+  {
+    "id": "nl-dd-013",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Em hãy viết 2–3 câu giới thiệu những thành tựu giáo dục thời Lý.",
+    "keyPoints": [
+      "Năm 1070 dựng Văn Miếu thờ Khổng Tử",
+      "Năm 1075 mở khoa thi đầu tiên",
+      "Năm 1076 lập Quốc Tử Giám, trường đại học đầu tiên"
+    ],
+    "sampleAnswer": "Năm 1070, nhà Lý dựng Văn Miếu để thờ Khổng Tử. Năm 1075, nhà Lý mở khoa thi đầu tiên, và năm 1076 lập Quốc Tử Giám, trường đại học đầu tiên của nước ta.",
+    "graderNote": "Không bắt buộc ghi đúng từng năm; cần nêu đúng tên và tác dụng của các công trình.",
+    "hint": "Em có thể nêu ba việc theo thứ tự năm: 1070, 1075, 1076."
+  },
+  {
+    "id": "nl-dd-014",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Em hãy viết 2–3 câu mô tả phòng tuyến sông Như Nguyệt.",
+    "keyPoints": [
+      "Xây ở bờ nam sông Như Nguyệt, phía bắc Thăng Long",
+      "Chiến lũy đắp bằng đất, có cọc tre, dưới bãi sông có hố chông",
+      "Chặn được quân Tống, giặc nhiều lần vượt sông đều thất bại"
+    ],
+    "sampleAnswer": "Phòng tuyến sông Như Nguyệt nằm ở phía bắc Thăng Long. Chiến lũy được đắp bằng đất, có nhiều tầng cọc tre, dưới bãi sông có hố chông. Quân Tống nhiều lần vượt sông đều bị đánh lui.",
+    "hint": "Em nói về vị trí, cách xây dựng, và kết quả khi quân Tống đến."
+  },
+  {
+    "id": "nl-dd-015",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Em hãy viết 2–3 câu về tình hình nông nghiệp thời Lý.",
+    "keyPoints": [
+      "Nông nghiệp là ngành kinh tế chủ yếu",
+      "Vua cày tịch điền, nhà nước bảo vệ trâu bò, khai hoang, đào kênh mương",
+      "Nhiều năm được mùa"
+    ],
+    "sampleAnswer": "Thời Lý, nông nghiệp là ngành kinh tế chủ yếu. Nhà vua làm lễ cày tịch điền, nhà nước bảo vệ trâu bò và cho đào kênh mương. Nhờ vậy, nhiều năm được mùa.",
+    "hint": "Em có thể viết: \"Thời Lý, nông nghiệp… Nhà nước đã… Nhờ vậy…\""
+  },
+  {
+    "id": "nl-dd-016",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Em hãy viết 2–3 câu tóm tắt hai giai đoạn của cuộc kháng chiến chống Tống (1075–1077).",
+    "keyPoints": [
+      "Năm 1075, Lý Thường Kiệt chủ động tiến công sang đất Tống, hạ Ung Châu rồi rút về",
+      "Năm 1077, quân Tống bị chặn ở phòng tuyến sông Như Nguyệt",
+      "Lý Thường Kiệt phản công rồi chủ động giảng hòa, quân Tống rút về nước"
+    ],
+    "sampleAnswer": "Năm 1075, Lý Thường Kiệt chủ động đem quân tiến công sang đất Tống, hạ thành Ung Châu rồi rút về. Năm 1077, quân Tống kéo sang nhưng bị chặn ở phòng tuyến sông Như Nguyệt. Lý Thường Kiệt phản công, rồi chủ động giảng hòa, quân Tống rút về nước.",
+    "hint": "Em viết một câu cho giai đoạn 1075 và một hoặc hai câu cho giai đoạn 1077 nhé."
+  },
+  {
+    "id": "nl-dd-017",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Em hãy viết 2–3 câu nêu đóng góp của Đinh Bộ Lĩnh và Lê Hoàn đối với đất nước.",
+    "keyPoints": [
+      "Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, thống nhất đất nước, lập nhà Đinh (Đại Cồ Việt)",
+      "Lê Hoàn lãnh đạo kháng chiến đánh tan quân Tống năm 981, giữ vững độc lập"
+    ],
+    "sampleAnswer": "Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, thống nhất đất nước và lập ra nhà nước Đại Cồ Việt. Lê Hoàn lãnh đạo quân dân đánh tan quân Tống năm 981, giữ vững nền độc lập.",
+    "graderNote": "Chấp nhận nêu thêm việc Lê Hoàn cày tịch điền, chăm lo nông nghiệp.",
+    "hint": "Em viết mỗi người một câu: người thứ nhất làm đất nước thống nhất, người thứ hai bảo vệ đất nước."
+  },
+  {
+    "id": "nl-ln-001",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Bạn hỏi em: \"Kinh đô của nhà Đinh ở đâu?\" Em trả lời thế nào cho đúng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Kinh đô nhà Đinh ở Hoa Lư (Ninh Bình ngày nay)."
+      },
+      {
+        "id": "b",
+        "text": "Kinh đô nhà Đinh ở Cổ Loa.",
+        "errorCode": "A3"
+      },
+      {
+        "id": "c",
+        "text": "Kinh đô nhà Đinh ở Thăng Long.",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Cổ Loa là kinh đô thời Ngô, Thăng Long là kinh đô thời Lý. Còn nhà Đinh thì sao?"
+  },
+  {
+    "id": "nl-ln-002",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Bạn hỏi em: \"Vua nào dời đô về Thăng Long?\" Em trả lời thế nào cho đúng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lý Thường Kiệt dời đô về Thăng Long.",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Vua Lý Công Uẩn (Lý Thái Tổ) dời đô về Thăng Long năm 1010."
+      },
+      {
+        "id": "c",
+        "text": "Vua Lê Hoàn dời đô về Thăng Long.",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Lý Thường Kiệt là tướng, không phải vua. Em nhớ vị vua đầu tiên của nhà Lý nhé."
+  },
+  {
+    "id": "nl-ln-003",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Bạn hỏi em: \"Lê Hoàn và Lý Thường Kiệt đều đánh thắng quân xâm lược nào?\" Em trả lời thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cả hai đều đánh thắng quân Nam Hán.",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Cả hai đều đánh thắng quân Mông – Nguyên.",
+        "errorCode": "A3"
+      },
+      {
+        "id": "c",
+        "text": "Cả hai đều đánh thắng quân Tống."
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Quân Nam Hán thua Ngô Quyền năm 938. Quân Mông – Nguyên đến thời Trần mới sang. Em nghĩ lại nhé."
+  },
+  {
+    "id": "nl-ln-004",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Khi giới thiệu Văn Miếu – Quốc Tử Giám cho khách, em nên nói câu nào cho đúng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Văn Miếu dựng năm 1070 để thờ Khổng Tử, Quốc Tử Giám lập năm 1076 là trường đại học đầu tiên."
+      },
+      {
+        "id": "b",
+        "text": "Văn Miếu là trường đại học, còn Quốc Tử Giám là nơi thờ Khổng Tử.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Văn Miếu được dựng để thờ Lý Thường Kiệt.",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Một nơi để thờ, một nơi để học. Em đừng đổi chỗ hai nơi này nhé."
+  },
+  {
+    "id": "nl-ln-005",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Bạn nói: \"Lý Thường Kiệt đánh sang đất Tống vì muốn chiếm đất của nhà Tống.\" Em nên nói lại thế nào cho đúng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ông đánh sang vì quân Tống đã chiếm Thăng Long.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Bạn nói đúng, ông muốn chiếm đất nhà Tống.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Ông đánh sang để trả thù cho trận năm 981.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Ông tiến công trước để tự vệ, phá thế chuẩn bị xâm lược của giặc rồi rút về."
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Sau khi hạ Ung Châu, quân Lý có ở lại không? Điều đó cho em biết mục đích thật của ông."
+  },
+  {
+    "id": "nl-ln-006",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 3,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Bạn nói: \"Nhà Lý đặt tên nước là Đại Việt ngay từ năm 1010.\" Em nên nói lại thế nào cho đúng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tên nước Đại Việt có từ năm 968, thời nhà Đinh.",
+        "errorCode": "A2"
+      },
+      {
+        "id": "b",
+        "text": "Bạn nói đúng, năm 1010 nước ta tên là Đại Việt.",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Năm 1010 là năm dời đô về Thăng Long, còn tên nước Đại Việt có từ năm 1054."
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Năm 1010 nước ta vẫn còn dùng tên do nhà Đinh đặt. Em nhớ năm đổi tên dưới thời vua Lý Thánh Tông nhé."
+  },
+  {
+    "id": "nl-ln-007",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Em hãy nói tên ba triều đại nối tiếp nhau trước nhà Lý, theo đúng thứ tự.",
+    "keyPoints": [
+      "Nhà Ngô",
+      "Nhà Đinh",
+      "Nhà Tiền Lê"
+    ],
+    "sampleAnswer": "Trước nhà Lý có ba triều đại là nhà Ngô, nhà Đinh và nhà Tiền Lê.",
+    "hint": "Em nhớ tên người mở đầu mỗi triều đại: Ngô Quyền, Đinh Bộ Lĩnh, Lê Hoàn."
+  },
+  {
+    "id": "nl-ln-008",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Thời Ngô",
+    "prompt": "Em hãy nói 2–3 câu về việc Ngô Quyền xưng vương.",
+    "keyPoints": [
+      "Năm 939",
+      "Bỏ chức tiết độ sứ, xưng vương",
+      "Đóng đô ở Cổ Loa"
+    ],
+    "sampleAnswer": "Năm 939, Ngô Quyền bỏ chức tiết độ sứ và xưng vương. Ông đóng đô ở Cổ Loa, xây dựng chính quyền độc lập.",
+    "hint": "Em nói theo ba ý: năm nào, Ngô Quyền làm gì, đóng đô ở đâu."
+  },
+  {
+    "id": "nl-ln-009",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Em hãy nói 2–3 câu về việc Lý Công Uẩn dời đô.",
+    "keyPoints": [
+      "Năm 1010",
+      "Dời đô từ Hoa Lư về Đại La",
+      "Đổi tên là Thăng Long"
+    ],
+    "sampleAnswer": "Năm 1010, vua Lý Công Uẩn dời đô từ Hoa Lư về Đại La. Nhà vua đổi tên kinh đô mới là Thăng Long, nay là Hà Nội.",
+    "hint": "Em nói: năm nào, dời từ đâu về đâu, tên mới là gì."
+  },
+  {
+    "id": "nl-ln-010",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Em hãy kể ngắn gọn Đinh Bộ Lĩnh đã thống nhất đất nước như thế nào.",
+    "keyPoints": [
+      "Sau khi Ngô Quyền mất, đất nước rơi vào loạn 12 sứ quân",
+      "Đinh Bộ Lĩnh liên kết với Trần Lãm, đánh bại hoặc thu phục các sứ quân",
+      "Năm 967 thống nhất đất nước, năm 968 lên ngôi"
+    ],
+    "sampleAnswer": "Sau khi Ngô Quyền mất, đất nước bị chia cắt bởi 12 sứ quân. Đinh Bộ Lĩnh liên kết với Trần Lãm, lần lượt đánh bại các sứ quân và thống nhất đất nước năm 967. Năm 968, ông lên ngôi hoàng đế.",
+    "hint": "Em kể theo ba bước: đất nước rối loạn ra sao, Đinh Bộ Lĩnh làm gì, và kết quả."
+  },
+  {
+    "id": "nl-ln-011",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Thời Đinh và Tiền Lê",
+    "prompt": "Em hãy kể ngắn gọn về cuộc kháng chiến chống Tống năm 981.",
+    "keyPoints": [
+      "Lê Hoàn lãnh đạo kháng chiến",
+      "Quân Tống do Hầu Nhân Bảo chỉ huy, tiến theo hai đường thủy, bộ",
+      "Quân ta thắng ở Lục Đầu Giang, Bạch Đằng, Tây Kết; Hầu Nhân Bảo tử trận"
+    ],
+    "sampleAnswer": "Năm 981, quân Tống do Hầu Nhân Bảo chỉ huy tiến sang nước ta theo hai đường thủy, bộ. Lê Hoàn lãnh đạo quân dân đánh địch ở Bạch Đằng, Tây Kết. Hầu Nhân Bảo tử trận, quân Tống thua chạy về nước.",
+    "graderNote": "Chỉ cần nêu ít nhất một địa danh trận đánh.",
+    "hint": "Em nói: ai lãnh đạo, giặc do ai chỉ huy, và kết quả ra sao."
+  },
+  {
+    "id": "nl-ln-012",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Nhà Lý xây dựng đất nước",
+    "prompt": "Em hãy giới thiệu ngắn gọn về Văn Miếu và Quốc Tử Giám thời Lý.",
+    "keyPoints": [
+      "Văn Miếu dựng năm 1070, thờ Khổng Tử",
+      "Quốc Tử Giám lập năm 1076",
+      "Là trường đại học đầu tiên của nước ta"
+    ],
+    "sampleAnswer": "Văn Miếu được nhà Lý xây dựng năm 1070 ở Thăng Long để thờ Khổng Tử. Năm 1076, nhà Lý lập Quốc Tử Giám, là trường đại học đầu tiên của nước ta.",
+    "graderNote": "Không bắt buộc nói đúng năm.",
+    "hint": "Em nói một câu về Văn Miếu và một câu về Quốc Tử Giám nhé."
+  },
+  {
+    "id": "nl-ln-013",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Em hãy kể ngắn gọn về phòng tuyến sông Như Nguyệt.",
+    "keyPoints": [
+      "Do Lý Thường Kiệt cho xây dựng, ở phía bắc Thăng Long",
+      "Lũy đất, cọc tre, hố chông",
+      "Quân Tống nhiều lần vượt sông đều thất bại"
+    ],
+    "sampleAnswer": "Lý Thường Kiệt cho xây phòng tuyến trên sông Như Nguyệt, phía bắc Thăng Long. Lũy được đắp bằng đất, có cọc tre và hố chông. Quân Tống nhiều lần vượt sông đều thất bại.",
+    "hint": "Em nói: ai xây, xây ở đâu, xây thế nào, và quân Tống gặp chuyện gì."
+  },
+  {
+    "id": "nl-ln-014",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Theo em, việc Lý Thường Kiệt chủ động giảng hòa khi đang thắng có gì hay? Hãy nói 2–3 câu.",
+    "keyPoints": [
+      "Kết thúc chiến tranh nhanh, đỡ hao tổn người và của",
+      "Thể hiện thiện chí hòa bình, giữ quan hệ hòa hiếu với nhà Tống",
+      "Nền độc lập của Đại Việt vẫn được giữ vững"
+    ],
+    "sampleAnswer": "Lý Thường Kiệt chủ động giảng hòa giúp chiến tranh kết thúc sớm, đỡ thiệt hại cho nhân dân. Việc này thể hiện thiện chí hòa bình của Đại Việt, mà nền độc lập vẫn được giữ vững.",
+    "graderNote": "Chấp nhận ý kiến riêng hợp lí của học sinh nếu có ít nhất một ý đúng.",
+    "hint": "Em thử nghĩ: nếu chiến tranh kéo dài thì nhân dân sẽ ra sao? Giảng hòa giúp tránh điều gì?"
+  },
+  {
+    "id": "nl-ln-015",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Em hãy nói 2–3 câu về nội dung và ý nghĩa của bài thơ \"Nam quốc sơn hà\".",
+    "keyPoints": [
+      "Khẳng định sông núi nước Nam là của người Nam",
+      "Kẻ thù xâm phạm sẽ bị đánh bại",
+      "Khích lệ tinh thần chiến đấu của quân dân thời kháng chiến chống Tống"
+    ],
+    "sampleAnswer": "Bài thơ \"Nam quốc sơn hà\" khẳng định sông núi nước Nam là của người Nam. Kẻ thù nào sang xâm phạm sẽ bị đánh bại. Bài thơ đã khích lệ quân dân ta chiến đấu chống quân Tống.",
+    "graderNote": "Không yêu cầu nêu tên tác giả (vì còn nhiều ý kiến khác nhau).",
+    "hint": "Em nhớ câu đầu \"Sông núi nước Nam vua Nam ở\" và câu cuối nói về số phận của giặc nhé."
+  },
+  {
+    "id": "nl-ln-016",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 3,
+    "topic": "Kháng chiến chống Tống (1075–1077)",
+    "prompt": "Em hãy so sánh ngắn gọn hai cuộc kháng chiến chống Tống năm 981 và 1075–1077: giống nhau ở đâu, khác nhau ở đâu?",
+    "keyPoints": [
+      "Giống: đều chống quân Tống và đều thắng lợi, giữ vững độc lập",
+      "Khác: năm 981 do Lê Hoàn lãnh đạo; năm 1075–1077 do Lý Thường Kiệt chỉ huy",
+      "Khác: năm 1075 quân ta chủ động tiến công sang đất Tống trước"
+    ],
+    "sampleAnswer": "Hai cuộc kháng chiến đều chống quân Tống và đều thắng lợi, giữ vững độc lập. Năm 981 do vua Lê Hoàn lãnh đạo, còn năm 1075–1077 do Lý Thường Kiệt chỉ huy và quân ta còn chủ động tiến công sang đất Tống trước.",
+    "hint": "Em nói một câu về điểm giống, một câu về điểm khác: người chỉ huy và cách đánh."
+  }
+]

@@ -51,11 +51,7 @@ public sealed class WeeklyService(AppDbContext db, ISkillScorer scorer, WeekCloc
         {
             var completed = attempts.Where(a => a.StudentId == id).Select(a => a.QuestionId).Distinct().Count();
             if (seedRows.FirstOrDefault(r => r.StudentId == id) is { } seed) return (seed.Assigned, Math.Max(seed.Completed, completed));
-            var plan = proposals
-                .Where(p => p.Kind == ProposalKind.WEEKLY_PLAN && p.StudentIds.Contains(id)
-                    && string.CompareOrdinal(p.EffectiveWeek, week) <= 0 && PlanCount(p) is not null)
-                .OrderByDescending(p => p.EffectiveWeek, StringComparer.Ordinal).ThenByDescending(p => p.CreatedAt)
-                .FirstOrDefault();
+            var plan = EffectivePlan(proposals, id, week);
             var assigned = (plan is null ? O.DefaultAssigned : PlanCount(plan)!.Value)
                 + proposals.Count(p => p.Kind == ProposalKind.GROUP_REVIEW && p.StudentIds.Contains(id) && p.EffectiveWeek == week);
             return (assigned, completed);
@@ -63,6 +59,21 @@ public sealed class WeeklyService(AppDbContext db, ISkillScorer scorer, WeekCloc
     }
 
     private static int? PlanCount(ProposalEntity p) => p.Data?.Edited?.Count ?? p.Data?.Count;
+
+    /// <summary>
+    /// Kế hoạch tuần đang hiệu lực của học sinh ở tuần <paramref name="week"/> (K17): WEEKLY_PLAN đã duyệt, có số bài,
+    /// tuần ≤ T, mới nhất. <paramref name="approved"/> phải là các đề xuất đã duyệt.
+    /// </summary>
+    private static ProposalEntity? EffectivePlan(IEnumerable<ProposalEntity> approved, string studentId, string week) =>
+        approved
+            .Where(p => p.Kind == ProposalKind.WEEKLY_PLAN && p.StudentIds.Contains(studentId)
+                && string.CompareOrdinal(p.EffectiveWeek, week) <= 0 && PlanCount(p) is not null)
+            .OrderByDescending(p => p.EffectiveWeek, StringComparer.Ordinal).ThenByDescending(p => p.CreatedAt)
+            .FirstOrDefault();
+
+    /// <summary>Kế hoạch tuần đang hiệu lực (cùng quy tắc với số bài được giao ở <see cref="ProgressAsync"/>), null nếu chưa có.</summary>
+    public async Task<ProposalEntity?> EffectivePlanAsync(string studentId, string week, CancellationToken ct) =>
+        EffectivePlan((await ProposalsOfAsync([studentId], ct)).Where(IsApproved), studentId, week);
 
     /// <summary>
     /// Màu của tuần <paramref name="week"/>: từ lịch sử điểm ≤ tuần đó, số bài giao/làm lưu cùng điểm tuần mới nhất

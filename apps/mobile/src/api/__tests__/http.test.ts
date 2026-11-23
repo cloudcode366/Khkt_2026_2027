@@ -80,4 +80,16 @@ describe('createHttpApi', () => {
       message: 'Bạn cần đổi mật khẩu lần đầu trước khi tiếp tục sử dụng.',
     });
   });
+
+  it('phiên luyện tập: GET /api/practice/session kèm token', async () => {
+    const store = memoryStore('tk');
+    const session = { weekStart: '2026-11-16', assigned: 8, completed: 2, plan: null, focusSkill: 'NN', startLevel: 1, questions: [] };
+    const fetchMock = jest.fn(async (_url: string, _init?: RequestInit) => new Response(JSON.stringify(session), { status: 200 }));
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+    const api = createHttpApi({ baseUrl: 'http://x/', tokenStore: store });
+    await expect(api.practice.getSession()).resolves.toEqual(session);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe('http://x/api/practice/session');
+    expect((init?.headers as Record<string, string>).Authorization).toBe('Bearer tk');
+  });
 });

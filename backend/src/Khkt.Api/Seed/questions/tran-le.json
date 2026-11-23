@@ -1,0 +1,2727 @@
+[
+  {
+    "id": "tl-nb-001",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Đầu năm 1226, Lý Chiêu Hoàng nhường ngôi cho ai, mở đầu nhà Trần?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trần Thủ Độ",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Trần Cảnh"
+      },
+      {
+        "id": "c",
+        "text": "Trần Quốc Tuấn",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Trần Nhân Tông",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Người được nhường ngôi chính là chồng của Lý Chiêu Hoàng, sau này là vua Trần Thái Tông."
+  },
+  {
+    "id": "tl-nb-002",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Ai là người sáng lập thiền phái Trúc Lâm Yên Tử?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trần Thái Tông",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Tuệ Tĩnh",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Chu Văn An",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Trần Nhân Tông"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Đó là một vị vua thời Trần, sau khi nhường ngôi đã lên núi Yên Tử tu hành, được gọi là Phật hoàng."
+  },
+  {
+    "id": "tl-nb-003",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Bộ Đại Việt sử kí – bộ sử đầu tiên của nước ta – do ai biên soạn dưới thời Trần?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lê Văn Hưu"
+      },
+      {
+        "id": "b",
+        "text": "Ngô Sĩ Liên",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Nguyễn Trãi",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Lương Thế Vinh",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Ngô Sĩ Liên viết bộ sử thời Lê sơ. Em hãy tìm nhà sử học sống ở thời Trần nhé."
+  },
+  {
+    "id": "tl-nb-004",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Nhà Hồ",
+    "prompt": "Năm 1400, Hồ Quý Ly lập ra nhà Hồ và đặt tên nước là gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Đại Việt",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Đại Ngu"
+      },
+      {
+        "id": "c",
+        "text": "Đại Cồ Việt",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Đại Nam",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Nhà Hồ đổi tên nước khác với tên Đại Việt của nhà Trần. Tên nước này chỉ dùng trong thời Hồ."
+  },
+  {
+    "id": "tl-nb-005",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Ai là người lãnh đạo cuộc khởi nghĩa Lam Sơn?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lê Lai",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Nguyễn Chích",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Lê Lợi"
+      },
+      {
+        "id": "d",
+        "text": "Lê Thánh Tông",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Người lãnh đạo đã dựng cờ khởi nghĩa ở Lam Sơn (Thanh Hoá) năm 1418 và xưng là Bình Định vương."
+  },
+  {
+    "id": "tl-nb-006",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Ai là nhà toán học thời Lê sơ, được dân gian gọi là \"Trạng Lường\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ngô Sĩ Liên",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Lương Thế Vinh"
+      },
+      {
+        "id": "c",
+        "text": "Nguyễn Trãi",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Tuệ Tĩnh",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Ông đỗ Trạng nguyên và viết sách Đại thành toán pháp. \"Lường\" nghĩa là đo đạc, tính toán."
+  },
+  {
+    "id": "tl-nb-007",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Thầy thuốc nổi tiếng thời Trần, chuyên nghiên cứu cây thuốc nam là ai?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hàn Thuyên",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Lê Văn Hưu",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Lương Thế Vinh",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Tuệ Tĩnh"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Hàn Thuyên làm thơ Nôm, Lê Văn Hưu viết sử. Em hãy tìm người chữa bệnh bằng thuốc nam nhé."
+  },
+  {
+    "id": "tl-nb-008",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Kháng chiến chống Mông–Nguyên",
+    "prompt": "Trong kháng chiến lần thứ ba (1287–1288), tướng nào chỉ huy đánh tan đoàn thuyền lương của quân Nguyên ở Vân Đồn?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trần Quang Khải",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Trần Khánh Dư"
+      },
+      {
+        "id": "c",
+        "text": "Trần Bình Trọng",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Trần Quốc Toản",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Vị tướng này trấn giữ vùng biển Vân Đồn. Trần Bình Trọng đã hi sinh từ lần kháng chiến thứ hai."
+  },
+  {
+    "id": "tl-nb-009",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Kháng chiến chống Mông–Nguyên",
+    "prompt": "Câu nói \"Ta thà làm ma nước Nam chứ không thèm làm vương đất Bắc\" là của ai?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trần Bình Trọng"
+      },
+      {
+        "id": "b",
+        "text": "Trần Thủ Độ",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Trần Khánh Dư",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Lê Lai",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Người nói câu này là một tướng nhà Trần bị giặc bắt trong kháng chiến lần thứ hai (1285) và không chịu đầu hàng."
+  },
+  {
+    "id": "tl-nb-010",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Nhà Hồ",
+    "prompt": "Dưới thời nhà Hồ, ai là người chế tạo, cải tiến súng thần cơ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hồ Hán Thương",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Hồ Quý Ly",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Hồ Nguyên Trừng"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Đó là một người con của Hồ Quý Ly, giỏi về chế tạo vũ khí."
+  },
+  {
+    "id": "tl-nb-011",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Năm 1416, Lê Lợi cùng 18 người tổ chức hội thề đánh giặc Minh ở đâu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Đông Quan",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Lũng Nhai"
+      },
+      {
+        "id": "c",
+        "text": "Diên Hồng",
+        "errorCode": "A3"
+      },
+      {
+        "id": "d",
+        "text": "Bình Than",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Hội thề Đông Quan diễn ra năm 1427, lúc khởi nghĩa sắp kết thúc. Em tìm hội thề diễn ra trước khi khởi nghĩa bắt đầu nhé."
+  },
+  {
+    "id": "tl-nb-012",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Champa và Nam Bộ",
+    "prompt": "Năm 1306, vua Champa Chế Mân dâng hai châu nào cho Đại Việt làm sính lễ cưới công chúa Huyền Trân?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Châu Hoan và châu Ái",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Chiêm Động và Cổ Lũy",
+        "errorCode": "A3"
+      },
+      {
+        "id": "c",
+        "text": "Châu Ô và châu Lý"
+      },
+      {
+        "id": "d",
+        "text": "Lạng Sơn và Cao Bằng",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Sau này hai châu được đổi tên thành châu Thuận và châu Hoá. Tên cũ của hai châu rất ngắn, mỗi tên chỉ một chữ."
+  },
+  {
+    "id": "tl-nb-013",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 3,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Bộ Quốc triều hình luật (luật Hồng Đức) được ban hành dưới thời vua nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lê Thái Tổ",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Trần Nhân Tông",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Hồ Quý Ly",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Lê Thánh Tông"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Bộ luật mang tên niên hiệu Hồng Đức. Em nhớ xem vị vua nào thời Lê sơ có niên hiệu Hồng Đức nhé."
+  },
+  {
+    "id": "tl-nb-014",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 3,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Thời Lê sơ, chính sách chia ruộng đất công ở làng xã cho dân cày cấy gọi là gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Phép hạn điền",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Phép quân điền"
+      },
+      {
+        "id": "c",
+        "text": "Lập điền trang",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Ban thái ấp",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Hạn điền là chính sách của nhà Hồ, còn điền trang, thái ấp gắn với quý tộc thời Trần. \"Quân\" nghĩa là chia đều."
+  },
+  {
+    "id": "tl-nb-015",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 3,
+    "topic": "Champa và Nam Bộ",
+    "prompt": "Từ thế kỉ X đến đầu thế kỉ XVI, tôn giáo nào giữ vị trí chủ đạo ở Champa?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hin-đu giáo"
+      },
+      {
+        "id": "b",
+        "text": "Nho giáo",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Hồi giáo",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Đạo giáo",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Hồi giáo chỉ mới du nhập vào Champa từ thế kỉ XIII. Các đền tháp Chăm thờ thần của tôn giáo đến từ Ấn Độ."
+  },
+  {
+    "id": "tl-nb-016",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 3,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Thời Trần, vua nhường ngôi sớm cho con nhưng vẫn cùng con trông coi việc nước. Vua cha khi đó được gọi là gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thái sư",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Tể tướng",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Thái thượng hoàng"
+      },
+      {
+        "id": "d",
+        "text": "Thái úy",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Thái sư, Tể tướng, Thái úy là chức quan. Em tìm danh hiệu dành cho vua cha nhé."
+  },
+  {
+    "id": "tl-nb-017",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 3,
+    "topic": "Kháng chiến chống Mông–Nguyên",
+    "prompt": "Năm 1285, nguyên soái Toa Đô của giặc Nguyên bị quân Trần chém đầu trong trận nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trận Đông Bộ Đầu",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Trận Tây Kết"
+      },
+      {
+        "id": "c",
+        "text": "Trận Vân Đồn",
+        "errorCode": "A3"
+      },
+      {
+        "id": "d",
+        "text": "Trận Chi Lăng",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Trận Đông Bộ Đầu diễn ra năm 1258, trận Vân Đồn năm 1288, còn Chi Lăng gắn với khởi nghĩa Lam Sơn."
+  },
+  {
+    "id": "tl-yc-001",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Cuối thế kỉ XII, nhà Lý suy yếu, phải dựa vào họ Trần để dẹp các cuộc nổi loạn. Dần dần, họ Trần nắm hết quyền hành trong triều. Đầu năm 1226, dưới sự sắp đặt của Trần Thủ Độ, Lý Chiêu Hoàng nhường ngôi cho chồng là Trần Cảnh. Nhà Trần được thành lập thay cho nhà Lý.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Họ Trần giúp nhà Lý dẹp các cuộc nổi loạn",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Nhà Lý suy yếu, nhà Trần được thành lập thay nhà Lý"
+      },
+      {
+        "id": "c",
+        "text": "Trần Thủ Độ là người sắp đặt mọi việc",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Lý đánh bại họ Trần và giữ ngôi vua",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Em đọc lại câu đầu và câu cuối để xem cả đoạn kể về sự thay đổi gì nhé."
+  },
+  {
+    "id": "tl-yc-002",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Thời Trần có một chế độ đặc biệt gọi là chế độ thái thượng hoàng. Vua thường nhường ngôi sớm cho con. Sau khi nhường ngôi, vua cha được gọi là thái thượng hoàng và vẫn cùng vua con trông coi việc nước. Nhờ vậy, ngôi vua được giữ vững trong họ Trần.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vua Trần thường nhường ngôi khi còn trẻ",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Thái thượng hoàng không còn làm việc gì",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Nhà Trần có chế độ thái thượng hoàng để vua cha cùng vua con trông coi việc nước"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Ý chính phải nói được cả đoạn văn giới thiệu chế độ gì và chế độ đó để làm gì."
+  },
+  {
+    "id": "tl-yc-003",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Thời Trần, Quốc Tử Giám được mở rộng để dạy con em quý tộc, quan lại. Ở nhiều làng xã cũng có trường tư. Các kì thi được tổ chức đều đặn và có quy củ hơn. Nhà Trần còn đặt ba danh hiệu cho ba người đỗ cao nhất là Trạng nguyên, Bảng nhãn và Thám hoa.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thời Trần, giáo dục và thi cử ngày càng phát triển"
+      },
+      {
+        "id": "b",
+        "text": "Quốc Tử Giám dạy con em quý tộc, quan lại",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Nhà Trần đặt ba danh hiệu Trạng nguyên, Bảng nhãn, Thám hoa",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Thời Trần chỉ có trường của nhà nước",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Đoạn văn nói về trường học và thi cử. Em chọn câu bao quát được cả hai điều đó nhé."
+  },
+  {
+    "id": "tl-yc-004",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Trần Nhân Tông là vị vua đã cùng quân dân đánh thắng quân Nguyên. Sau khi nhường ngôi, ông lên núi Yên Tử tu hành. Ông lập ra thiền phái Trúc Lâm Yên Tử. Thời Trần, đạo Phật được vua, quý tộc và nhân dân tôn sùng.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Núi Yên Tử là một nơi rất đẹp",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Trần Nhân Tông lập ra thiền phái Trúc Lâm, góp phần làm Phật giáo phát triển"
+      },
+      {
+        "id": "c",
+        "text": "Trần Nhân Tông không muốn làm vua nên bỏ nước ra đi",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Thời Trần, nhân dân không theo đạo Phật",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Em hãy tìm câu nói về việc làm quan trọng nhất của Trần Nhân Tông được kể trong đoạn văn."
+  },
+  {
+    "id": "tl-yc-005",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Kháng chiến chống Mông–Nguyên",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Trong cuộc kháng chiến lần thứ ba, quân Nguyên cho một đoàn thuyền lớn chở lương thực theo đường biển tiến vào nước ta. Đầu năm 1288, tướng Trần Khánh Dư chỉ huy quân mai phục ở Vân Đồn. Quân ta đánh tan đoàn thuyền lương của giặc. Quân Nguyên ở Vạn Kiếp thiếu lương thực, rơi vào thế khó khăn.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Đoàn thuyền lương của quân Nguyên rất lớn",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Vân Đồn là một vùng biển",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Trần Khánh Dư đánh tan đoàn thuyền lương, làm quân Nguyên thiếu lương và lâm vào thế khó"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Ý chính là chiến thắng và kết quả của nó. Em đọc lại hai câu cuối nhé."
+  },
+  {
+    "id": "tl-yc-006",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Champa và Nam Bộ",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Sau khi Vương quốc Phù Nam sụp đổ vào đầu thế kỉ VII, vùng đất Nam Bộ trên danh nghĩa thuộc nước Chân Lạp. Nhưng trên thực tế, triều đình Chân Lạp hầu như không quản lí được vùng đất này. Ảnh hưởng của văn minh Ăng-co ở đây không đậm nét. Cư dân vẫn giữ truyền thống văn hoá thời Phù Nam.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vương quốc Phù Nam sụp đổ vào đầu thế kỉ VII",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Nam Bộ trên danh nghĩa thuộc Chân Lạp nhưng Chân Lạp hầu như không quản lí được, cư dân vẫn giữ văn hoá Phù Nam"
+      },
+      {
+        "id": "c",
+        "text": "Chân Lạp cai quản Nam Bộ rất chặt chẽ",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Văn hoá Trung Quốc thay thế hoàn toàn văn hoá Phù Nam",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Đoạn văn nói về việc ai quản lí vùng đất Nam Bộ và văn hoá ở đó ra sao. Em chọn câu nói đủ hai ý nhé."
+  },
+  {
+    "id": "tl-yc-007",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Kháng chiến chống Mông–Nguyên",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Năm 1285, quân Nguyên kéo vào nước ta lần thứ hai. Lúc đầu giặc rất mạnh, nhà Trần phải rút lui để bảo toàn lực lượng. Sau đó, quân Trần mở cuộc phản công, thắng lớn ở Tây Kết, Hàm Tử, Chương Dương. Nguyên soái Toa Đô bị chém. Quân Nguyên thua chạy về nước.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Quân Nguyên chiếm được nhiều nơi lúc đầu",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Toa Đô bị chém ở Tây Kết",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Năm 1285, quân Trần phản công thắng lớn ở nhiều nơi, đuổi giặc Nguyên ra khỏi nước"
+      },
+      {
+        "id": "d",
+        "text": "Quân Trần thua ở Hàm Tử và Chương Dương",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Đoạn văn kể nhiều trận đánh. Ý chính là kết quả chung của các trận đó."
+  },
+  {
+    "id": "tl-yc-008",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Nhà Hồ",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Hồ Quý Ly thực hiện nhiều cải cách về kinh tế, xã hội. Ông ban hành chính sách hạn điền, hạn chế số ruộng đất của quý tộc, địa chủ. Ông thực hiện chính sách hạn nô, hạn chế số nô tì của quý tộc. Nhà Hồ còn phát hành tiền giấy Thông bảo hội sao và thống nhất đơn vị đo lường trong cả nước.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hồ Quý Ly cải cách nhiều mặt về kinh tế, xã hội"
+      },
+      {
+        "id": "b",
+        "text": "Nhà Hồ phát hành tiền giấy Thông bảo hội sao",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Quý tộc được giữ nhiều ruộng đất hơn trước",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Hồ chuẩn bị đánh quân Minh",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Đoạn văn kể nhiều chính sách. Em chọn câu nói chung về tất cả các chính sách đó nhé."
+  },
+  {
+    "id": "tl-yc-009",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Nhà Hồ",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Cuối năm 1406, lấy cớ nhà Hồ cướp ngôi nhà Trần, quân Minh kéo sang xâm lược. Nhà Hồ dựa vào thành lũy để chống giặc. Đầu năm 1407, quân Minh chiếm thành Đa Bang và Đông Đô. Đến tháng 6 năm 1407, cuộc kháng chiến thất bại. Nguyên nhân chính là nhà Hồ không huy động được sức mạnh của toàn dân.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thành Đa Bang bị quân Minh chiếm",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Cuộc kháng chiến chống Minh của nhà Hồ thất bại vì không huy động được sức mạnh toàn dân"
+      },
+      {
+        "id": "c",
+        "text": "Nhà Hồ có nhiều thành lũy kiên cố",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Hồ thất bại vì không có vũ khí",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Ý chính gồm cả kết quả và lí do. Em đọc lại câu cuối của đoạn văn nhé."
+  },
+  {
+    "id": "tl-yc-010",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Những năm đầu, nghĩa quân Lam Sơn gặp nhiều khó khăn. Có lần quân Minh vây chặt núi Chí Linh. Lê Lai xin đóng giả làm Lê Lợi, dẫn quân xông ra đánh để thu hút giặc. Lê Lai bị giặc bắt và giết. Nhờ vậy, Lê Lợi và nghĩa quân thoát khỏi vòng vây.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Quân Minh vây núi Chí Linh",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Lê Lai đóng giả Lê Lợi, hi sinh để cứu chủ tướng và nghĩa quân"
+      },
+      {
+        "id": "c",
+        "text": "Lê Lợi đầu hàng quân Minh",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Nghĩa quân Lam Sơn đánh thắng trận lớn ở Chí Linh",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Em tìm câu nói về hành động của nhân vật chính trong đoạn văn và kết quả của hành động đó."
+  },
+  {
+    "id": "tl-yc-011",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Năm 1427, nhà Minh cử Liễu Thăng và Mộc Thạnh dẫn viện binh sang cứu Vương Thông. Nghĩa quân Lam Sơn đặt phục binh ở vùng Chi Lăng. Liễu Thăng bị giết, quân giặc phải chạy về Xương Giang và tiếp tục bị đánh. Đạo viện binh của Liễu Thăng bị tiêu diệt gần hết.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Liễu Thăng chỉ huy một đạo quân Minh",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Nghĩa quân phục kích ở vùng Chi Lăng",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Nghĩa quân Lam Sơn đánh tan viện binh Minh ở Chi Lăng – Xương Giang"
+      },
+      {
+        "id": "d",
+        "text": "Viện binh Minh đánh thắng nghĩa quân",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Ý chính là kết quả quan trọng nhất của cả trận đánh. Em đọc lại câu cuối nhé."
+  },
+  {
+    "id": "tl-yc-012",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Thời Lê sơ, nhà nước chia ruộng công cho nông dân theo phép quân điền và đặt các chức quan như Khuyến nông sứ, Hà đê sứ. Nông nghiệp nhanh chóng được phục hồi. Nghề dệt và làm gốm phát triển, nổi tiếng là gốm Chu Đậu, gốm Bát Tràng. Chợ được mở ở nhiều nơi, buôn bán với nước ngoài diễn ra ở các cảng như Vân Đồn.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thời Lê sơ có gốm Bát Tràng và gốm Chu Đậu",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Kinh tế thời Lê sơ được phục hồi và phát triển"
+      },
+      {
+        "id": "c",
+        "text": "Thời Lê sơ, nhà nước cấm mở chợ",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Thời Lê sơ chỉ có nghề nông",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Đoạn văn nói về nông nghiệp, thủ công nghiệp và buôn bán. Em chọn câu bao quát cả ba nhé."
+  },
+  {
+    "id": "tl-yc-013",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Thời Lê sơ, Quốc Tử Giám được khôi phục và nhiều trường học được mở thêm. Nội dung học tập và thi cử chủ yếu là sách của đạo Nho. Nhà nước tổ chức nhiều khoa thi để chọn người tài làm quan. Năm 1484, vua Lê Thánh Tông cho dựng bia ở Văn Miếu để ghi tên những người đỗ tiến sĩ.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Văn Miếu – Quốc Tử Giám có nhiều bia đá",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Thời Lê sơ, giáo dục, khoa cử rất phát triển và được nhà nước coi trọng"
+      },
+      {
+        "id": "c",
+        "text": "Thời Lê sơ chỉ học sách đạo Phật",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Người đỗ đạt không được làm quan",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Mọi chi tiết trong đoạn văn đều cho thấy nhà nước quan tâm đến việc gì? Đó chính là ý chính."
+  },
+  {
+    "id": "tl-yc-014",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Lê Thánh Tông làm vua từ năm 1460 đến năm 1497. Ông chia cả nước thành 13 đạo thừa tuyên và cho ban hành bộ Quốc triều hình luật. Ông rất quan tâm đến giáo dục, khoa cử. Ông còn là nhà thơ, lập ra Hội Tao đàn. Dưới thời ông, Đại Việt trở nên hùng mạnh.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lê Thánh Tông lập Hội Tao đàn",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Lê Thánh Tông chia cả nước thành 13 đạo thừa tuyên",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Lê Thánh Tông là vị vua tài giỏi, có nhiều đóng góp cho đất nước"
+      },
+      {
+        "id": "d",
+        "text": "Lê Thánh Tông là người lãnh đạo khởi nghĩa Lam Sơn",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Đoạn văn kể nhiều việc ông làm. Ý chính là nhận xét chung về con người ông."
+  },
+  {
+    "id": "tl-yc-015",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Champa và Nam Bộ",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Cư dân Champa sống chủ yếu bằng nghề trồng lúa nước. Vì ở ven biển nên đánh bắt cá là nghề quan trọng. Các nghề thủ công như làm gốm, dệt vải, đóng thuyền cũng phát triển. Buôn bán đường biển phát triển với các thương cảng như Đại Chiêm, Tân Châu.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cư dân Champa phát triển nhiều nghề: trồng lúa, đánh cá, thủ công và buôn bán đường biển"
+      },
+      {
+        "id": "b",
+        "text": "Champa có thương cảng Đại Chiêm",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Người Champa chỉ sống bằng nghề đánh cá",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Người Champa làm gốm đẹp",
+        "errorCode": "B1"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Đoạn văn kể nhiều nghề. Em chọn câu nhắc được nhiều nghề nhất nhé."
+  },
+  {
+    "id": "tl-yc-016",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Sau thất bại ở Chi Lăng – Xương Giang, Vương Thông ở thành Đông Quan phải xin hoà. Tháng 12 năm 1427, Lê Lợi đồng ý mở Hội thề Đông Quan, cho quân Minh rút về nước. Khởi nghĩa Lam Sơn hoàn toàn thắng lợi. Sau đó, Nguyễn Trãi thay Lê Lợi viết Bình Ngô đại cáo để báo cho cả nước biết.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vương Thông đóng quân ở thành Đông Quan",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Nguyễn Trãi là người viết Bình Ngô đại cáo",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Quân Minh thắng lớn và ở lại nước ta",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Cuối năm 1427, quân Minh phải rút về nước, khởi nghĩa Lam Sơn toàn thắng"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Em tìm câu nói về kết quả cuối cùng của cuộc khởi nghĩa nhé."
+  },
+  {
+    "id": "tl-yc-017",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Ý chính của đoạn văn là gì?",
+    "passage": "Thời Trần, nhà nước khuyến khích khai hoang, quý tộc được chiêu tập dân nghèo lập điền trang. Nhà nước cho đắp đê, đào kênh để phục vụ trồng lúa. Các xưởng thủ công của nhà nước làm tiền, vũ khí, thuyền chiến. Nhiều làng nghề ra đời. Các bến cảng như Vân Đồn trở nên sầm uất.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nhà Trần rất quan tâm phát triển kinh tế: khai hoang, đắp đê, mở mang nghề thủ công và buôn bán"
+      },
+      {
+        "id": "b",
+        "text": "Quý tộc nhà Trần lập điền trang",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Vân Đồn là thương cảng sầm uất",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Trần chỉ lo đánh giặc, không lo làm kinh tế",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Ý chính phải nói được cả nông nghiệp, thủ công và buôn bán."
+  },
+  {
+    "id": "tl-nn-001",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Vì sao nhà Trần cho đắp đê dọc các sông lớn và có quan chuyên trông coi đê điều?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Để làm đường cho quân đi đánh giặc",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Để chống lụt, bảo vệ ruộng lúa và mùa màng"
+      },
+      {
+        "id": "c",
+        "text": "Để xây kinh đô mới",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Để ngăn quân Champa",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Đê được đắp dọc bờ sông. Em nghĩ xem khi nước sông dâng cao thì đê giúp gì cho ruộng lúa nhé."
+  },
+  {
+    "id": "tl-nn-002",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Nhà Hồ",
+    "prompt": "Cuối năm 1406, nhà Minh lấy cớ gì để đem quân sang xâm lược nước ta?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nhà Hồ không chịu dùng tiền giấy",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Champa nhờ nhà Minh giúp đỡ",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Hồ Quý Ly cướp ngôi nhà Trần"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Hồ đem quân đánh sang đất Minh trước",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Nhà Minh lấy cớ có liên quan đến việc Hồ Quý Ly lên ngôi vua thay nhà Trần."
+  },
+  {
+    "id": "tl-nn-003",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Vì sao Lê Lai đóng giả làm Lê Lợi?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Để cứu Lê Lợi và nghĩa quân thoát khỏi vòng vây của giặc"
+      },
+      {
+        "id": "b",
+        "text": "Để được lên làm vua",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Để đi sứ sang nhà Minh",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Để xin hoà với quân Minh",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Lúc đó nghĩa quân đang bị quân Minh vây chặt. Lê Lai muốn giúp chủ tướng điều gì?"
+  },
+  {
+    "id": "tl-nn-004",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Vì sao thời Lê sơ cho dựng bia đá ở Văn Miếu ghi tên những người đỗ tiến sĩ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Để ghi lại chiến công đánh giặc Minh",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Để ghi luật lệ của nhà nước",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Để vinh danh người đỗ đạt và khuyến khích mọi người học tập"
+      },
+      {
+        "id": "d",
+        "text": "Để đánh dấu biên giới đất nước",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Được khắc tên lên bia đá là một vinh dự lớn. Điều đó giúp người khác muốn làm gì?"
+  },
+  {
+    "id": "tl-nn-005",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Champa và Nam Bộ",
+    "prompt": "Vì sao nghề đánh cá và buôn bán đường biển phát triển ở Champa?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì Champa không trồng được lúa",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Vì vua Champa cấm trồng trọt",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Vì Champa nằm ven biển, có nhiều cảng biển"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Em nhớ lại vị trí của Champa: vùng duyên hải Nam Trung Bộ, gần với biển."
+  },
+  {
+    "id": "tl-nn-006",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Kháng chiến chống Mông–Nguyên",
+    "prompt": "Vì sao nhiều quân sĩ nhà Trần thích (khắc) hai chữ \"Sát Thát\" lên cánh tay?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Để phân biệt quan và lính",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Để thể hiện quyết tâm giết giặc Mông–Nguyên"
+      },
+      {
+        "id": "c",
+        "text": "Để làm đẹp",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Để nhớ tên vị tướng chỉ huy",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "\"Sát\" nghĩa là giết, \"Thát\" là cách gọi giặc Thát Đát (Mông Cổ)."
+  },
+  {
+    "id": "tl-nn-007",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Nhà Hồ",
+    "prompt": "Chính sách hạn nô của Hồ Quý Ly nhằm mục đích gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tăng thêm nô tì cho quý tộc",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Xoá bỏ hết ruộng đất tư",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Hạn chế số nô tì của quý tộc, làm giảm thế lực quý tộc"
+      },
+      {
+        "id": "d",
+        "text": "Lấy người đi đắp đê",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "\"Hạn\" là giới hạn, \"nô\" là nô tì. Chính sách này giới hạn điều gì của quý tộc?"
+  },
+  {
+    "id": "tl-nn-008",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Nhà Hồ",
+    "prompt": "Nguyên nhân chính khiến cuộc kháng chiến chống quân Minh của nhà Hồ thất bại là gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Quân Minh ít hơn quân nhà Hồ",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Thành Đa Bang bị quân Minh chiếm",
+        "errorCode": "B2"
+      },
+      {
+        "id": "c",
+        "text": "Nhà Hồ không có thành lũy, vũ khí",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Hồ không huy động được sức mạnh của toàn dân"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Việc mất thành Đa Bang là diễn biến, không phải nguyên nhân. Em nghĩ xem nhân dân có theo nhà Hồ không nhé."
+  },
+  {
+    "id": "tl-nn-009",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Vì sao năm 1424, Lê Lợi nghe theo kế của Nguyễn Chích, chuyển nghĩa quân vào Nghệ An?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì Nghệ An đất rộng, người đông, địa thế hiểm, có thể xây căn cứ mới"
+      },
+      {
+        "id": "b",
+        "text": "Vì Lê Lợi muốn đầu hàng quân Minh",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Vì Lê Lợi quê ở Nghệ An",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Vì quân Minh đã rút hết về nước",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Lê Lợi quê ở Lam Sơn (Thanh Hoá). Nghĩa quân cần một vùng đất tốt hơn để lớn mạnh."
+  },
+  {
+    "id": "tl-nn-010",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Chiến thắng Chi Lăng – Xương Giang (1427) có ý nghĩa gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mở đầu cuộc khởi nghĩa Lam Sơn",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Giúp nhà Hồ trở lại ngôi vua",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Đánh tan viện binh Minh, buộc Vương Thông phải xin hoà"
+      },
+      {
+        "id": "d",
+        "text": "Làm nhà Trần sụp đổ",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Trận này diễn ra gần cuối cuộc khởi nghĩa. Sau trận này, quân Minh trong thành Đông Quan đã làm gì?"
+  },
+  {
+    "id": "tl-nn-011",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Bộ Quốc triều hình luật thời Lê sơ có điểm tiến bộ nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Có điều luật bảo vệ quyền lợi của phụ nữ"
+      },
+      {
+        "id": "b",
+        "text": "Cho quý tộc lập điền trang không giới hạn",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Bỏ hết mọi hình phạt",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Chỉ áp dụng cho quan lại",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Bộ luật này nổi tiếng vì quan tâm đến một nhóm người trong gia đình, xã hội thường bị thiệt thòi thời xưa."
+  },
+  {
+    "id": "tl-nn-012",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Câu nào nêu ĐẦY ĐỦ nhất nguyên nhân thắng lợi của khởi nghĩa Lam Sơn?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì Lê Lợi là người giỏi",
+        "errorCode": "B3"
+      },
+      {
+        "id": "b",
+        "text": "Vì thắng trận Chi Lăng – Xương Giang",
+        "errorCode": "B2"
+      },
+      {
+        "id": "c",
+        "text": "Nhân dân yêu nước, đoàn kết ủng hộ; Lê Lợi, Nguyễn Trãi lãnh đạo tài giỏi, có cách đánh đúng đắn"
+      },
+      {
+        "id": "d",
+        "text": "Vì quân Minh quá ít",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Một nguyên nhân thì chưa đủ. Em tìm câu nói cả về nhân dân và về người lãnh đạo nhé."
+  },
+  {
+    "id": "tl-nn-013",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Nhà Hồ",
+    "prompt": "Cải cách của Hồ Quý Ly có tác dụng tích cực nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Giúp nhà Hồ đánh thắng quân Minh",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Củng cố quyền lực nhà nước, hạn chế thế lực quý tộc, tăng tiềm lực đất nước"
+      },
+      {
+        "id": "c",
+        "text": "Làm cho nhà Trần mạnh lên",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Được tất cả nhân dân ủng hộ",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Nhà Hồ đã thua quân Minh, nên cải cách chưa giúp đánh thắng giặc. Em nghĩ xem cải cách làm nhà nước và quý tộc thay đổi thế nào."
+  },
+  {
+    "id": "tl-nn-014",
+    "type": "WRITE",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Vì sao nhà Trần đặt ra chế độ thái thượng hoàng? Em hãy trả lời bằng 2–3 câu.",
+    "keyPoints": [
+      "Vua nhường ngôi sớm cho con, vua cha (thái thượng hoàng) vẫn cùng trông coi việc nước",
+      "Giúp vua con có kinh nghiệm, tránh tranh giành ngôi vua",
+      "Giữ vững ngôi vua trong họ Trần, đất nước ổn định"
+    ],
+    "sampleAnswer": "Nhà Trần cho vua nhường ngôi sớm cho con, vua cha làm thái thượng hoàng và cùng con trông coi việc nước. Cách làm này giúp vua con có kinh nghiệm, tránh tranh giành ngôi vua và giữ vững quyền lực của họ Trần.",
+    "graderNote": "Chấp nhận nếu nêu được ít nhất ý: vua cha cùng trông coi việc nước và mục đích giữ vững ngôi vua/quyền lực họ Trần.",
+    "hint": "Em nghĩ xem: khi vua cha vẫn ở bên giúp đỡ, vua con và ngôi vua họ Trần sẽ được lợi gì?"
+  },
+  {
+    "id": "tl-nn-015",
+    "type": "WRITE",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Thắng lợi của khởi nghĩa Lam Sơn có ý nghĩa gì? Em hãy trả lời bằng 2–3 câu.",
+    "keyPoints": [
+      "Kết thúc 20 năm đô hộ của nhà Minh",
+      "Giành lại độc lập cho đất nước",
+      "Mở ra thời kì mới: nhà Lê sơ được thành lập"
+    ],
+    "sampleAnswer": "Thắng lợi của khởi nghĩa Lam Sơn đã kết thúc 20 năm đô hộ của nhà Minh và giành lại độc lập cho đất nước. Sau đó, Lê Lợi lên ngôi, mở ra thời Lê sơ.",
+    "hint": "Em nhớ lại: nhà Minh đô hộ nước ta từ năm 1407 đến năm 1427. Khởi nghĩa thắng lợi thì điều gì kết thúc và điều gì bắt đầu?"
+  },
+  {
+    "id": "tl-nn-016",
+    "type": "WRITE",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Vì sao giáo dục, khoa cử thời Lê sơ phát triển mạnh? Em hãy trả lời bằng 2–3 câu.",
+    "keyPoints": [
+      "Nhà nước coi trọng giáo dục, cần người tài làm quan",
+      "Khôi phục Quốc Tử Giám, mở nhiều trường, tổ chức thi cử đều đặn",
+      "Vinh danh người đỗ đạt (dựng bia tiến sĩ ở Văn Miếu)"
+    ],
+    "sampleAnswer": "Thời Lê sơ, nhà nước rất coi trọng giáo dục vì cần chọn người tài làm quan. Nhà nước khôi phục Quốc Tử Giám, mở thêm trường và tổ chức thi cử đều đặn. Người đỗ tiến sĩ còn được khắc tên vào bia đá ở Văn Miếu.",
+    "hint": "Em nghĩ xem nhà nước đã làm những gì cho việc học và người đỗ đạt được đối xử ra sao."
+  },
+  {
+    "id": "tl-nn-017",
+    "type": "WRITE",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Nhà Hồ",
+    "prompt": "Hồ Nguyên Trừng nói: \"Thần không sợ đánh, chỉ sợ lòng dân không theo\". Câu nói này giúp em hiểu gì về nguyên nhân thất bại của nhà Hồ? Viết 2–3 câu.",
+    "keyPoints": [
+      "Nhà Hồ không được nhân dân ủng hộ",
+      "Không huy động được sức mạnh toàn dân nên thất bại",
+      "Muốn thắng giặc phải có lòng dân (đoàn kết toàn dân)"
+    ],
+    "sampleAnswer": "Câu nói cho thấy nhà Hồ không được nhân dân ủng hộ. Vì không huy động được sức mạnh toàn dân nên nhà Hồ thất bại trước quân Minh. Muốn đánh thắng giặc, phải được lòng dân.",
+    "hint": "\"Lòng dân không theo\" nghĩa là nhân dân không ủng hộ. Điều đó ảnh hưởng thế nào đến việc đánh giặc?"
+  },
+  {
+    "id": "tl-sx-001",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "dungco",
+        "text": "Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn"
+      },
+      {
+        "id": "lenngoi",
+        "text": "Lê Lợi lên ngôi vua"
+      },
+      {
+        "id": "lungnhai",
+        "text": "Hội thề Lũng Nhai"
+      },
+      {
+        "id": "totdong",
+        "text": "Chiến thắng Tốt Động – Chúc Động"
+      }
+    ],
+    "correctOrder": [
+      "lungnhai",
+      "dungco",
+      "totdong",
+      "lenngoi"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Hội thề diễn ra năm 1416, trước khi dựng cờ khởi nghĩa (1418). Lên ngôi vua là việc sau cùng."
+  },
+  {
+    "id": "tl-sx-002",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Nhà Hồ",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "laphho",
+        "text": "Hồ Quý Ly lập ra nhà Hồ"
+      },
+      {
+        "id": "thatbai",
+        "text": "Cuộc kháng chiến của nhà Hồ thất bại"
+      },
+      {
+        "id": "doido",
+        "text": "Hồ Quý Ly ép vua Trần dời đô vào Thanh Hoá"
+      },
+      {
+        "id": "minhsang",
+        "text": "Quân Minh sang xâm lược"
+      }
+    ],
+    "correctOrder": [
+      "doido",
+      "laphho",
+      "minhsang",
+      "thatbai"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Các mốc: 1397, 1400, cuối năm 1406, năm 1407. Em xếp theo năm từ nhỏ đến lớn nhé."
+  },
+  {
+    "id": "tl-sx-003",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "khangchien1",
+        "text": "Kháng chiến chống Mông Cổ lần thứ nhất"
+      },
+      {
+        "id": "nhaho",
+        "text": "Hồ Quý Ly lập ra nhà Hồ"
+      },
+      {
+        "id": "laptran",
+        "text": "Nhà Trần được thành lập"
+      },
+      {
+        "id": "chauoly",
+        "text": "Vua Champa dâng châu Ô, châu Lý"
+      }
+    ],
+    "correctOrder": [
+      "laptran",
+      "khangchien1",
+      "chauoly",
+      "nhaho"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Các mốc: 1226, 1258, 1306, 1400. Nhà Trần phải có trước rồi mới có các sự kiện thời Trần."
+  },
+  {
+    "id": "tl-sx-004",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Kháng chiến chống Mông–Nguyên",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "vandon",
+        "text": "Trận Vân Đồn đánh thuyền lương"
+      },
+      {
+        "id": "dongbodau",
+        "text": "Trận Đông Bộ Đầu"
+      },
+      {
+        "id": "chuongduong",
+        "text": "Các trận Tây Kết, Hàm Tử, Chương Dương"
+      }
+    ],
+    "correctOrder": [
+      "dongbodau",
+      "chuongduong",
+      "vandon"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Trận Đông Bộ Đầu thuộc lần thứ nhất (1258), Chương Dương thuộc lần thứ hai (1285), Vân Đồn thuộc lần thứ ba (1288)."
+  },
+  {
+    "id": "tl-sx-005",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "thanhtong",
+        "text": "Lê Thánh Tông lên ngôi vua"
+      },
+      {
+        "id": "thangloi",
+        "text": "Khởi nghĩa Lam Sơn toàn thắng"
+      },
+      {
+        "id": "leloi",
+        "text": "Lê Lợi lên ngôi, lập ra nhà Lê sơ"
+      }
+    ],
+    "correctOrder": [
+      "thangloi",
+      "leloi",
+      "thanhtong"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Phải thắng giặc rồi Lê Lợi mới lên ngôi (1428). Lê Thánh Tông lên ngôi muộn hơn nhiều (1460)."
+  },
+  {
+    "id": "tl-sx-006",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "tanbinh",
+        "text": "Giải phóng Tân Bình, Thuận Hoá"
+      },
+      {
+        "id": "chilang",
+        "text": "Chiến thắng Chi Lăng – Xương Giang"
+      },
+      {
+        "id": "nghean",
+        "text": "Nghĩa quân chuyển vào Nghệ An"
+      },
+      {
+        "id": "totdong",
+        "text": "Chiến thắng Tốt Động – Chúc Động"
+      }
+    ],
+    "correctOrder": [
+      "nghean",
+      "tanbinh",
+      "totdong",
+      "chilang"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Các mốc: 1424, 1425, 1426, 1427. Nghĩa quân đi từ phía nam rồi tiến dần ra Bắc."
+  },
+  {
+    "id": "tl-sx-007",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "binhngo",
+        "text": "Nguyễn Trãi viết Bình Ngô đại cáo"
+      },
+      {
+        "id": "chilang",
+        "text": "Liễu Thăng bị giết trong trận ở Chi Lăng"
+      },
+      {
+        "id": "dongquan",
+        "text": "Hội thề Đông Quan"
+      }
+    ],
+    "correctOrder": [
+      "chilang",
+      "dongquan",
+      "binhngo"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Viện binh thua thì Vương Thông mới xin hoà. Bài cáo được viết khi đã thắng hoàn toàn."
+  },
+  {
+    "id": "tl-sx-008",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Champa và Nam Bộ",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "vijaya",
+        "text": "Lê Thánh Tông đánh Champa, sáp nhập vùng Vi-giay-a"
+      },
+      {
+        "id": "phunam",
+        "text": "Vương quốc Phù Nam sụp đổ"
+      },
+      {
+        "id": "chauoly",
+        "text": "Chế Mân dâng châu Ô, châu Lý cho Đại Việt"
+      }
+    ],
+    "correctOrder": [
+      "phunam",
+      "chauoly",
+      "vijaya"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Phù Nam sụp đổ từ đầu thế kỉ VII. Chế Mân dâng đất năm 1306, còn Lê Thánh Tông đánh Champa năm 1471."
+  },
+  {
+    "id": "tl-sx-009",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "minhdoho",
+        "text": "Nhà Minh bắt đầu đô hộ nước ta"
+      },
+      {
+        "id": "dongquan",
+        "text": "Hội thề Đông Quan"
+      },
+      {
+        "id": "nhaho",
+        "text": "Nhà Hồ được thành lập"
+      },
+      {
+        "id": "lungnhai",
+        "text": "Hội thề Lũng Nhai"
+      }
+    ],
+    "correctOrder": [
+      "nhaho",
+      "minhdoho",
+      "lungnhai",
+      "dongquan"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Các mốc: 1400, 1407, 1416, 1427. Có bị đô hộ rồi mới có khởi nghĩa chống giặc."
+  },
+  {
+    "id": "tl-sx-010",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Kháng chiến chống Mông–Nguyên",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "rutchay",
+        "text": "Quân Mông Cổ rút chạy về nước"
+      },
+      {
+        "id": "chiem",
+        "text": "Quân Mông Cổ chiếm Thăng Long nhưng bị thiếu lương thực"
+      },
+      {
+        "id": "phancong",
+        "text": "Quân Trần phản công ở Đông Bộ Đầu"
+      }
+    ],
+    "correctOrder": [
+      "chiem",
+      "phancong",
+      "rutchay"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Đây là ba bước của cuộc kháng chiến năm 1258. Giặc khó khăn trước, ta phản công sau, cuối cùng giặc thua chạy."
+  },
+  {
+    "id": "tl-sx-011",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "luongthevinh",
+        "text": "Lương Thế Vinh đỗ Trạng nguyên"
+      },
+      {
+        "id": "biatiensi",
+        "text": "Dựng bia tiến sĩ ở Văn Miếu"
+      },
+      {
+        "id": "leloi",
+        "text": "Lê Lợi lên ngôi vua"
+      },
+      {
+        "id": "champa",
+        "text": "Lê Thánh Tông đánh Champa"
+      }
+    ],
+    "correctOrder": [
+      "leloi",
+      "luongthevinh",
+      "champa",
+      "biatiensi"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Các mốc: 1428, 1463, 1471, 1484. Em xếp theo năm từ nhỏ đến lớn nhé."
+  },
+  {
+    "id": "tl-sx-012",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "ho",
+        "text": "Nhà Hồ thành lập"
+      },
+      {
+        "id": "leso",
+        "text": "Nhà Lê sơ thành lập"
+      },
+      {
+        "id": "tran",
+        "text": "Nhà Trần thành lập"
+      },
+      {
+        "id": "lamson",
+        "text": "Khởi nghĩa Lam Sơn bùng nổ"
+      }
+    ],
+    "correctOrder": [
+      "tran",
+      "ho",
+      "lamson",
+      "leso"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Các mốc: 1226, 1400, 1418, 1428. Nhà Lê sơ ra đời sau khi khởi nghĩa Lam Sơn thắng lợi."
+  },
+  {
+    "id": "tl-sx-013",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Nhà Hồ",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "dabang",
+        "text": "Quân Minh chiếm thành Đa Bang"
+      },
+      {
+        "id": "bibat",
+        "text": "Cha con Hồ Quý Ly bị giặc bắt"
+      },
+      {
+        "id": "xamluoc",
+        "text": "Quân Minh kéo sang xâm lược Đại Ngu"
+      },
+      {
+        "id": "rutve",
+        "text": "Nhà Hồ rút về Thanh Hoá cố thủ"
+      }
+    ],
+    "correctOrder": [
+      "xamluoc",
+      "dabang",
+      "rutve",
+      "bibat"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Giặc vào nước ta, đánh chiếm thành Đa Bang, nhà Hồ lùi dần vào phía nam, cuối cùng bị bắt (tháng 6 năm 1407)."
+  },
+  {
+    "id": "tl-sx-014",
+    "type": "MCQ",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Sự kiện nào diễn ra TRƯỚC trong khởi nghĩa Lam Sơn?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hội thề Đông Quan",
+        "errorCode": "B4"
+      },
+      {
+        "id": "b",
+        "text": "Hội thề Lũng Nhai"
+      },
+      {
+        "id": "c",
+        "text": "Lê Lợi lên ngôi vua",
+        "errorCode": "B4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Một hội thề diễn ra khi chuẩn bị khởi nghĩa (1416), hội thề kia khi khởi nghĩa sắp kết thúc (1427)."
+  },
+  {
+    "id": "tl-sx-015",
+    "type": "MCQ",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Nhà Trần tồn tại trong khoảng thời gian nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Từ năm 1009 đến năm 1225",
+        "errorCode": "A2"
+      },
+      {
+        "id": "b",
+        "text": "Từ năm 1400 đến năm 1407",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Từ năm 1226 đến năm 1400"
+      },
+      {
+        "id": "d",
+        "text": "Từ năm 1428 đến năm 1527",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Nhà Trần bắt đầu khi Trần Cảnh lên ngôi (1226) và kết thúc khi Hồ Quý Ly lập nhà Hồ."
+  },
+  {
+    "id": "tl-sx-016",
+    "type": "MCQ",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Champa và Nam Bộ",
+    "prompt": "Sự kiện nào diễn ra SAU khi Chế Mân dâng châu Ô, châu Lý cho Đại Việt (1306)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nhà Trần được thành lập",
+        "errorCode": "B4"
+      },
+      {
+        "id": "b",
+        "text": "Kháng chiến chống Mông Cổ lần thứ nhất",
+        "errorCode": "B4"
+      },
+      {
+        "id": "c",
+        "text": "Lê Thánh Tông đánh Champa, sáp nhập vùng Vi-giay-a"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Năm 1306 thuộc giữa thời Trần. Em tìm sự kiện xảy ra ở thời Lê sơ nhé."
+  },
+  {
+    "id": "tl-sx-017",
+    "type": "MCQ",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Nước ta bị nhà Minh đô hộ từ năm 1407 đến năm 1427. Thời gian đó là khoảng bao lâu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Khoảng 10 năm",
+        "errorCode": "A2"
+      },
+      {
+        "id": "b",
+        "text": "Khoảng 20 năm"
+      },
+      {
+        "id": "c",
+        "text": "Khoảng 50 năm",
+        "errorCode": "A2"
+      },
+      {
+        "id": "d",
+        "text": "Khoảng 100 năm",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Em lấy 1427 trừ 1407 nhé."
+  },
+  {
+    "id": "tl-dd-001",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Câu hỏi: \"Ai lãnh đạo khởi nghĩa Lam Sơn?\" Câu trả lời nào là một câu hoàn chỉnh?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lê Lợi.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "b",
+        "text": "Lãnh đạo khởi nghĩa Lam Sơn.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "c",
+        "text": "Người lãnh đạo khởi nghĩa Lam Sơn là Lê Lợi."
+      },
+      {
+        "id": "d",
+        "text": "Khởi nghĩa Lam Sơn rất lớn.",
+        "errorCode": "C3"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Câu hoàn chỉnh cần có đủ: ai, làm gì. Em chọn câu nói rõ cả người và việc nhé."
+  },
+  {
+    "id": "tl-dd-002",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Câu hỏi: \"Ai sáng lập thiền phái Trúc Lâm?\" Câu trả lời nào là một câu hoàn chỉnh?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vua Trần Nhân Tông là người sáng lập thiền phái Trúc Lâm Yên Tử."
+      },
+      {
+        "id": "b",
+        "text": "Trần Nhân Tông.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "c",
+        "text": "Núi Yên Tử.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "d",
+        "text": "Đạo Phật thời Trần phát triển.",
+        "errorCode": "C3"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Một câu hoàn chỉnh trả lời đúng câu hỏi \"ai\" và nói rõ người đó đã làm gì."
+  },
+  {
+    "id": "tl-dd-003",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Nhà Hồ",
+    "prompt": "Câu hỏi: \"Hồ Quý Ly đặt tên nước là gì?\" Câu trả lời nào đúng và hoàn chỉnh?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Đại Ngu.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "b",
+        "text": "Hồ Quý Ly dời đô vào Thanh Hoá.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "c",
+        "text": "Năm 1400, Hồ Quý Ly lập nhà Hồ và đặt tên nước là Đại Ngu."
+      },
+      {
+        "id": "d",
+        "text": "Hồ Quý Ly đặt tên nước là Đại Việt.",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Em cần câu vừa đúng tên nước thời Hồ, vừa là một câu đầy đủ."
+  },
+  {
+    "id": "tl-dd-004",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Câu hỏi: \"Vì sao nông nghiệp thời Lê sơ phục hồi nhanh?\" Câu trả lời nào đúng trọng tâm nhất?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì thời Lê sơ có gốm Chu Đậu nổi tiếng.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "b",
+        "text": "Vì nông nghiệp.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "c",
+        "text": "Vì Lê Thánh Tông lập Hội Tao đàn.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "d",
+        "text": "Vì nhà nước chia ruộng theo phép quân điền, đặt quan Khuyến nông sứ, Hà đê sứ và khuyến khích khai hoang."
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Câu hỏi về nông nghiệp, nên câu trả lời phải nói về ruộng đất, đê điều, khai hoang."
+  },
+  {
+    "id": "tl-dd-005",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Champa và Nam Bộ",
+    "prompt": "Câu hỏi: \"Cư dân Champa làm những nghề gì?\" Câu trả lời nào đúng trọng tâm và đủ ý?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Champa có tháp Bánh Ít.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "b",
+        "text": "Cư dân Champa trồng lúa nước, đánh cá, làm thủ công và buôn bán đường biển."
+      },
+      {
+        "id": "c",
+        "text": "Đánh cá.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "d",
+        "text": "Người Champa theo Hin-đu giáo.",
+        "errorCode": "C3"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Câu hỏi hỏi về nghề nghiệp, không hỏi về đền tháp hay tôn giáo. Em chọn câu nêu được nhiều nghề nhé."
+  },
+  {
+    "id": "tl-dd-006",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Kháng chiến chống Mông–Nguyên",
+    "prompt": "Câu hỏi: \"Trận Vân Đồn có tác dụng gì?\" Câu trả lời nào đúng trọng tâm nhất?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trận Vân Đồn diễn ra trên biển.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "b",
+        "text": "Thuyền lương.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "c",
+        "text": "Trần Khánh Dư là tướng nhà Trần.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "d",
+        "text": "Trận Vân Đồn đánh tan đoàn thuyền lương nên quân Nguyên thiếu lương thực, rơi vào thế khó khăn."
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "\"Tác dụng\" là trận đánh đã làm cho quân giặc gặp chuyện gì."
+  },
+  {
+    "id": "tl-dd-007",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Đọc đoạn văn rồi chọn câu trả lời đủ ý và đúng trọng tâm cho câu hỏi: \"Bình Ngô đại cáo nói lên điều gì?\"",
+    "passage": "Sau khi đánh thắng quân Minh, Nguyễn Trãi thay lời Lê Lợi viết Bình Ngô đại cáo. Bài cáo tuyên bố cuộc kháng chiến chống quân Minh đã hoàn toàn thắng lợi. Bài cáo cũng khẳng định Đại Việt là một nước độc lập, có nền văn hiến từ lâu đời.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bình Ngô đại cáo do Nguyễn Trãi viết.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "b",
+        "text": "Đại Việt. Độc lập.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "c",
+        "text": "Bài cáo tuyên bố ta đã thắng quân Minh và khẳng định Đại Việt là một nước độc lập."
+      },
+      {
+        "id": "d",
+        "text": "Bài cáo kể chuyện Lê Lợi lên ngôi vua.",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Câu hỏi hỏi \"nói lên điều gì\", tức là nội dung của bài cáo, không hỏi ai viết."
+  },
+  {
+    "id": "tl-dd-008",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Nhà Hồ",
+    "prompt": "Câu hỏi: \"Em nhận xét thế nào về cải cách của Hồ Quý Ly?\" Câu trả lời nào đủ ý nhất?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cải cách có nhiều điểm tích cực như hạn chế thế lực quý tộc, làm đất nước mạnh hơn, nhưng nhiều chính sách chưa triệt để."
+      },
+      {
+        "id": "b",
+        "text": "Cải cách rất tốt.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "c",
+        "text": "Hồ Quý Ly phát hành tiền giấy.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "d",
+        "text": "Cải cách không có điểm nào tốt cả.",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Một lời nhận xét đủ ý nên nói cả mặt tốt và mặt còn hạn chế."
+  },
+  {
+    "id": "tl-dd-009",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Em hãy viết 2–3 câu kể về sự thành lập nhà Trần.",
+    "keyPoints": [
+      "Năm 1226, Lý Chiêu Hoàng nhường ngôi cho Trần Cảnh",
+      "Trần Thủ Độ là người sắp đặt",
+      "Nhà Trần thay thế nhà Lý"
+    ],
+    "sampleAnswer": "Cuối thời Lý, nhà Lý suy yếu và họ Trần nắm quyền. Đầu năm 1226, dưới sự sắp đặt của Trần Thủ Độ, Lý Chiêu Hoàng nhường ngôi cho chồng là Trần Cảnh. Nhà Trần được thành lập.",
+    "hint": "Em nhớ: năm nào, ai nhường ngôi cho ai, và ai sắp đặt việc đó?"
+  },
+  {
+    "id": "tl-dd-010",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Em hãy viết 2–3 câu giới thiệu về Lương Thế Vinh.",
+    "keyPoints": [
+      "Nhà toán học nổi tiếng thời Lê sơ, đỗ Trạng nguyên",
+      "Tác giả sách Đại thành toán pháp",
+      "Được dân gian gọi là \"Trạng Lường\""
+    ],
+    "sampleAnswer": "Lương Thế Vinh là nhà toán học nổi tiếng thời Lê sơ, đỗ Trạng nguyên năm 1463. Ông viết sách Đại thành toán pháp và được dân gian gọi là \"Trạng Lường\".",
+    "graderNote": "Không bắt buộc nêu năm 1463.",
+    "hint": "Em có thể viết: ông là ai, đỗ gì, viết sách gì, dân gian gọi ông là gì."
+  },
+  {
+    "id": "tl-dd-011",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Em hãy viết 2–3 câu giới thiệu về vua Trần Nhân Tông.",
+    "keyPoints": [
+      "Vị vua thời Trần cùng quân dân đánh thắng quân Nguyên",
+      "Sau khi nhường ngôi, lên núi Yên Tử tu hành",
+      "Sáng lập thiền phái Trúc Lâm Yên Tử"
+    ],
+    "sampleAnswer": "Trần Nhân Tông là vị vua thời Trần đã cùng quân dân đánh thắng quân Nguyên. Sau khi nhường ngôi, ông lên núi Yên Tử tu hành và sáng lập thiền phái Trúc Lâm Yên Tử.",
+    "hint": "Em nghĩ về hai việc lớn: đánh giặc khi làm vua và việc ông làm sau khi nhường ngôi."
+  },
+  {
+    "id": "tl-dd-012",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Nhà Hồ",
+    "prompt": "Em hãy viết 2–3 câu kể một số cải cách của Hồ Quý Ly.",
+    "keyPoints": [
+      "Kinh tế, xã hội: hạn điền, hạn nô, phát hành tiền giấy, thống nhất đo lường",
+      "Quân sự: tăng cường quân đội, xây thành, chế tạo súng thần cơ",
+      "Văn hoá, giáo dục: cải cách thi cử, khuyến khích dùng chữ Nôm"
+    ],
+    "sampleAnswer": "Hồ Quý Ly ban hành chính sách hạn điền, hạn nô và phát hành tiền giấy Thông bảo hội sao. Ông còn tăng cường quân đội, chế tạo súng thần cơ và khuyến khích dùng chữ Nôm.",
+    "graderNote": "Chấp nhận nếu nêu đúng ít nhất 2–3 chính sách cụ thể.",
+    "hint": "Em có thể chọn kể cải cách ở hai hoặc ba mặt: kinh tế, quân sự, văn hoá."
+  },
+  {
+    "id": "tl-dd-013",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Em hãy viết 2–3 câu kể về chiến thắng Chi Lăng – Xương Giang.",
+    "keyPoints": [
+      "Năm 1427, Liễu Thăng dẫn viện binh Minh sang",
+      "Nghĩa quân phục kích ở Chi Lăng, Liễu Thăng bị giết, giặc bị đánh tiếp ở Xương Giang",
+      "Viện binh bị tiêu diệt, Vương Thông phải xin hoà"
+    ],
+    "sampleAnswer": "Năm 1427, Liễu Thăng dẫn viện binh Minh sang cứu Vương Thông. Nghĩa quân Lam Sơn phục kích ở Chi Lăng, giết Liễu Thăng, rồi tiếp tục đánh tan giặc ở Xương Giang. Vương Thông hoảng sợ phải xin hoà.",
+    "hint": "Em kể theo thứ tự: giặc kéo sang, ta đánh thế nào, kết quả ra sao."
+  },
+  {
+    "id": "tl-dd-014",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Em hãy viết 2–3 câu giới thiệu về Nguyễn Trãi.",
+    "keyPoints": [
+      "Giúp Lê Lợi lãnh đạo khởi nghĩa Lam Sơn",
+      "Tác giả Bình Ngô đại cáo, Quốc âm thi tập, Dư địa chí",
+      "Anh hùng dân tộc, danh nhân văn hoá, đề cao nhân nghĩa, thương dân"
+    ],
+    "sampleAnswer": "Nguyễn Trãi là người đã giúp Lê Lợi lãnh đạo khởi nghĩa Lam Sơn. Ông viết nhiều tác phẩm nổi tiếng như Bình Ngô đại cáo, Quốc âm thi tập, Dư địa chí. Ông là anh hùng dân tộc và danh nhân văn hoá, luôn yêu nước, thương dân.",
+    "hint": "Em có thể viết về: vai trò của ông trong khởi nghĩa Lam Sơn và các tác phẩm của ông."
+  },
+  {
+    "id": "tl-dd-015",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Champa và Nam Bộ",
+    "prompt": "Em hãy viết 2–3 câu về vùng đất Nam Bộ từ thế kỉ X đến đầu thế kỉ XVI.",
+    "keyPoints": [
+      "Sau khi Phù Nam sụp đổ, Nam Bộ trên danh nghĩa thuộc Chân Lạp",
+      "Chân Lạp hầu như không quản lí được vùng đất này",
+      "Cư dân vẫn giữ văn hoá Phù Nam, ảnh hưởng của văn minh Ăng-co không đậm nét"
+    ],
+    "sampleAnswer": "Sau khi Phù Nam sụp đổ, vùng đất Nam Bộ trên danh nghĩa thuộc Chân Lạp. Nhưng Chân Lạp hầu như không quản lí được vùng đất này. Cư dân ở đây vẫn giữ truyền thống văn hoá thời Phù Nam.",
+    "hint": "Em nhớ: Nam Bộ trên danh nghĩa thuộc nước nào, nước đó có quản lí được không, văn hoá ở đây ra sao?"
+  },
+  {
+    "id": "tl-dd-016",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Em hãy viết 2–3 câu giới thiệu về vua Lê Thánh Tông.",
+    "keyPoints": [
+      "Vua thời Lê sơ (1460–1497), xây dựng bộ máy nhà nước chặt chẽ, chia 13 đạo thừa tuyên",
+      "Cho ban hành Quốc triều hình luật, quan tâm giáo dục khoa cử",
+      "Là nhà thơ, lập Hội Tao đàn"
+    ],
+    "sampleAnswer": "Lê Thánh Tông là vị vua tài giỏi thời Lê sơ, làm vua từ năm 1460 đến năm 1497. Ông chia cả nước thành 13 đạo thừa tuyên và cho ban hành Quốc triều hình luật. Ông còn là nhà thơ, lập ra Hội Tao đàn.",
+    "graderNote": "Không bắt buộc nêu năm trị vì.",
+    "hint": "Em có thể viết về việc ông làm trong cai trị đất nước và trong văn học."
+  },
+  {
+    "id": "tl-ln-001",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Cô hỏi: \"Ai đã đóng giả Lê Lợi để cứu chủ tướng?\" Em trả lời bằng lời nói thế nào là tốt nhất?",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"Dạ, đó là Nguyễn Trãi ạ.\"",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "\"Dạ, Lê Lợi là người lãnh đạo khởi nghĩa ạ.\"",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "\"Dạ, người đóng giả Lê Lợi để cứu chủ tướng là Lê Lai ạ.\""
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Em trả lời đúng tên người được hỏi và nói thành câu trọn vẹn nhé."
+  },
+  {
+    "id": "tl-ln-002",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Cô hỏi: \"Ai viết Bình Ngô đại cáo?\" Em trả lời bằng lời nói thế nào là tốt nhất?",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"Dạ, Bình Ngô đại cáo do Nguyễn Trãi viết ạ.\""
+      },
+      {
+        "id": "b",
+        "text": "\"Dạ, do Lê Thánh Tông viết ạ.\"",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "\"Dạ, bài cáo được viết sau khi thắng quân Minh ạ.\"",
+        "errorCode": "B1"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Câu hỏi \"ai\" thì em cần nói đúng tên người viết."
+  },
+  {
+    "id": "tl-ln-003",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Nhà Hồ",
+    "prompt": "Cô hỏi: \"Tiền giấy thời nhà Hồ có tên là gì?\" Câu nói nào trả lời đúng vào câu hỏi?",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"Dạ, Hồ Quý Ly làm nhiều cải cách ạ.\"",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "\"Dạ, tiền giấy thời nhà Hồ có tên là Thông bảo hội sao ạ.\""
+      },
+      {
+        "id": "c",
+        "text": "\"Dạ, tiền giấy do nhà Trần phát hành ạ.\"",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Cô hỏi tên của tiền giấy, em nói đúng cái tên đó nhé."
+  },
+  {
+    "id": "tl-ln-004",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Champa và Nam Bộ",
+    "prompt": "Cô hỏi: \"Vì sao năm 1306 Đại Việt có thêm châu Ô, châu Lý?\" Câu nói nào đúng trọng tâm nhất?",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"Dạ, vì nhà Trần đánh chiếm Champa ạ.\"",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "\"Dạ, sau này hai châu được đổi tên là châu Thuận, châu Hoá ạ.\"",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "\"Dạ, vì vua Champa là Chế Mân dâng hai châu này làm sính lễ khi cưới công chúa Huyền Trân ạ.\""
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Câu hỏi \"vì sao\" nên em nói lí do Đại Việt có thêm đất, không kể chuyện xảy ra sau đó."
+  },
+  {
+    "id": "tl-ln-005",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 3,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Cô hỏi: \"Vì sao Lê Thánh Tông được coi là vị vua tài giỏi?\" Câu nói nào đúng trọng tâm và đủ ý nhất?",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"Dạ, vì ông làm vua lâu năm ạ.\"",
+        "errorCode": "B3"
+      },
+      {
+        "id": "b",
+        "text": "\"Dạ, vì ông lãnh đạo khởi nghĩa Lam Sơn ạ.\"",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "\"Dạ, vì ông xây dựng bộ máy nhà nước chặt chẽ, ban hành bộ luật Hồng Đức và phát triển giáo dục, văn học ạ.\""
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Người lãnh đạo khởi nghĩa Lam Sơn là Lê Lợi. Em chọn câu kể được những việc lớn Lê Thánh Tông đã làm."
+  },
+  {
+    "id": "tl-ln-006",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 3,
+    "topic": "Kháng chiến chống Mông–Nguyên",
+    "prompt": "Cô hỏi: \"Vì sao năm 1258 quân Trần thắng được quân Mông Cổ ở Đông Bộ Đầu?\" Câu nói nào trả lời đúng vào câu hỏi?",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"Dạ, vì giặc vào Thăng Long trống không, bị thiếu lương thực, quân ta nhân lúc đó phản công ạ.\""
+      },
+      {
+        "id": "b",
+        "text": "\"Dạ, trận đó diễn ra ở Đông Bộ Đầu ạ.\"",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "\"Dạ, vì giặc thua phải rút về nước ạ.\"",
+        "errorCode": "B2"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Giặc rút về nước là kết quả, không phải lí do. Em nghĩ xem lúc đó quân giặc gặp khó khăn gì."
+  },
+  {
+    "id": "tl-ln-007",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Em hãy nói 2–3 câu kể về chuyện Lê Lai cứu chúa.",
+    "keyPoints": [
+      "Quân Minh vây chặt nghĩa quân",
+      "Lê Lai đóng giả Lê Lợi, dẫn quân đánh để nhử giặc, bị giết",
+      "Lê Lợi và nghĩa quân thoát khỏi vòng vây"
+    ],
+    "sampleAnswer": "Có lần quân Minh vây chặt nghĩa quân Lam Sơn. Lê Lai đóng giả làm Lê Lợi, dẫn quân xông ra đánh và bị giặc giết. Nhờ vậy Lê Lợi và nghĩa quân thoát khỏi vòng vây.",
+    "hint": "Em kể theo ba bước: nghĩa quân gặp nguy, Lê Lai làm gì, kết quả ra sao."
+  },
+  {
+    "id": "tl-ln-008",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Em hãy nói 2–3 câu về Văn Miếu – Quốc Tử Giám thời Lê sơ.",
+    "keyPoints": [
+      "Quốc Tử Giám được khôi phục, là nơi dạy học",
+      "Nhà nước tổ chức thi cử để chọn người tài",
+      "Dựng bia đá ở Văn Miếu ghi tên người đỗ tiến sĩ"
+    ],
+    "sampleAnswer": "Thời Lê sơ, Quốc Tử Giám được khôi phục để dạy học. Từ năm 1484, nhà nước cho dựng bia đá ở Văn Miếu để ghi tên những người đỗ tiến sĩ.",
+    "graderNote": "Không bắt buộc nêu năm 1484.",
+    "hint": "Em có thể nói: nơi đó dùng để làm gì và có những tấm bia ghi tên ai."
+  },
+  {
+    "id": "tl-ln-009",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Em hãy nói 2–3 câu giới thiệu về thầy thuốc Tuệ Tĩnh.",
+    "keyPoints": [
+      "Thầy thuốc nổi tiếng thời Trần",
+      "Nghiên cứu, dùng cây thuốc nam để chữa bệnh"
+    ],
+    "sampleAnswer": "Tuệ Tĩnh là thầy thuốc nổi tiếng thời Trần. Ông nghiên cứu cây thuốc nam và dùng thuốc nam để chữa bệnh cho người dân.",
+    "hint": "Em nói: ông sống ở thời nào và ông nổi tiếng nhờ việc gì."
+  },
+  {
+    "id": "tl-ln-010",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Kháng chiến chống Mông–Nguyên",
+    "prompt": "Em hãy nói 2–3 câu kể về trận Vân Đồn trong kháng chiến lần thứ ba.",
+    "keyPoints": [
+      "Trần Khánh Dư chỉ huy, đầu năm 1288",
+      "Đánh tan đoàn thuyền chở lương của quân Nguyên ở Vân Đồn",
+      "Quân Nguyên thiếu lương, rơi vào thế khó khăn"
+    ],
+    "sampleAnswer": "Đầu năm 1288, tướng Trần Khánh Dư chỉ huy quân mai phục ở Vân Đồn. Quân ta đánh tan đoàn thuyền chở lương của quân Nguyên. Quân Nguyên bị thiếu lương thực, rơi vào thế khó khăn.",
+    "hint": "Em kể: ai chỉ huy, đánh vào cái gì của giặc, và giặc gặp khó khăn gì sau đó."
+  },
+  {
+    "id": "tl-ln-011",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Nhà Hồ",
+    "prompt": "Em hãy nói 2–3 câu về sự thành lập nhà Hồ.",
+    "keyPoints": [
+      "Cuối thời Trần, nhà Trần suy yếu, Hồ Quý Ly nắm quyền",
+      "Năm 1397 ép vua Trần dời đô vào Thanh Hoá (Tây Đô)",
+      "Năm 1400 lập ra nhà Hồ, đặt tên nước là Đại Ngu"
+    ],
+    "sampleAnswer": "Cuối thế kỉ XIV, nhà Trần suy yếu, Hồ Quý Ly dần nắm hết quyền hành. Năm 1400, ông buộc vua Trần nhường ngôi, lập ra nhà Hồ và đặt tên nước là Đại Ngu.",
+    "hint": "Em nhớ: ai lập ra nhà Hồ, vào năm nào và đặt tên nước là gì?"
+  },
+  {
+    "id": "tl-ln-012",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Champa và Nam Bộ",
+    "prompt": "Em hãy nói 2–3 câu về đời sống kinh tế của cư dân Champa.",
+    "keyPoints": [
+      "Trồng lúa nước là chủ yếu",
+      "Đánh bắt cá, làm gốm, dệt vải, đóng thuyền",
+      "Buôn bán đường biển qua các thương cảng"
+    ],
+    "sampleAnswer": "Cư dân Champa sống chủ yếu bằng nghề trồng lúa nước. Họ còn đánh bắt cá, làm gốm, dệt vải, đóng thuyền. Buôn bán đường biển cũng rất phát triển.",
+    "hint": "Em nghĩ đến nghề trên ruộng, nghề trên biển và việc buôn bán."
+  },
+  {
+    "id": "tl-ln-013",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Khởi nghĩa Lam Sơn",
+    "prompt": "Em hãy nói 2–3 câu kể về Hội thề Đông Quan.",
+    "keyPoints": [
+      "Sau thất bại ở Chi Lăng – Xương Giang, Vương Thông phải xin hoà",
+      "Tháng 12 năm 1427, Lê Lợi mở Hội thề Đông Quan",
+      "Quân Minh rút về nước, khởi nghĩa Lam Sơn toàn thắng"
+    ],
+    "sampleAnswer": "Sau khi viện binh bị đánh tan ở Chi Lăng – Xương Giang, Vương Thông phải xin hoà. Cuối năm 1427, Lê Lợi mở Hội thề Đông Quan, cho quân Minh rút về nước. Khởi nghĩa Lam Sơn toàn thắng.",
+    "hint": "Em kể: vì sao quân Minh xin hoà, hội thề diễn ra khi nào và kết quả ra sao."
+  },
+  {
+    "id": "tl-ln-014",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 3,
+    "topic": "Nhà Trần xây dựng đất nước",
+    "prompt": "Theo em, vì sao vua Trần Nhân Tông được nhân dân kính trọng? Hãy nói 2–3 câu.",
+    "keyPoints": [
+      "Lãnh đạo quân dân đánh thắng quân Nguyên",
+      "Sáng lập thiền phái Trúc Lâm Yên Tử, góp phần phát triển Phật giáo"
+    ],
+    "sampleAnswer": "Vua Trần Nhân Tông đã cùng quân dân đánh thắng quân Nguyên xâm lược. Sau khi nhường ngôi, ông lên núi Yên Tử tu hành và sáng lập thiền phái Trúc Lâm. Vì vậy, ông được nhân dân kính trọng.",
+    "graderNote": "Chấp nhận các ý đúng khác như ông được gọi là Phật hoàng.",
+    "hint": "Em nghĩ về hai đóng góp lớn của ông: trong việc đánh giặc và trong đời sống tinh thần."
+  },
+  {
+    "id": "tl-ln-015",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 3,
+    "topic": "Đại Việt thời Lê sơ",
+    "prompt": "Em hãy nói 2–3 câu về một danh nhân thời Lê sơ mà em thích (Nguyễn Trãi, Lê Thánh Tông, Ngô Sĩ Liên hoặc Lương Thế Vinh).",
+    "keyPoints": [
+      "Nêu đúng tên danh nhân và người đó là ai",
+      "Nêu đúng ít nhất một đóng góp hoặc tác phẩm tiêu biểu",
+      "Nói vì sao em thích"
+    ],
+    "sampleAnswer": "Em thích Ngô Sĩ Liên. Ông là nhà sử học nổi tiếng thời Lê sơ, đã biên soạn bộ Đại Việt sử kí toàn thư. Nhờ bộ sử này, chúng ta biết nhiều hơn về lịch sử dân tộc.",
+    "graderNote": "Chấp nhận bất kì danh nhân nào trong bốn người nếu nêu đúng đóng góp: Nguyễn Trãi (Bình Ngô đại cáo, Quốc âm thi tập, Dư địa chí), Lê Thánh Tông (luật Hồng Đức, Hội Tao đàn), Ngô Sĩ Liên (Đại Việt sử kí toàn thư), Lương Thế Vinh (Đại thành toán pháp).",
+    "hint": "Em chọn một người, nói người đó là ai, đã làm được gì và vì sao em thích."
+  },
+  {
+    "id": "tl-ln-016",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 3,
+    "topic": "Nhà Hồ",
+    "prompt": "Hãy nói 2–3 câu so sánh: vì sao nhà Trần đánh thắng quân Mông–Nguyên còn nhà Hồ lại thua quân Minh?",
+    "keyPoints": [
+      "Nhà Trần đoàn kết, huy động được sức mạnh toàn dân",
+      "Nhà Hồ không được lòng dân, không huy động được sức mạnh toàn dân",
+      "Lòng dân là điều quan trọng nhất để thắng giặc"
+    ],
+    "sampleAnswer": "Nhà Trần đoàn kết được toàn dân nên đánh thắng quân Mông–Nguyên. Còn nhà Hồ không được lòng dân, không huy động được sức mạnh toàn dân nên thua quân Minh. Vì vậy, muốn thắng giặc phải được lòng dân.",
+    "hint": "Em nghĩ xem nhân dân có đứng về phía mỗi triều đại không nhé."
+  }
+]

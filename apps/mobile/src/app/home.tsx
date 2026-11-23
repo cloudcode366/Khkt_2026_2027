@@ -12,6 +12,42 @@ function firstName(fullName: string): string {
   return parts[parts.length - 1] ?? fullName;
 }
 
+/** Thẻ luyện tập (sau bài đầu vào): "Bài luyện tuần này: đã làm x / y" + Luyện tập / Luyện thêm. */
+function PracticeCard() {
+  const online = useOnline();
+  const { practice, practiceCompleted: done, practiceLoading, practiceError, refreshPractice } = useStudentData();
+
+  if (!practice) {
+    return (
+      <Card>
+        <Text style={{ fontSize: font.heading, fontWeight: '700', color: colors.text }}>Luyện tập</Text>
+        <Body muted>{online ? 'Đang tải bài luyện tập về máy…' : 'Em cần có mạng để tải bài luyện tập lần đầu.'}</Body>
+        {practiceError ? <Notice text={practiceError} tone="error" /> : null}
+        <BigButton label="Tải bài luyện tập" onPress={() => void refreshPractice()} loading={practiceLoading} disabled={!online} />
+      </Card>
+    );
+  }
+
+  const assigned = practice.session.assigned;
+  const reached = done >= assigned;
+  return (
+    <Card>
+      <Text style={{ fontSize: font.heading, fontWeight: '700', color: colors.text }}>
+        Bài luyện tuần này: đã làm {Math.min(done, assigned)} / {assigned}
+      </Text>
+      <ProgressBar value={assigned > 0 ? Math.min(100, (done / assigned) * 100) : 100} color={reached ? colors.success : undefined} />
+      {reached ? (
+        <>
+          <Body>Em đã làm xong bài luyện của tuần này. Giỏi lắm! 🎉{done > assigned ? ` (đã làm ${done} bài)` : ''}</Body>
+          <BigButton label="Luyện thêm" onPress={() => router.push('/practice')} />
+        </>
+      ) : (
+        <BigButton label="Luyện tập" onPress={() => router.push('/practice')} />
+      )}
+    </Card>
+  );
+}
+
 function Home() {
   const { user, logout } = useSession();
   const online = useOnline();
@@ -52,6 +88,8 @@ function Home() {
           </>
         )}
       </Card>
+
+      {finished ? <PracticeCard /> : null}
 
       <BigButton label="📊 Hồ sơ năng lực của em" variant="secondary" onPress={() => router.push('/profile')} />
 

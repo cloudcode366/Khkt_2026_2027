@@ -8,6 +8,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { ChangePasswordPage } from './pages/ChangePasswordPage';
 import { LoginPage } from './pages/LoginPage';
 import { ProposalsPage } from './pages/ProposalsPage';
+import { QuestionBankPage } from './pages/QuestionBankPage';
 import { ReviewPage } from './pages/ReviewPage';
 import { StudentDetailPage } from './pages/StudentDetailPage';
 
@@ -37,6 +38,7 @@ export default function App() {
             />
             <Route path="/de-xuat" element={<ProposalsPage />} />
             <Route path="/lop/:classId/hoc-sinh" element={<ClassStudentsPage />} />
+            <Route path="/ngan-hang" element={<QuestionBankPage />} />
             <Route
               path="/quan-tri"
               element={

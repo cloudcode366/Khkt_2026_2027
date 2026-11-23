@@ -55,6 +55,8 @@ public sealed record QuestionDto
     public required QuestionType Type { get; init; }
     public required SkillCode Skill { get; init; }
     public required int Level { get; init; }
+    /// <summary>Chủ đề (tuỳ chọn), ví dụ "Nhà Trần" — để lọc ngân hàng và mở rộng sang môn/bài khác.</summary>
+    public string? Topic { get; init; }
     public required string Prompt { get; init; }
     public string? Passage { get; init; }
     public List<OptionDto>? Options { get; init; }

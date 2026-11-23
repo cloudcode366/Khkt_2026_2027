@@ -1,4 +1,4 @@
-import type { Attempt, Question, User, WeeklySnapshot } from '../domain/types';
+import type { Attempt, Level, Question, SkillCode, SupportMode, User, WeeklySnapshot } from '../domain/types';
 
 /**
  * NETWORK: không gọi được server (mất mạng, server tắt).
@@ -63,6 +63,35 @@ export interface AttemptApi {
   getGradingUpdates(attemptIds: string[]): Promise<GradingUpdate[]>;
 }
 
+/** Kế hoạch tuần đã duyệt mà bài luyện làm theo. */
+export interface PracticePlan {
+  skill?: SkillCode;
+  level: Level;
+  support?: SupportMode;
+}
+
+/** GET /api/practice/session — phiên luyện tập tuần này (lưu trên máy để làm offline). */
+export interface PracticeSession {
+  /** Thứ Hai của tuần (yyyy-MM-dd, giờ Việt Nam). */
+  weekStart: string;
+  /** Số bài được giao tuần này (K17). */
+  assigned: number;
+  /** Số câu khác nhau đã nộp lên server trong tuần (lúc tải phiên). */
+  completed: number;
+  /** Kế hoạch đã duyệt; null = chưa có kế hoạch. */
+  plan: PracticePlan | null;
+  /** Kỹ năng trọng tâm thực dùng (theo kế hoạch, hoặc kỹ năng yếu nhất). Không có = trộn các kỹ năng. */
+  focusSkill?: SkillCode;
+  /** Bậc bắt đầu (theo kế hoạch, mặc định 1). */
+  startLevel: Level;
+  /** Kho câu (~30), theo thứ tự ưu tiên của server: câu chưa làm trước. */
+  questions: Question[];
+}
+
+export interface PracticeApi {
+  getSession(): Promise<PracticeSession>;
+}
+
 export interface ProfileApi {
   getLatestSnapshot(studentId: string): Promise<WeeklySnapshot | null>;
 }
@@ -88,6 +117,7 @@ export interface Api {
   auth: AuthApi;
   assessment: AssessmentApi;
   attempts: AttemptApi;
+  practice: PracticeApi;
   profile: ProfileApi;
   realtime: RealtimeApi;
 }

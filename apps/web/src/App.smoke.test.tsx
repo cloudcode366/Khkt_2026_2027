@@ -46,6 +46,19 @@ describe('App', () => {
     expect(await screen.findByText(/ngày chưa xử lý/)).toBeTruthy();
   });
 
+  it('giáo viên mở ngân hàng câu hỏi, xem chi tiết và ẩn câu', async () => {
+    openAs('gv-lan', '/ngan-hang');
+    expect(await screen.findByRole('heading', { name: 'Ngân hàng câu hỏi' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Tải file mẫu' })).toBeTruthy();
+    const view = (await screen.findAllByRole('button', { name: 'Xem' }))[0];
+    fireEvent.click(view);
+    expect(await screen.findByRole('dialog', { name: 'Chi tiết câu hỏi' })).toBeTruthy();
+    const before = screen.getAllByRole('button', { name: 'Xem' }).length;
+    fireEvent.click(screen.getAllByRole('button', { name: 'Ẩn' })[0]);
+    expect(await screen.findByText('Đã ẩn')).toBeTruthy();
+    await screen.findByText(`${before - 1} câu`);
+  });
+
   it('ban giám hiệu chỉ xem, không thấy đề xuất chưa duyệt', async () => {
     openAs('bgh-hung', '/lop');
     expect(await screen.findByText('Lê Văn Cường')).toBeTruthy();

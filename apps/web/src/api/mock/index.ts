@@ -9,6 +9,8 @@ import type {
   AttemptView,
   ClassDashboard,
   CreatedAccount,
+  ImportError,
+  QuestionBankItem,
   ReevaluateResult,
   ReviewItem,
   StudentAccount,
@@ -25,6 +27,8 @@ import {
 } from '../../domain/limits';
 import { baseUsername, generateTempPassword, uniqueUsername } from '../../lib/accounts';
 import { daysSince } from '../../lib/format';
+import { MAX_IMPORT } from '../../lib/questionExcel';
+import { compactQuestion, normalizeQuestion, validateQuestion } from '../../lib/questionRules';
 import * as seed from './seed';
 
 const LATENCY_MS = 150;
@@ -118,6 +122,18 @@ export function createMockApi(): Api {
     if (!t) throw new Error('Không tìm thấy giáo viên.');
     return t;
   };
+  /** Ngân hàng câu hỏi: cờ ẩn, người nhập (giống cột Hidden / CreatedBy của server). */
+  const hiddenQuestions = new Set<string>();
+  const questionMeta = new Map<string, { createdBy: string; createdAt: string }>();
+  const requireStaff = () => {
+    if (actor().role === 'STUDENT') throw new Error(FORBIDDEN);
+  };
+  const bankItem = (q: Question): QuestionBankItem => ({
+    question: q,
+    hidden: hiddenQuestions.has(q.id),
+    attemptCount: db.attempts.filter((a) => a.questionId === q.id).length,
+    ...questionMeta.get(q.id),
+  });
   const newId = (prefix: string) => `${prefix}-${crypto.randomUUID().replace(/-/g, '')}`;
   const lastWord = (fullName: string) => fullName.split(' ').at(-1) ?? fullName;
 
@@ -273,6 +289,61 @@ export function createMockApi(): Api {
           c.teacherId = next.id;
         }
         return delay(c);
+      },
+    },
+
+    questions: {
+      async list(filter = {}) {
+        requireStaff();
+        const topic = filter.topic?.trim().toLowerCase();
+        const rows = db.questions
+          .filter((q) => filter.includeHidden || !hiddenQuestions.has(q.id))
+          .filter((q) => !topic || q.topic?.toLowerCase() === topic)
+          .filter((q) => !filter.skill || q.skill === filter.skill)
+          .filter((q) => !filter.level || q.level === filter.level)
+          .filter((q) => !filter.type || q.type === filter.type)
+          .map(bankItem);
+        return delay(rows);
+      },
+      async topics() {
+        requireStaff();
+        const set = new Set(db.questions.map((q) => q.topic).filter((t): t is string => !!t));
+        return delay([...set].sort((a, b) => a.localeCompare(b, 'vi')));
+      },
+      async import(questions, dryRun) {
+        requireStaff();
+        if (questions.length === 0) throw new Error('Chưa có câu hỏi nào để nhập.');
+        if (questions.length > MAX_IMPORT) throw new Error(`Mỗi lần nhập tối đa ${MAX_IMPORT} câu.`);
+        const taken = new Set(db.questions.map((q) => q.id));
+        const inFile = new Set<string>();
+        const errors: ImportError[] = [];
+        const valid = questions.flatMap((raw, i) => {
+          let q = normalizeQuestion(raw);
+          const rowErrors: string[] = [];
+          if (!q.id) q = { ...q, id: newId('gv').slice(0, 11) };
+          else if (taken.has(q.id)) rowErrors.push(`Mã câu "${q.id}" đã có trong ngân hàng.`);
+          else if (inFile.has(q.id)) rowErrors.push(`Mã câu "${q.id}" bị trùng trong file.`);
+          inFile.add(q.id);
+          rowErrors.push(...validateQuestion(q));
+          errors.push(...rowErrors.map((message) => ({ row: i + 1, message })));
+          return rowErrors.length ? [] : [compactQuestion(q)];
+        });
+        if (errors.length) return delay({ created: 0, errors, questions: valid });
+        if (!dryRun) {
+          const createdAt = new Date().toISOString();
+          for (const q of valid) {
+            db.questions.push(q);
+            questionMeta.set(q.id, { createdBy: actor().id, createdAt });
+          }
+        }
+        return delay({ created: valid.length, errors, questions: valid });
+      },
+      async setHidden(questionId, hidden) {
+        requireStaff();
+        const q = findQuestion(questionId);
+        if (hidden) hiddenQuestions.add(q.id);
+        else hiddenQuestions.delete(q.id);
+        return delay(bankItem(q));
       },
     },
 

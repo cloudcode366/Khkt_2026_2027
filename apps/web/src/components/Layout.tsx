@@ -55,6 +55,7 @@ function LayoutShell() {
     { to: '/lop', label: 'Bảng theo dõi lớp' },
     ...(isTeacher ? [{ to: '/can-xem-lai', label: 'Cần xem lại' }] : []),
     { to: '/de-xuat', label: isTeacher ? 'Đề xuất chờ duyệt' : 'Đề xuất đã duyệt' },
+    { to: '/ngan-hang', label: 'Ngân hàng câu hỏi' },
     ...(user.role === 'PRINCIPAL' ? [{ to: '/quan-tri', label: 'Quản trị' }] : []),
   ];
 

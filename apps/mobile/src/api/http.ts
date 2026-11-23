@@ -1,6 +1,6 @@
 import { HubConnection, HubConnectionBuilder, HubConnectionState, LogLevel } from '@microsoft/signalr';
 import type { User, WeeklySnapshot } from '../domain/types';
-import { Api, ApiError, Assessment, GradingUpdate, RealtimeConnection, RealtimeHandlers, SubmitResult } from './types';
+import { Api, ApiError, Assessment, GradingUpdate, PracticeSession, RealtimeConnection, RealtimeHandlers, SubmitResult } from './types';
 
 /**
  * Bản cài đặt gọi backend ASP.NET Core (REST + SignalR). Hợp đồng: backend/README.md.
@@ -196,6 +196,10 @@ export function createHttpApi(options: HttpApiOptions): Api {
         }
         return out;
       },
+    },
+
+    practice: {
+      getSession: () => request<PracticeSession>('GET', '/api/practice/session'),
     },
 
     profile: {

@@ -27,6 +27,9 @@
   <ItemGroup>
     <Content Remove="Seed\seed.json" />
     <EmbeddedResource Include="Seed\seed.json" LogicalName="Khkt.Api.Seed.seed.json" />
+    <!-- Ngân hàng câu hỏi theo chủ đề: nhúng vào dll (Docker image có sẵn, không cần COPY riêng). -->
+    <Content Remove="Seed\questions\**" />
+    <EmbeddedResource Include="Seed\questions\*.json" LogicalName="Khkt.Api.Seed.questions.%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

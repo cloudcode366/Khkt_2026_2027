@@ -4,6 +4,8 @@ import type {
   Api,
   ClassDashboard,
   CreatedAccount,
+  ImportResult,
+  QuestionBankItem,
   ReevaluateResult,
   ResetPasswordResult,
   ReviewItem,
@@ -79,6 +81,23 @@ export function createHttpApi(options: HttpClientOptions): Api {
         http.json<CreatedAccount>('POST', '/api/admin/teachers', { fullName, username: username || undefined }),
       createClass: (name, teacherId) => http.json<ClassRoom>('POST', '/api/classes', { name, teacherId }),
       updateClass: (classId, changes) => http.json<ClassRoom>('PUT', `/api/classes/${enc(classId)}`, changes),
+    },
+
+    questions: {
+      list(filter = {}) {
+        const params = new URLSearchParams();
+        if (filter.topic) params.set('topic', filter.topic);
+        if (filter.skill) params.set('skill', filter.skill);
+        if (filter.level) params.set('level', String(filter.level));
+        if (filter.type) params.set('type', filter.type);
+        if (filter.includeHidden) params.set('includeHidden', 'true');
+        const qs = params.toString();
+        return http.json<QuestionBankItem[]>('GET', `/api/questions${qs ? `?${qs}` : ''}`);
+      },
+      topics: () => http.json<string[]>('GET', '/api/questions/topics'),
+      import: (questions, dryRun) => http.json<ImportResult>('POST', '/api/questions/import', { questions, dryRun }),
+      setHidden: (questionId, hidden) =>
+        http.json<QuestionBankItem>('PUT', `/api/questions/${enc(questionId)}/hidden`, { hidden }),
     },
 
     classes: {

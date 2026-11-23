@@ -1,0 +1,2790 @@
+[
+  {
+    "id": "tg-nb-001",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Năm 476 gắn với sự kiện nào ở châu Âu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "C. Cô-lôm-bô đến được châu Mĩ",
+        "errorCode": "A2"
+      },
+      {
+        "id": "b",
+        "text": "Thành thị trung đại bắt đầu xuất hiện",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Đế quốc Tây La Mã bị diệt vong"
+      },
+      {
+        "id": "d",
+        "text": "Mác-tin Lu-thơ khởi xướng cải cách tôn giáo",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Đây là mốc mở đầu thời trung đại ở châu Âu. Em nhớ lại người Giéc-man tràn xuống phía nam đã làm gì nhé."
+  },
+  {
+    "id": "tg-nb-002",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Cuối thế kỉ V, tộc người nào từ phương Bắc tràn xuống xâm chiếm lãnh thổ La Mã?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Người Thái",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Người Mông Cổ",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Người Giéc-man"
+      },
+      {
+        "id": "d",
+        "text": "Người A-rập",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Đây là những tộc người sống ở phía bắc châu Âu, sau đó lập ra các vương quốc như Phơ-răng, Tây Gốt."
+  },
+  {
+    "id": "tg-nb-003",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Hai giai cấp chính trong xã hội phong kiến Tây Âu là gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Địa chủ và tá điền",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Tư sản và vô sản",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Chủ nô và nô lệ",
+        "errorCode": "A2"
+      },
+      {
+        "id": "d",
+        "text": "Lãnh chúa và nông nô"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Em nghĩ xem ai làm chủ lãnh địa, và ai cày cấy ruộng đất trong lãnh địa."
+  },
+  {
+    "id": "tg-nb-004",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Thành thị trung đại ở Tây Âu xuất hiện vào khoảng thời gian nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thế kỉ IX",
+        "errorCode": "A2"
+      },
+      {
+        "id": "b",
+        "text": "Thế kỉ XVI",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Thế kỉ V",
+        "errorCode": "A2"
+      },
+      {
+        "id": "d",
+        "text": "Cuối thế kỉ XI"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Lãnh địa hình thành trước, thành thị ra đời sau khi thủ công nghiệp đã phát triển. Em nhớ lại mốc thế kỉ nhé."
+  },
+  {
+    "id": "tg-nb-005",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Phát kiến địa lí",
+    "prompt": "Ai chỉ huy đoàn thám hiểm đến được Ấn Độ bằng đường biển vào năm 1498?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Va-xcô đơ Ga-ma"
+      },
+      {
+        "id": "b",
+        "text": "C. Cô-lôm-bô",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Ph. Ma-gien-lan",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "B. Đi-a-xơ",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Cô-lôm-bô cũng muốn tìm đường sang Ấn Độ nhưng lại đến một vùng đất khác. Em nhớ người đã cập bến Ca-li-cút nhé."
+  },
+  {
+    "id": "tg-nb-006",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Văn hoá Phục hưng",
+    "prompt": "Phong trào Văn hoá Phục hưng bắt đầu ở nước nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tây Ban Nha",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Anh",
+        "errorCode": "A3"
+      },
+      {
+        "id": "c",
+        "text": "I-ta-li-a"
+      },
+      {
+        "id": "d",
+        "text": "Đức",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Phong trào bắt đầu từ thế kỉ XIV ở một đất nước có nhiều di sản của La Mã cổ đại."
+  },
+  {
+    "id": "tg-nb-007",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Văn hoá Phục hưng",
+    "prompt": "Bức tranh \"Nàng Mô-na Li-sa\" là tác phẩm của ai?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lê-ô-na-đô đa Vin-xi"
+      },
+      {
+        "id": "b",
+        "text": "Cô-péc-ních",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Mi-ken-lăng-giơ",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Sếch-xpia",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Sếch-xpia viết kịch, Cô-péc-ních là nhà khoa học. Em nhớ danh hoạ đã vẽ cả bức \"Bữa ăn tối cuối cùng\" nhé."
+  },
+  {
+    "id": "tg-nb-008",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Cải cách tôn giáo",
+    "prompt": "Ai là người khởi xướng phong trào Cải cách tôn giáo ở Đức năm 1517?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Giăng Can-vanh",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Mác-tin Lu-thơ"
+      },
+      {
+        "id": "c",
+        "text": "Cô-péc-ních",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Đan-tê",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Giăng Can-vanh cũng là người cải cách tôn giáo nhưng hoạt động ở Thuỵ Sĩ. Em tìm người ở Đức nhé."
+  },
+  {
+    "id": "tg-nb-009",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Nhà Đường ở Trung Quốc tồn tại trong khoảng thời gian nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1644 – 1911",
+        "errorCode": "A2"
+      },
+      {
+        "id": "b",
+        "text": "618 – 907"
+      },
+      {
+        "id": "c",
+        "text": "1368 – 1644",
+        "errorCode": "A2"
+      },
+      {
+        "id": "d",
+        "text": "960 – 1279",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Nhà Đường là triều đại sớm nhất trong bài, ra đời từ thế kỉ VII."
+  },
+  {
+    "id": "tg-nb-010",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Bộ tiểu thuyết \"Tây du kí\" là của tác giả nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tư Mã Thiên",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Thi Nại Am",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Ngô Thừa Ân"
+      },
+      {
+        "id": "d",
+        "text": "Lý Bạch",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Lý Bạch là nhà thơ, Thi Nại Am viết \"Thuỷ hử\". Em nhớ người kể chuyện thầy trò Đường Tăng đi lấy kinh nhé."
+  },
+  {
+    "id": "tg-nb-011",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Cung điện Tử Cấm Thành ở Bắc Kinh được xây dựng dưới triều đại nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nhà Đường",
+        "errorCode": "A2"
+      },
+      {
+        "id": "b",
+        "text": "Nhà Nguyên",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Nhà Minh"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Tống",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Kinh đô chuyển về Bắc Kinh dưới một triều đại do người Hán lập ra sau khi đánh đuổi nhà Nguyên."
+  },
+  {
+    "id": "tg-nb-012",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 3,
+    "topic": "Ấn Độ thời trung đại",
+    "prompt": "Vương triều Hồi giáo Đê-li ở Ấn Độ do ai lập ra?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Người Hồi giáo gốc Thổ Nhĩ Kỳ"
+      },
+      {
+        "id": "b",
+        "text": "Thực dân Anh",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Người Ấn Độ theo đạo Hin-đu",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Người Hồi giáo gốc Mông Cổ",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Người gốc Mông Cổ lập ra vương triều sau đó là Mô-gôn. Em nhớ nhóm người đến trước nhé."
+  },
+  {
+    "id": "tg-nb-013",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Ấn Độ thời trung đại",
+    "prompt": "Vị vua nào của vương triều Mô-gôn có nhiều cải cách tiến bộ, giúp Ấn Độ thịnh vượng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Giay-a-vác-man II",
+        "errorCode": "A1"
+      },
+      {
+        "id": "b",
+        "text": "Ka-li-đa-sa",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "San-đra Gúp-ta I",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "A-cơ-ba"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Ka-li-đa-sa là nhà văn, Giay-a-vác-man II là vua Cam-pu-chia. Em tìm vua của vương triều Mô-gôn nhé."
+  },
+  {
+    "id": "tg-nb-014",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 3,
+    "topic": "Ấn Độ thời trung đại",
+    "prompt": "Điểm giống nhau giữa vương triều Đê-li và vương triều Mô-gôn ở Ấn Độ là gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Đều lấy đạo Hin-đu làm tôn giáo chính",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Đều kết thúc vào thế kỉ XX",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Đều do người gốc Mông Cổ lập ra",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Đều do người Hồi giáo từ bên ngoài vào lập ra"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Em nhớ lại: Đê-li do người gốc Thổ Nhĩ Kỳ lập, Mô-gôn do người gốc Mông Cổ lập. Họ có chung tôn giáo nào?"
+  },
+  {
+    "id": "tg-nb-015",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 1,
+    "topic": "Vương quốc Campuchia",
+    "prompt": "Năm 802, ai thống nhất lãnh thổ, mở ra thời kì Ăng-co ở Cam-pu-chia?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Giay-a-vác-man II"
+      },
+      {
+        "id": "b",
+        "text": "Pha Ngừm",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "A-cơ-ba",
+        "errorCode": "A1"
+      },
+      {
+        "id": "d",
+        "text": "Hốt Tất Liệt",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Pha Ngừm là người Lào, A-cơ-ba là vua Ấn Độ. Em tìm tên một vị vua Khơ-me nhé."
+  },
+  {
+    "id": "tg-nb-016",
+    "type": "MCQ",
+    "skill": "NB",
+    "level": 3,
+    "topic": "Vương quốc Lào",
+    "prompt": "Người Lào Lùm ở Lào có nguồn gốc từ đâu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Là người Mông Cổ tràn xuống phía nam",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Là cư dân đầu tiên sống ven sông Mê Công",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Là người Khơ-me từ Cam-pu-chia sang",
+        "errorCode": "A3"
+      },
+      {
+        "id": "d",
+        "text": "Một nhóm người Thái di cư đến vào thế kỉ XIII"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Cư dân đầu tiên của Lào là người Lào Thơng. Người Lào Lùm đến sau và sống hoà hợp với họ."
+  },
+  {
+    "id": "tg-nb-017",
+    "type": "SPEAK",
+    "skill": "NB",
+    "level": 2,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Em hãy nói ngắn gọn về lãnh địa phong kiến ở Tây Âu: ai làm chủ, ai làm việc, và trong lãnh địa có những gì?",
+    "keyPoints": [
+      "Lãnh chúa làm chủ lãnh địa",
+      "Nông nô cày cấy ruộng đất và nộp tô thuế cho lãnh chúa",
+      "Trong lãnh địa có lâu đài, nhà thờ, tường cao, hào sâu; tự sản xuất đủ dùng"
+    ],
+    "sampleAnswer": "Lãnh địa là vùng đất rộng lớn do lãnh chúa làm chủ. Nông nô nhận ruộng đất để cày cấy và phải nộp tô thuế cho lãnh chúa. Trong lãnh địa có lâu đài, nhà thờ, có tường cao và hào sâu bao quanh, mọi thứ cần dùng hầu như đều tự làm ra.",
+    "hint": "Em có thể nói theo 3 ý: ai là chủ, ai làm việc, và lãnh địa trông như thế nào."
+  },
+  {
+    "id": "tg-yc-001",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Cuối thế kỉ V, người Giéc-man từ phương Bắc tràn xuống, xâm chiếm Đế quốc La Mã. Họ lập nên nhiều vương quốc mới như Phơ-răng, Tây Gốt, Đông Gốt. Người Giéc-man chiếm ruộng đất của chủ nô La Mã rồi chia cho tướng lĩnh và quý tộc. Từ đó, hai giai cấp mới xuất hiện là lãnh chúa và nông nô.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Người Giéc-man lập ra vương quốc Phơ-răng",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Nông nô trở thành giai cấp thống trị",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Sau khi người Giéc-man chiếm La Mã, chế độ phong kiến Tây Âu dần hình thành"
+      },
+      {
+        "id": "d",
+        "text": "Đế quốc La Mã ngày càng giàu mạnh",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Em đọc câu cuối của đoạn văn: hai giai cấp mới xuất hiện cho thấy điều gì đã ra đời?"
+  },
+  {
+    "id": "tg-yc-002",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Mỗi lãnh địa có lâu đài, nhà thờ, tường cao và hào sâu. Lãnh chúa có quân đội, toà án, luật pháp và cả tiền riêng. Nhà vua không được can thiệp vào công việc trong lãnh địa. Người ta tự làm ra hầu hết mọi thứ cần dùng, ít khi trao đổi với bên ngoài.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nhà vua quản lí mọi việc trong lãnh địa",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Mỗi lãnh địa giống như một vương quốc nhỏ, có quyền riêng"
+      },
+      {
+        "id": "c",
+        "text": "Lãnh địa chủ yếu buôn bán với nước ngoài",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Lãnh địa có hào sâu và tường cao bao quanh",
+        "errorCode": "B1"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Đoạn văn kể nhiều thứ lãnh chúa có riêng. Gộp lại, các ý đó cho thấy lãnh địa giống cái gì?"
+  },
+  {
+    "id": "tg-yc-003",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Cuối thế kỉ XI, ở Tây Âu, nghề thủ công phát triển, hàng hoá làm ra ngày càng nhiều. Một số thợ thủ công rời lãnh địa, đến những nơi đông người qua lại để mở xưởng và bán hàng. Dần dần, những nơi đó trở thành thành thị. Cư dân thành thị chủ yếu là thợ thủ công và thương nhân, gọi là thị dân.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thành thị có trước lãnh địa phong kiến",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Lãnh chúa đuổi nông nô ra khỏi lãnh địa",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Thị dân gồm thợ thủ công và thương nhân",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Thành thị trung đại ra đời nhờ thủ công nghiệp và buôn bán phát triển"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Em tìm xem đoạn văn giải thích thành thị đã ra đời như thế nào."
+  },
+  {
+    "id": "tg-yc-004",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Thành thị trung đại phá vỡ nền kinh tế tự cấp, tự túc của lãnh địa, giúp buôn bán phát triển. Thành thị góp phần xoá bỏ chế độ phong kiến phân quyền, giúp thống nhất quốc gia. Tầng lớp thị dân ra đời. Không khí tự do ở thành thị còn mở đường cho các trường đại học lớn ở châu Âu.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thành thị trung đại làm thay đổi xã hội Tây Âu trên nhiều mặt"
+      },
+      {
+        "id": "b",
+        "text": "Thành thị giúp mở ra các trường đại học lớn",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Thành thị làm cho lãnh địa mạnh thêm",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Thành thị chỉ có vai trò về buôn bán",
+        "errorCode": "B1"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Đoạn văn nói đến kinh tế, chính trị, xã hội và văn hoá. Em chọn câu bao quát được tất cả nhé."
+  },
+  {
+    "id": "tg-yc-005",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Vương quốc Lào",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Ở thế kỉ XV – XVII, Lan Xang chia đất nước thành 7 mường, đứng đầu là vua. Nông nghiệp, thủ công nghiệp và chăn nuôi đều phát triển, việc buôn bán vượt ra ngoài biên giới. Cư dân sống thanh bình, sung túc. Lan Xang giữ quan hệ hoà hiếu với láng giềng và kiên quyết chống quân xâm lược.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lan Xang thường xuyên đi xâm lược nước khác",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Người dân Lan Xang sống rất nghèo khổ",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Đất nước Lan Xang được chia thành 7 mường",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Vương quốc Lan Xang phát triển thịnh vượng ở thế kỉ XV – XVII"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Đoạn văn nói về bộ máy nhà nước, kinh tế, đời sống và quan hệ với nước ngoài. Tất cả cho thấy Lan Xang thế nào?"
+  },
+  {
+    "id": "tg-yc-006",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Phát kiến địa lí",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Các cuộc phát kiến địa lí tìm ra những con đường biển mới, những vùng đất và thị trường mới. Châu Âu thu về rất nhiều vàng bạc và nguyên liệu, buôn bán phát triển mạnh. Tuy nhiên, phát kiến địa lí cũng làm nảy sinh nạn buôn bán nô lệ da đen và việc xâm chiếm, cướp bóc thuộc địa.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Phát kiến địa lí chỉ mang lại điều tốt",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Phát kiến địa lí mang lại cả kết quả tốt và kết quả xấu"
+      },
+      {
+        "id": "c",
+        "text": "Châu Âu thu về rất nhiều vàng bạc",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Phát kiến địa lí làm buôn bán giảm sút",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Đoạn văn có hai phần: phần đầu nói điều tốt, phần sau bắt đầu bằng chữ \"Tuy nhiên\". Em chọn câu nói được cả hai."
+  },
+  {
+    "id": "tg-yc-007",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Phát kiến địa lí",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Quý tộc và thương nhân châu Âu cướp bóc của cải ở châu Á, châu Phi, châu Mĩ. Ở trong nước, họ cướp ruộng đất của nông nô. Nhờ có vốn và người làm thuê, nhiều công trường thủ công, đồn điền, công ty thương mại ra đời. Giai cấp tư sản và giai cấp vô sản xuất hiện.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Quan hệ sản xuất tư bản chủ nghĩa dần hình thành ở Tây Âu"
+      },
+      {
+        "id": "b",
+        "text": "Quý tộc châu Âu ngày càng nghèo đi",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Giai cấp vô sản là những người làm thuê",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Nông nô được chia thêm ruộng đất",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Đoạn văn kể cách tạo ra vốn, người làm thuê, xưởng sản xuất và giai cấp mới. Tất cả dẫn đến điều gì?"
+  },
+  {
+    "id": "tg-yc-008",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Văn hoá Phục hưng",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Từ thế kỉ XIV, giai cấp tư sản ở Tây Âu đã có nhiều tiền của nhưng chưa có địa vị trong xã hội. Họ bị Giáo hội Thiên Chúa giáo kìm hãm. Vì vậy, họ muốn xây dựng một nền văn hoá mới, đề cao con người. Phong trào này bắt đầu ở I-ta-li-a, gọi là Văn hoá Phục hưng.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Phong trào bắt đầu ở I-ta-li-a",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Giai cấp tư sản mở ra phong trào văn hoá mới để chống lại sự kìm hãm của Giáo hội"
+      },
+      {
+        "id": "c",
+        "text": "Giáo hội ủng hộ giai cấp tư sản",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Giai cấp tư sản không có tiền của",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Em tìm câu trả lời cho câu hỏi: ai làm, làm gì, và để chống lại ai?"
+  },
+  {
+    "id": "tg-yc-009",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Văn hoá Phục hưng",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Trong phong trào Phục hưng, văn học phát triển với Xéc-van-tét (tiểu thuyết Đôn Ki-hô-tê) và Sếch-xpia (kịch Rô-mê-ô và Giu-li-ét). Về nghệ thuật có Lê-ô-na-đô đa Vin-xi và Mi-ken-lăng-giơ. Về khoa học, Cô-péc-ních cho rằng Mặt Trời là trung tâm, Trái Đất quay quanh Mặt Trời.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cô-péc-ních là một danh hoạ nổi tiếng",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Sếch-xpia viết vở kịch Rô-mê-ô và Giu-li-ét",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Phong trào Phục hưng đạt nhiều thành tựu về văn học, nghệ thuật và khoa học"
+      },
+      {
+        "id": "d",
+        "text": "Phong trào Phục hưng chỉ có thành tựu về hội hoạ",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Đoạn văn nêu nhiều lĩnh vực khác nhau. Em chọn câu nói chung về tất cả các lĩnh vực đó."
+  },
+  {
+    "id": "tg-yc-010",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Cải cách tôn giáo",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Đến thế kỉ XVI, Giáo hội Thiên Chúa giáo ngày càng cản trở sự phát triển của giai cấp tư sản. Phong trào Cải cách tôn giáo bùng nổ, mở đầu ở Đức và Thuỵ Sĩ, tiêu biểu là Mác-tin Lu-thơ và Giăng Can-vanh. Họ phê phán Giáo hoàng, đòi bỏ những lễ nghi phiền toái và quay về giáo lí Ki-tô ban đầu.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cải cách tôn giáo ủng hộ mọi việc làm của Giáo hội",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Cải cách tôn giáo phản đối Giáo hội và đòi đổi mới đạo Thiên Chúa"
+      },
+      {
+        "id": "c",
+        "text": "Mác-tin Lu-thơ là người Đức",
+        "errorCode": "B1"
+      },
+      {
+        "id": "d",
+        "text": "Cải cách tôn giáo chỉ diễn ra ở I-ta-li-a",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Em xem những người cải cách đã phê phán ai và đòi điều gì."
+  },
+  {
+    "id": "tg-yc-011",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Nhà Đường củng cố bộ máy nhà nước và mở nhiều khoa thi để chọn người tài. Nhờ chế độ quân điền, nông dân được chia ruộng để cày cấy. Gốm và lụa thời Đường rất nổi tiếng. Trường An, Lạc Dương là những đô thị lớn, buôn bán sầm uất với nước ngoài qua con đường tơ lụa.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thời Đường, nông dân không có ruộng cày",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Nhà Đường mở nhiều khoa thi để chọn người tài",
+        "errorCode": "B1"
+      },
+      {
+        "id": "c",
+        "text": "Dưới thời Đường, Trung Quốc phát triển thịnh vượng"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Đường chỉ phát triển nghề làm gốm",
+        "errorCode": "B1"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Đoạn văn nói về cả chính trị lẫn kinh tế thời Đường. Em chọn câu khái quát nhất."
+  },
+  {
+    "id": "tg-yc-012",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Thời Minh – Thanh, nông nghiệp tiến bộ, sản lượng tăng. Nhiều công trường thủ công lớn ra đời, thuê nhiều nhân công. Bắc Kinh, Nam Kinh là những đô thị sầm uất, buôn bán với nhiều nước. Đó là những mầm mống của kinh tế tư bản chủ nghĩa, tuy chưa đủ sức chi phối toàn bộ nền kinh tế.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bắc Kinh và Nam Kinh là những đô thị sầm uất",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Kinh tế thời Minh – Thanh sa sút hoàn toàn",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Thời Minh – Thanh xuất hiện mầm mống kinh tế tư bản chủ nghĩa"
+      },
+      {
+        "id": "d",
+        "text": "Thời Minh – Thanh không buôn bán với nước ngoài",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Em đọc kĩ câu cuối: đoạn văn muốn nói đến điều gì mới xuất hiện?"
+  },
+  {
+    "id": "tg-yc-013",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Ở Trung Quốc thời phong kiến, Nho giáo trở thành tư tưởng chính thống. Thơ Đường phát triển rực rỡ với Lý Bạch, Đỗ Phủ, Bạch Cư Dị. Thời Minh – Thanh có các bộ tiểu thuyết lớn như Tây du kí, Thuỷ hử. Nhiều cung điện tráng lệ được xây dựng, tiêu biểu là Tử Cấm Thành.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trung Quốc thời phong kiến đạt nhiều thành tựu văn hoá rực rỡ"
+      },
+      {
+        "id": "b",
+        "text": "Trung Quốc chỉ nổi tiếng về tôn giáo",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Tử Cấm Thành là cung điện của nhà Đường",
+        "errorCode": "A2"
+      },
+      {
+        "id": "d",
+        "text": "Lý Bạch là nhà thơ nổi tiếng thời Đường",
+        "errorCode": "B1"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Đoạn văn nói về tư tưởng, văn học và kiến trúc. Em chọn câu nói chung về tất cả nhé."
+  },
+  {
+    "id": "tg-yc-014",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Ấn Độ thời trung đại",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Đầu thế kỉ IV, vương triều Gúp-ta được thành lập ở Ấn Độ. Lãnh thổ mở rộng, đến đầu thế kỉ V đã thống nhất phần lớn bán đảo Ấn Độ. Người dân dùng công cụ bằng sắt, làm nhiều công trình thuỷ lợi. Buôn bán với Đông Nam Á, Trung Quốc phát triển. Đời sống nhân dân sung túc hơn trước.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thời Gúp-ta, người dân đã dùng công cụ bằng sắt",
+        "errorCode": "B1"
+      },
+      {
+        "id": "b",
+        "text": "Dưới thời Gúp-ta, Ấn Độ được thống nhất và phát triển"
+      },
+      {
+        "id": "c",
+        "text": "Thời Gúp-ta, Ấn Độ bị chia cắt và nghèo đói",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Thời Gúp-ta, Ấn Độ không buôn bán với ai",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Đoạn văn kể về lãnh thổ, kinh tế và đời sống người dân. Em chọn câu bao quát nhất."
+  },
+  {
+    "id": "tg-yc-015",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 3,
+    "topic": "Ấn Độ thời trung đại",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Vua A-cơ-ba của vương triều Mô-gôn đã thực hiện nhiều cải cách. Ông chia đất nước thành 15 tỉnh và trực tiếp bổ nhiệm quan lại. Ông cho đo đạc lại ruộng đất, định mức thuế hợp lí. Ông xây dựng khối hoà hợp dân tộc, không phân biệt chủng tộc. Nhờ vậy, Ấn Độ trở nên thịnh vượng.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vua A-cơ-ba có nhiều cải cách giúp Ấn Độ thịnh vượng"
+      },
+      {
+        "id": "b",
+        "text": "Vua A-cơ-ba lập ra vương triều Đê-li",
+        "errorCode": "A1"
+      },
+      {
+        "id": "c",
+        "text": "Vua A-cơ-ba chỉ quan tâm đến chiến tranh",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Vua A-cơ-ba chia đất nước thành 15 tỉnh",
+        "errorCode": "B1"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Đoạn văn kể nhiều việc vua làm. Em chọn câu nói lên kết quả chung của những việc đó."
+  },
+  {
+    "id": "tg-yc-016",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 1,
+    "topic": "Đông Nam Á thời trung đại",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Từ nửa sau thế kỉ X đến nửa đầu thế kỉ XVI, các vương quốc Đông Nam Á tiếp tục phát triển. Thế kỉ XIII, người Thái lập ra vương quốc Su-khô-thay, sau đó là A-út-thay-a. Bộ máy nhà nước được củng cố, luật pháp hoàn chỉnh hơn. Nông nghiệp trồng lúa nước phát triển, buôn bán đường biển mở rộng.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Các vương quốc Đông Nam Á đều bị tiêu diệt",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Các vương quốc Đông Nam Á thời kì này phát triển mạnh"
+      },
+      {
+        "id": "c",
+        "text": "Đông Nam Á không trồng lúa nước",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Người Thái lập vương quốc Su-khô-thay",
+        "errorCode": "B1"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Em đọc câu cuối: kinh tế và nhà nước của các vương quốc thế nào?"
+  },
+  {
+    "id": "tg-yc-017",
+    "type": "MCQ",
+    "skill": "YC",
+    "level": 2,
+    "topic": "Vương quốc Campuchia",
+    "prompt": "Ý chính của đoạn văn trên là gì?",
+    "passage": "Năm 802, vua Giay-a-vác-man II thống nhất đất nước, mở ra thời kì Ăng-co. Nhà nước cho đào nhiều hồ, kênh để trữ nước tưới ruộng, như hồ Ba-ray Đông. Nghề làm đồ trang sức và chạm khắc đá phát triển. Người Khơ-me xây dựng những công trình nổi tiếng như Ăng-co Vát, Ăng-co Thom.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thời Ăng-co, Cam-pu-chia bị chia cắt",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Người Khơ-me không có chữ viết riêng",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Thời Ăng-co là thời kì phát triển rực rỡ của Cam-pu-chia"
+      },
+      {
+        "id": "d",
+        "text": "Thời Ăng-co có hồ Ba-ray Đông",
+        "errorCode": "B1"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Đoạn văn nói về kinh tế, nghề thủ công và đền tháp. Những điều đó cho thấy Cam-pu-chia lúc ấy thế nào?"
+  },
+  {
+    "id": "tg-nn-001",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Vì sao nông nô trong lãnh địa phải nộp tô thuế cho lãnh chúa?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì nông nô bán hàng ở thành thị",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Vì nông nô là thương nhân giàu có",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Vì nông nô cày cấy trên ruộng đất của lãnh chúa"
+      },
+      {
+        "id": "d",
+        "text": "Vì nông nô muốn trở thành lãnh chúa",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Em nhớ lại: ruộng đất trong lãnh địa là của ai? Nông nô nhận ruộng thì phải làm gì?"
+  },
+  {
+    "id": "tg-nn-002",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Vì sao thành thị trung đại xuất hiện ở Tây Âu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì lãnh chúa muốn xây thêm lâu đài",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Vì ở thành thị có nhiều trường đại học",
+        "errorCode": "B2"
+      },
+      {
+        "id": "c",
+        "text": "Vì người Giéc-man xâm chiếm La Mã",
+        "errorCode": "A2"
+      },
+      {
+        "id": "d",
+        "text": "Vì thủ công nghiệp phát triển, hàng hoá nhiều nên cần nơi trao đổi, buôn bán"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Trường đại học là kết quả có sau khi thành thị đã ra đời. Em nghĩ xem điều gì xảy ra trước nhé."
+  },
+  {
+    "id": "tg-nn-003",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Vì sao thành thị trung đại góp phần xoá bỏ chế độ phong kiến phân quyền?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì thị dân cần buôn bán thuận lợi nên ủng hộ việc thống nhất đất nước"
+      },
+      {
+        "id": "b",
+        "text": "Vì thành thị có nhiều thợ thủ công",
+        "errorCode": "B3"
+      },
+      {
+        "id": "c",
+        "text": "Vì thành thị giúp lãnh chúa có thêm quân đội",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Vì thành thị có tường cao, hào sâu",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Mỗi lãnh địa có luật lệ, tiền tệ riêng thì thương nhân đi buôn sẽ gặp khó khăn gì?"
+  },
+  {
+    "id": "tg-nn-004",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Phát kiến địa lí",
+    "prompt": "Đâu là hệ quả tiêu cực của các cuộc phát kiến địa lí?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tìm ra những vùng đất mới",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Nạn buôn bán nô lệ da đen và việc xâm chiếm thuộc địa"
+      },
+      {
+        "id": "c",
+        "text": "Tìm ra những con đường biển mới",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Buôn bán ở châu Âu phát triển mạnh",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Tiêu cực là điều xấu, gây đau khổ cho người dân ở những vùng đất mới tìm ra."
+  },
+  {
+    "id": "tg-nn-005",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Phát kiến địa lí",
+    "prompt": "Vì sao các cuộc phát kiến địa lí giúp quan hệ sản xuất tư bản chủ nghĩa hình thành ở Tây Âu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì nông nô được chia thêm ruộng đất",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Vì châu Âu thu về nhiều vàng bạc, nguyên liệu và có thêm thị trường mới, giúp tư sản có vốn"
+      },
+      {
+        "id": "c",
+        "text": "Vì tìm ra những con đường biển mới",
+        "errorCode": "B3"
+      },
+      {
+        "id": "d",
+        "text": "Vì Giáo hội ủng hộ giai cấp tư sản",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Để mở xưởng sản xuất lớn, giai cấp tư sản cần có gì? Phát kiến địa lí mang về cho họ điều đó như thế nào?"
+  },
+  {
+    "id": "tg-nn-006",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Văn hoá Phục hưng",
+    "prompt": "Vì sao giai cấp tư sản Tây Âu mở đầu phong trào Văn hoá Phục hưng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì họ giàu có",
+        "errorCode": "B3"
+      },
+      {
+        "id": "b",
+        "text": "Vì Giáo hội giao cho họ việc vẽ tranh",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Vì họ muốn đi tìm vùng đất mới",
+        "errorCode": "A3"
+      },
+      {
+        "id": "d",
+        "text": "Vì họ giàu có nhưng chưa có địa vị xã hội và bị Giáo hội kìm hãm"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Giàu có thôi thì chưa đủ lí do. Em nhớ xem tư sản còn thiếu điều gì và bị ai cản trở."
+  },
+  {
+    "id": "tg-nn-007",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Văn hoá Phục hưng",
+    "prompt": "Phong trào Văn hoá Phục hưng có ý nghĩa gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Giải phóng tư tưởng, tình cảm của con người khỏi sự kìm hãm của Giáo hội"
+      },
+      {
+        "id": "b",
+        "text": "Giúp người Giéc-man lập các vương quốc mới",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Làm cho Giáo hội có thêm quyền lực",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Có nhiều bức tranh đẹp được vẽ ra",
+        "errorCode": "B1"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Phục hưng đề cao con người. Em nghĩ xem con người được \"thoát\" khỏi điều gì."
+  },
+  {
+    "id": "tg-nn-008",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Cải cách tôn giáo",
+    "prompt": "Vì sao phong trào Cải cách tôn giáo nổ ra ở Tây Âu vào thế kỉ XVI?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì Thiên Chúa giáo chia thành Cựu giáo và Tân giáo",
+        "errorCode": "B2"
+      },
+      {
+        "id": "b",
+        "text": "Vì người dân muốn bỏ hết các tôn giáo",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Vì Cô-lôm-bô tìm ra châu Mĩ",
+        "errorCode": "A3"
+      },
+      {
+        "id": "d",
+        "text": "Vì Giáo hội ngày càng cản trở sự phát triển của giai cấp tư sản"
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Việc đạo Thiên Chúa chia thành hai phái là kết quả của cải cách. Em tìm nguyên nhân có trước nhé."
+  },
+  {
+    "id": "tg-nn-009",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Vì sao chế độ quân điền giúp nông nghiệp thời Đường phát triển?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì nông dân được miễn mọi loại thuế",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Vì có con đường tơ lụa",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Vì nông dân được chia ruộng đất để cày cấy"
+      },
+      {
+        "id": "d",
+        "text": "Vì nhà Đường mở nhiều khoa thi",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "\"Quân điền\" có nghĩa là chia ruộng. Em nghĩ xem nông dân được gì nhé."
+  },
+  {
+    "id": "tg-nn-010",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 1,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Nhà Đường mở nhiều khoa thi nhằm mục đích gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Để chia ruộng đất cho nông dân",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Để tuyển chọn người tài giỏi ra làm quan"
+      },
+      {
+        "id": "c",
+        "text": "Để chọn người đi sang Ấn Độ học đạo",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Để mở rộng buôn bán với nước ngoài",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Thi cử giúp nhà nước tìm ra ai học giỏi. Người giỏi sẽ được giao việc gì?"
+  },
+  {
+    "id": "tg-nn-011",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Ấn Độ thời trung đại",
+    "prompt": "Vì sao dưới thời vua A-cơ-ba, Ấn Độ trở nên thịnh vượng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì nhà vua chia đất nước thành 15 tỉnh",
+        "errorCode": "B3"
+      },
+      {
+        "id": "b",
+        "text": "Vì Ấn Độ ngừng buôn bán với nước ngoài",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Vì nhà vua có nhiều cải cách tiến bộ về chính trị, kinh tế và xã hội"
+      },
+      {
+        "id": "d",
+        "text": "Vì thực dân Anh giúp đỡ Ấn Độ",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Chia tỉnh chỉ là một việc nhỏ. Em chọn câu nói đủ các mặt mà vua đã cải cách."
+  },
+  {
+    "id": "tg-nn-012",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Đông Nam Á thời trung đại",
+    "prompt": "Vì sao nhiều đền tháp Đông Nam Á, như Ăng-co Vát, mang dấu ấn văn hoá Ấn Độ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vì Ăng-co Vát được xây ở Ấn Độ",
+        "errorCode": "A3"
+      },
+      {
+        "id": "b",
+        "text": "Vì người Ấn Độ sang xây giúp toàn bộ",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Vì cư dân Đông Nam Á tiếp thu tôn giáo và văn hoá từ Ấn Độ"
+      },
+      {
+        "id": "d",
+        "text": "Vì Đông Nam Á không có văn hoá riêng",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Ấn Độ giáo và Phật giáo đều ra đời ở Ấn Độ rồi lan sang Đông Nam Á. Điều đó ảnh hưởng thế nào đến đền tháp?"
+  },
+  {
+    "id": "tg-nn-013",
+    "type": "MCQ",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Vương quốc Campuchia",
+    "prompt": "Thời Ăng-co, vì sao nhà nước Cam-pu-chia cho đào nhiều hồ, kênh, máng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Để trữ nước và đưa nước tưới cho đồng ruộng"
+      },
+      {
+        "id": "b",
+        "text": "Để nuôi voi cho quân đội",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Để đi thuyền sang buôn bán với châu Âu",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Để làm hào bảo vệ lâu đài của lãnh chúa",
+        "errorCode": "A3"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Người Khơ-me sống chủ yếu bằng nghề trồng lúa. Lúa cần gì nhiều nhất?"
+  },
+  {
+    "id": "tg-nn-014",
+    "type": "WRITE",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Phát kiến địa lí",
+    "prompt": "Em hãy nêu một hệ quả tích cực và một hệ quả tiêu cực của các cuộc phát kiến địa lí. Em trả lời bằng 2–3 câu.",
+    "keyPoints": [
+      "Tích cực: tìm ra con đường biển, vùng đất, thị trường mới; buôn bán phát triển",
+      "Tiêu cực: nảy sinh nạn buôn bán nô lệ da đen, xâm chiếm và cướp bóc thuộc địa"
+    ],
+    "sampleAnswer": "Phát kiến địa lí giúp tìm ra những con đường biển và vùng đất mới, nhờ đó buôn bán phát triển mạnh. Nhưng nó cũng làm nảy sinh nạn buôn bán nô lệ da đen và việc xâm chiếm, cướp bóc thuộc địa.",
+    "graderNote": "Chấp nhận nếu học sinh nêu \"châu Âu thu về nhiều vàng bạc\" làm hệ quả tích cực.",
+    "hint": "Em có thể viết: \"Mặt tốt là… Còn mặt xấu là…\""
+  },
+  {
+    "id": "tg-nn-015",
+    "type": "WRITE",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Vì sao nói đời sống của nông nô trong lãnh địa rất cực khổ? Em trả lời bằng 2–3 câu.",
+    "keyPoints": [
+      "Nông nô phụ thuộc vào lãnh chúa",
+      "Phải nộp tô thuế nặng, làm nhiều việc cho lãnh chúa",
+      "Đời sống nghèo khổ, trong khi lãnh chúa sống sung sướng"
+    ],
+    "sampleAnswer": "Nông nô phải nhận ruộng của lãnh chúa để cày cấy nên bị phụ thuộc vào lãnh chúa. Họ phải nộp tô thuế nặng nên sống rất nghèo khổ, còn lãnh chúa thì sống xa hoa.",
+    "hint": "Em nghĩ xem ruộng là của ai, nông nô phải nộp gì, và cuộc sống của họ so với lãnh chúa thế nào."
+  },
+  {
+    "id": "tg-nn-016",
+    "type": "WRITE",
+    "skill": "NN",
+    "level": 3,
+    "topic": "Văn hoá Phục hưng",
+    "prompt": "Vì sao phong trào Văn hoá Phục hưng ra đời? Em trả lời bằng 2–3 câu.",
+    "keyPoints": [
+      "Kinh tế Tây Âu thay đổi, giai cấp tư sản ra đời và giàu lên",
+      "Tư sản chưa có địa vị xã hội, bị Giáo hội Thiên Chúa giáo kìm hãm",
+      "Tư sản muốn xây dựng nền văn hoá mới, đề cao con người"
+    ],
+    "sampleAnswer": "Ở Tây Âu, giai cấp tư sản ra đời và ngày càng giàu có nhưng chưa có địa vị trong xã hội. Họ lại bị Giáo hội kìm hãm, nên họ muốn xây dựng một nền văn hoá mới đề cao con người. Vì vậy phong trào Phục hưng ra đời.",
+    "hint": "Em bắt đầu từ giai cấp tư sản: họ có gì, còn thiếu gì, và bị ai cản trở?"
+  },
+  {
+    "id": "tg-nn-017",
+    "type": "WRITE",
+    "skill": "NN",
+    "level": 2,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Vì sao nói thời Đường là thời kì thịnh vượng của Trung Quốc? Em trả lời bằng 2–3 câu.",
+    "keyPoints": [
+      "Bộ máy nhà nước được củng cố, mở khoa thi chọn người tài",
+      "Kinh tế phát triển: chế độ quân điền, gốm và lụa nổi tiếng, buôn bán qua con đường tơ lụa",
+      "Lãnh thổ được mở rộng"
+    ],
+    "sampleAnswer": "Thời Đường, bộ máy nhà nước được củng cố và nhà nước mở nhiều khoa thi để chọn người tài. Nhờ chế độ quân điền, nông nghiệp phát triển; gốm, lụa nổi tiếng và buôn bán sầm uất qua con đường tơ lụa.",
+    "graderNote": "Chỉ cần nêu đúng 2 trong 3 ý là đạt.",
+    "hint": "Em có thể viết theo hai ý: về chính trị nhà Đường làm gì, về kinh tế phát triển ra sao."
+  },
+  {
+    "id": "tg-sx-001",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Phát kiến địa lí",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "magienlan",
+        "text": "Ph. Ma-gien-lan đi vòng quanh Trái Đất"
+      },
+      {
+        "id": "gama",
+        "text": "Va-xcô đơ Ga-ma đến Ấn Độ"
+      },
+      {
+        "id": "colombo",
+        "text": "C. Cô-lôm-bô đến châu Mĩ"
+      }
+    ],
+    "correctOrder": [
+      "colombo",
+      "gama",
+      "magienlan"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Chuyến đi vòng quanh Trái Đất kéo dài từ năm 1519 đến 1522. Hai chuyến kia đều diễn ra trong thế kỉ XV."
+  },
+  {
+    "id": "tg-sx-002",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "lamaa",
+        "text": "Đế quốc Tây La Mã bị diệt vong"
+      },
+      {
+        "id": "thanhthi",
+        "text": "Thành thị trung đại xuất hiện"
+      },
+      {
+        "id": "phuchung",
+        "text": "Phong trào Phục hưng bắt đầu ở I-ta-li-a"
+      },
+      {
+        "id": "lanhdia",
+        "text": "Lãnh địa phong kiến hình thành"
+      }
+    ],
+    "correctOrder": [
+      "lamaa",
+      "lanhdia",
+      "thanhthi",
+      "phuchung"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Các mốc lần lượt là năm 476, thế kỉ IX, cuối thế kỉ XI và thế kỉ XIV."
+  },
+  {
+    "id": "tg-sx-003",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Em hãy sắp xếp các triều đại Trung Quốc sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "duong",
+        "text": "Nhà Đường"
+      },
+      {
+        "id": "minh",
+        "text": "Nhà Minh"
+      },
+      {
+        "id": "thanh",
+        "text": "Nhà Thanh"
+      },
+      {
+        "id": "tong",
+        "text": "Nhà Tống"
+      }
+    ],
+    "correctOrder": [
+      "duong",
+      "tong",
+      "minh",
+      "thanh"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Nhà Đường ra đời từ thế kỉ VII, còn nhà Thanh là triều đại phong kiến cuối cùng của Trung Quốc."
+  },
+  {
+    "id": "tg-sx-004",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "minh",
+        "text": "Chu Nguyên Chương lập ra nhà Minh"
+      },
+      {
+        "id": "duong",
+        "text": "Nhà Đường thành lập"
+      },
+      {
+        "id": "thanh",
+        "text": "Nhà Thanh thành lập"
+      },
+      {
+        "id": "nguyen",
+        "text": "Hốt Tất Liệt lập ra nhà Nguyên"
+      },
+      {
+        "id": "tong",
+        "text": "Nhà Tống thành lập"
+      }
+    ],
+    "correctOrder": [
+      "duong",
+      "tong",
+      "nguyen",
+      "minh",
+      "thanh"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Nhà Minh lật đổ nhà Nguyên của người Mông Cổ. Em nhớ các năm 618, 960, 1271, 1368, 1644 nhé."
+  },
+  {
+    "id": "tg-sx-005",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Ấn Độ thời trung đại",
+    "prompt": "Em hãy sắp xếp các vương triều Ấn Độ sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "deli",
+        "text": "Vương triều Hồi giáo Đê-li"
+      },
+      {
+        "id": "gupta",
+        "text": "Vương triều Gúp-ta"
+      },
+      {
+        "id": "mogon",
+        "text": "Vương triều Mô-gôn"
+      }
+    ],
+    "correctOrder": [
+      "gupta",
+      "deli",
+      "mogon"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Vương triều Mô-gôn lật đổ vương triều Đê-li. Vương triều Gúp-ta có từ thế kỉ IV."
+  },
+  {
+    "id": "tg-sx-006",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Ấn Độ thời trung đại",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "gupta",
+        "text": "San-đra Gúp-ta I lập ra vương triều Gúp-ta"
+      },
+      {
+        "id": "mogon",
+        "text": "Người Hồi giáo gốc Mông Cổ lập vương triều Mô-gôn"
+      },
+      {
+        "id": "deli",
+        "text": "Người Hồi giáo gốc Thổ Nhĩ Kỳ lập vương triều Đê-li"
+      },
+      {
+        "id": "anh",
+        "text": "Thực dân Anh xâm lược, vương triều Mô-gôn sụp đổ"
+      }
+    ],
+    "correctOrder": [
+      "gupta",
+      "deli",
+      "mogon",
+      "anh"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Các mốc lần lượt là đầu thế kỉ IV, năm 1206, năm 1526 và giữa thế kỉ XIX."
+  },
+  {
+    "id": "tg-sx-007",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Vương quốc Campuchia",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "angkorwat",
+        "text": "Đền Ăng-co Vát được xây dựng"
+      },
+      {
+        "id": "doido",
+        "text": "Người Khơ-me dời kinh đô về phía nam Biển Hồ"
+      },
+      {
+        "id": "jaya2",
+        "text": "Giay-a-vác-man II thống nhất đất nước, mở ra thời kì Ăng-co"
+      },
+      {
+        "id": "angkorthom",
+        "text": "Vua Giay-a-vác-man VII xây dựng Ăng-co Thom"
+      }
+    ],
+    "correctOrder": [
+      "jaya2",
+      "angkorwat",
+      "angkorthom",
+      "doido"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Thời kì Ăng-co bắt đầu năm 802. Ăng-co Vát xây ở thế kỉ XII, sớm hơn Ăng-co Thom. Việc dời đô diễn ra khi vương quốc suy yếu ở thế kỉ XV."
+  },
+  {
+    "id": "tg-sx-008",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Vương quốc Lào",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "phangum",
+        "text": "Pha Ngừm thống nhất các mường, lập nước Lan Xang"
+      },
+      {
+        "id": "laolum",
+        "text": "Người Lào Lùm di cư đến"
+      },
+      {
+        "id": "thatluong",
+        "text": "Thạt Luổng được xây dựng ở Viêng Chăn"
+      },
+      {
+        "id": "laothong",
+        "text": "Người Lào Thơng sinh sống ven sông Mê Công"
+      }
+    ],
+    "correctOrder": [
+      "laothong",
+      "laolum",
+      "phangum",
+      "thatluong"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Người Lào Thơng là cư dân đầu tiên. Người Lào Lùm đến vào thế kỉ XIII. Thạt Luổng được xây ở thế kỉ XVI."
+  },
+  {
+    "id": "tg-sx-009",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Thế giới trung đại (tổng hợp)",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "colombo",
+        "text": "C. Cô-lôm-bô đến châu Mĩ"
+      },
+      {
+        "id": "phuchung",
+        "text": "Phong trào Phục hưng bắt đầu ở I-ta-li-a"
+      },
+      {
+        "id": "luther",
+        "text": "Mác-tin Lu-thơ khởi xướng Cải cách tôn giáo"
+      }
+    ],
+    "correctOrder": [
+      "phuchung",
+      "colombo",
+      "luther"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Phục hưng bắt đầu từ thế kỉ XIV. Cô-lôm-bô đến châu Mĩ năm 1492, còn Lu-thơ bắt đầu cải cách năm 1517."
+  },
+  {
+    "id": "tg-sx-010",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Thế giới trung đại (tổng hợp)",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "deli",
+        "text": "Vương triều Đê-li thành lập ở Ấn Độ"
+      },
+      {
+        "id": "duong",
+        "text": "Nhà Đường thành lập ở Trung Quốc"
+      },
+      {
+        "id": "angkor",
+        "text": "Thời kì Ăng-co bắt đầu ở Cam-pu-chia"
+      },
+      {
+        "id": "tong",
+        "text": "Nhà Tống thành lập ở Trung Quốc"
+      }
+    ],
+    "correctOrder": [
+      "duong",
+      "angkor",
+      "tong",
+      "deli"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Em nhớ các năm: 618, 802, 960 và 1206."
+  },
+  {
+    "id": "tg-sx-011",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Thế giới trung đại (tổng hợp)",
+    "prompt": "Em hãy sắp xếp các sự kiện sau theo thứ tự thời gian, từ trước đến sau.",
+    "items": [
+      {
+        "id": "mogon",
+        "text": "Vương triều Mô-gôn thành lập ở Ấn Độ"
+      },
+      {
+        "id": "magienlan",
+        "text": "Ph. Ma-gien-lan bắt đầu chuyến đi vòng quanh Trái Đất"
+      },
+      {
+        "id": "luther",
+        "text": "Mác-tin Lu-thơ khởi xướng Cải cách tôn giáo"
+      },
+      {
+        "id": "minh",
+        "text": "Nhà Minh thành lập ở Trung Quốc"
+      }
+    ],
+    "correctOrder": [
+      "minh",
+      "luther",
+      "magienlan",
+      "mogon"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Nhà Minh có từ thế kỉ XIV. Ba sự kiện còn lại diễn ra gần nhau: 1517, 1519 và 1526."
+  },
+  {
+    "id": "tg-sx-012",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Em hãy sắp xếp các bước hình thành xã hội phong kiến Tây Âu theo đúng thứ tự.",
+    "items": [
+      {
+        "id": "diet",
+        "text": "Đế quốc Tây La Mã bị diệt vong"
+      },
+      {
+        "id": "vuongquoc",
+        "text": "Người Giéc-man lập ra nhiều vương quốc mới"
+      },
+      {
+        "id": "giaicap",
+        "text": "Hai giai cấp lãnh chúa và nông nô hình thành"
+      },
+      {
+        "id": "tranxuong",
+        "text": "Người Giéc-man từ phương Bắc tràn xuống lãnh thổ La Mã"
+      }
+    ],
+    "correctOrder": [
+      "tranxuong",
+      "diet",
+      "vuongquoc",
+      "giaicap"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Phải có cuộc xâm chiếm thì La Mã mới diệt vong. Giai cấp mới xuất hiện sau khi người Giéc-man chia ruộng đất."
+  },
+  {
+    "id": "tg-sx-013",
+    "type": "ORDER",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Em hãy sắp xếp quá trình ra đời của thành thị trung đại theo đúng thứ tự.",
+    "items": [
+      {
+        "id": "roi",
+        "text": "Thợ thủ công rời lãnh địa đến nơi đông người mở xưởng"
+      },
+      {
+        "id": "hinhthanh",
+        "text": "Các thành thị trung đại hình thành"
+      },
+      {
+        "id": "thidan",
+        "text": "Tầng lớp thị dân ra đời"
+      },
+      {
+        "id": "thucong",
+        "text": "Thủ công nghiệp phát triển, hàng hoá nhiều lên"
+      }
+    ],
+    "correctOrder": [
+      "thucong",
+      "roi",
+      "hinhthanh",
+      "thidan"
+    ],
+    "orderErrorCode": "B4",
+    "hint": "Có hàng hoá trước thì mới cần nơi buôn bán. Thị dân là người sống ở thành thị."
+  },
+  {
+    "id": "tg-sx-014",
+    "type": "MCQ",
+    "skill": "SX",
+    "level": 1,
+    "topic": "Thế giới trung đại (tổng hợp)",
+    "prompt": "Sự kiện nào dưới đây diễn ra sớm nhất?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ph. Ma-gien-lan đi vòng quanh Trái Đất",
+        "errorCode": "B4"
+      },
+      {
+        "id": "b",
+        "text": "Mác-tin Lu-thơ khởi xướng Cải cách tôn giáo",
+        "errorCode": "B4"
+      },
+      {
+        "id": "c",
+        "text": "C. Cô-lôm-bô đến châu Mĩ"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Em nhớ năm của từng sự kiện: 1492, 1517 và 1519 – 1522."
+  },
+  {
+    "id": "tg-sx-015",
+    "type": "MCQ",
+    "skill": "SX",
+    "level": 2,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Triều đại nào ở Trung Quốc ra đời ngay sau nhà Minh?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nhà Tống",
+        "errorCode": "B4"
+      },
+      {
+        "id": "b",
+        "text": "Nhà Nguyên",
+        "errorCode": "B4"
+      },
+      {
+        "id": "c",
+        "text": "Nhà Thanh"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Đường",
+        "errorCode": "B4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Nhà Nguyên có trước nhà Minh. Em tìm triều đại cuối cùng của Trung Quốc nhé."
+  },
+  {
+    "id": "tg-sx-016",
+    "type": "MCQ",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Thế giới trung đại (tổng hợp)",
+    "prompt": "Năm 802, thời kì Ăng-co ở Cam-pu-chia bắt đầu. Lúc đó, Trung Quốc đang dưới triều đại nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nhà Tống",
+        "errorCode": "A2"
+      },
+      {
+        "id": "b",
+        "text": "Nhà Đường"
+      },
+      {
+        "id": "c",
+        "text": "Nhà Nguyên",
+        "errorCode": "A2"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Minh",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Em so năm 802 với thời gian tồn tại của các triều đại: Đường (618 – 907), Tống (960 – 1279)…"
+  },
+  {
+    "id": "tg-sx-017",
+    "type": "MCQ",
+    "skill": "SX",
+    "level": 3,
+    "topic": "Thế giới trung đại (tổng hợp)",
+    "prompt": "Năm 1498, Va-xcô đơ Ga-ma đến Ấn Độ. Lúc đó, Trung Quốc đang dưới triều đại nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nhà Đường",
+        "errorCode": "A2"
+      },
+      {
+        "id": "b",
+        "text": "Nhà Minh"
+      },
+      {
+        "id": "c",
+        "text": "Nhà Tống",
+        "errorCode": "A2"
+      },
+      {
+        "id": "d",
+        "text": "Nhà Thanh",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Nhà Minh tồn tại từ năm 1368 đến năm 1644. Năm 1498 có nằm trong khoảng này không?"
+  },
+  {
+    "id": "tg-dd-001",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Phát kiến địa lí",
+    "prompt": "Câu nào dưới đây diễn đạt đúng và đủ ý về Va-xcô đơ Ga-ma?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Va-xcô đơ Ga-ma là nhà thám hiểm, năm 1498 đã đến được Ấn Độ bằng đường biển."
+      },
+      {
+        "id": "b",
+        "text": "Va-xcô đơ Ga-ma là người đầu tiên đến châu Mĩ năm 1492.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Va-xcô đơ Ga-ma là một người châu Âu rất nổi tiếng.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "d",
+        "text": "Va-xcô đơ Ga-ma năm 1498.",
+        "errorCode": "C2"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Câu tốt cần nói rõ ông là ai, làm được việc gì và vào năm nào."
+  },
+  {
+    "id": "tg-dd-002",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Câu nào dưới đây diễn đạt đúng và đủ ý về lãnh địa phong kiến?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lãnh địa là thành phố lớn, nơi thương nhân buôn bán.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Lãnh địa là vùng đất rộng lớn do.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "c",
+        "text": "Trong lãnh địa có nhiều cây cối và ao hồ.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "d",
+        "text": "Lãnh địa là vùng đất rộng lớn do lãnh chúa làm chủ, nông nô cày cấy và nộp tô thuế."
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Câu đúng phải nói được lãnh địa là gì, ai làm chủ, ai làm việc trong đó."
+  },
+  {
+    "id": "tg-dd-003",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Câu nào dưới đây diễn đạt đúng và đủ ý về thành thị trung đại?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thành thị trung đại có nhiều nhà cửa và đường phố.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "b",
+        "text": "Thành thị trung đại xuất hiện cuối thế kỉ XI, là nơi.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "c",
+        "text": "Thành thị trung đại là nơi nông nô cày cấy ruộng đất.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Thành thị trung đại xuất hiện cuối thế kỉ XI, là nơi thợ thủ công và thương nhân sinh sống, buôn bán."
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Em kiểm tra xem câu nào vừa hoàn chỉnh vừa nói đúng thành thị là nơi của ai, làm gì."
+  },
+  {
+    "id": "tg-dd-004",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Văn hoá Phục hưng",
+    "prompt": "Câu nào dưới đây diễn đạt đúng và đủ ý về phong trào Văn hoá Phục hưng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thời Phục hưng có rất nhiều người đi xem tranh.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "b",
+        "text": "Phục hưng là phong trào văn hoá mới, bắt đầu ở.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "c",
+        "text": "Phục hưng là phong trào văn hoá mới, bắt đầu ở I-ta-li-a từ thế kỉ XIV, đề cao con người."
+      },
+      {
+        "id": "d",
+        "text": "Phục hưng là phong trào đi tìm vùng đất mới bằng đường biển.",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Câu tốt cần nói được Phục hưng là gì, bắt đầu ở đâu, khi nào."
+  },
+  {
+    "id": "tg-dd-005",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Cải cách tôn giáo",
+    "prompt": "Câu nào dưới đây diễn đạt đúng và đủ ý về kết quả của Cải cách tôn giáo?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mác-tin Lu-thơ là người rất dũng cảm.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "b",
+        "text": "Sau Cải cách tôn giáo, đạo Thiên Chúa bị xoá bỏ hoàn toàn.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Sau Cải cách tôn giáo, đạo Thiên Chúa chia thành hai phái là Cựu giáo và Tân giáo (đạo Tin Lành)."
+      },
+      {
+        "id": "d",
+        "text": "Sau Cải cách tôn giáo, đạo Thiên Chúa chia thành.",
+        "errorCode": "C2"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Đề hỏi về kết quả. Em loại câu bị cụt và câu chỉ khen một người nhé."
+  },
+  {
+    "id": "tg-dd-006",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Câu nào dưới đây diễn đạt đúng và đủ ý về thơ Đường?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Người Trung Quốc rất thích đọc sách.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "b",
+        "text": "Thơ Đường rất phát triển, tiêu biểu là các nhà thơ Lý Bạch, Đỗ Phủ, Bạch Cư Dị."
+      },
+      {
+        "id": "c",
+        "text": "Thơ Đường nổi tiếng với bộ tiểu thuyết Tây du kí.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Thơ Đường rất phát triển, tiêu biểu là.",
+        "errorCode": "C2"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Tây du kí là tiểu thuyết thời Minh, không phải thơ. Em chọn câu hoàn chỉnh và nói đúng về thơ nhé."
+  },
+  {
+    "id": "tg-dd-007",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Ấn Độ thời trung đại",
+    "prompt": "Câu nào dưới đây diễn đạt đúng và đủ ý về lăng Ta-giơ Ma-han?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lăng Ta-giơ Ma-han ở Ấn Độ do vua Sa Gia-han của vương triều Mô-gôn cho xây để tưởng nhớ vợ."
+      },
+      {
+        "id": "b",
+        "text": "Lăng Ta-giơ Ma-han là đền thờ do vua Giay-a-vác-man II xây.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Lăng Ta-giơ Ma-han ở Ấn Độ do vua.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "d",
+        "text": "Lăng Ta-giơ Ma-han có rất nhiều khách du lịch.",
+        "errorCode": "C3"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Câu tốt cần nói được công trình ở đâu, ai xây và xây để làm gì."
+  },
+  {
+    "id": "tg-dd-008",
+    "type": "MCQ",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Vương quốc Campuchia",
+    "prompt": "Câu nào dưới đây diễn đạt đúng và đủ ý về Ăng-co Vát?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ăng-co Vát có rất nhiều bậc thang cao.",
+        "errorCode": "C3"
+      },
+      {
+        "id": "b",
+        "text": "Ăng-co Vát là ngôi chùa nổi tiếng của nước Lào.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Ăng-co Vát là quần thể đền tháp nổi tiếng của.",
+        "errorCode": "C2"
+      },
+      {
+        "id": "d",
+        "text": "Ăng-co Vát là quần thể đền tháp nổi tiếng của Cam-pu-chia, được xây dựng ở thời kì Ăng-co."
+      }
+    ],
+    "correctOptionId": "d",
+    "hint": "Em loại câu bị cụt, câu chỉ tả một chi tiết nhỏ, và câu nói sai nước nhé."
+  },
+  {
+    "id": "tg-dd-009",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Em hãy viết 2–3 câu giới thiệu về thành thị trung đại ở Tây Âu.",
+    "keyPoints": [
+      "Xuất hiện vào cuối thế kỉ XI",
+      "Do thủ công nghiệp phát triển, cần nơi buôn bán",
+      "Cư dân là thợ thủ công và thương nhân (thị dân)"
+    ],
+    "sampleAnswer": "Thành thị trung đại ở Tây Âu xuất hiện vào cuối thế kỉ XI, khi thủ công nghiệp phát triển và hàng hoá nhiều lên. Người sống ở thành thị chủ yếu là thợ thủ công và thương nhân, gọi là thị dân.",
+    "hint": "Em có thể viết theo 3 ý: thành thị có từ khi nào, vì sao có, và ai sống ở đó."
+  },
+  {
+    "id": "tg-dd-010",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Văn hoá Phục hưng",
+    "prompt": "Em hãy viết 2–3 câu giới thiệu về một nhân vật thời Phục hưng mà em thích.",
+    "keyPoints": [
+      "Nêu đúng tên nhân vật và lĩnh vực (văn học, hội hoạ, khoa học…)",
+      "Nêu đúng ít nhất một tác phẩm hoặc đóng góp của nhân vật đó"
+    ],
+    "sampleAnswer": "Em thích Lê-ô-na-đô đa Vin-xi, một danh hoạ nổi tiếng thời Phục hưng ở I-ta-li-a. Ông đã vẽ bức tranh \"Nàng Mô-na Li-sa\" và \"Bữa ăn tối cuối cùng\".",
+    "graderNote": "Chấp nhận các ghép đúng: Lê-ô-na-đô đa Vin-xi – Mô-na Li-sa, Bữa ăn tối cuối cùng; Sếch-xpia – Rô-mê-ô và Giu-li-ét, Hăm-lét; Xéc-van-tét – Đôn Ki-hô-tê; Cô-péc-ních – thuyết Mặt Trời là trung tâm; Mi-ken-lăng-giơ – nhà điêu khắc, hoạ sĩ.",
+    "hint": "Em có thể viết: \"Em thích… Ông là… Ông nổi tiếng với…\""
+  },
+  {
+    "id": "tg-dd-011",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Phát kiến địa lí",
+    "prompt": "Em hãy viết 2–3 câu kể về chuyến đi của Ph. Ma-gien-lan.",
+    "keyPoints": [
+      "Diễn ra từ năm 1519 đến năm 1522",
+      "Là chuyến đi vòng quanh Trái Đất đầu tiên bằng đường biển"
+    ],
+    "sampleAnswer": "Từ năm 1519 đến năm 1522, đoàn thám hiểm do Ph. Ma-gien-lan chỉ huy đã đi vòng quanh Trái Đất bằng đường biển. Đây là chuyến đi vòng quanh Trái Đất đầu tiên của loài người.",
+    "graderNote": "Chấp nhận nếu học sinh nêu thêm: Ma-gien-lan mất trên đường đi, đoàn của ông vẫn hoàn thành chuyến đi; hoặc chuyến đi cho thấy Trái Đất hình cầu.",
+    "hint": "Em nhớ: chuyến đi kéo dài mấy năm, và đoàn thám hiểm đã đi vòng quanh cái gì?"
+  },
+  {
+    "id": "tg-dd-012",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Em hãy viết 2–3 câu nêu một số thành tựu văn hoá tiêu biểu của Trung Quốc thời phong kiến.",
+    "keyPoints": [
+      "Văn học: thơ Đường (Lý Bạch, Đỗ Phủ…) hoặc tiểu thuyết Minh – Thanh (Tây du kí, Thuỷ hử…)",
+      "Kiến trúc: Tử Cấm Thành, Cố cung…; hoặc tư tưởng: Nho giáo là hệ tư tưởng chính thống",
+      "Kĩ thuật: giấy, kĩ thuật in, la bàn, thuốc súng"
+    ],
+    "sampleAnswer": "Trung Quốc thời phong kiến có thơ Đường nổi tiếng với Lý Bạch, Đỗ Phủ và các tiểu thuyết lớn như Tây du kí, Thuỷ hử. Về kiến trúc có Tử Cấm Thành rất tráng lệ. Người Trung Quốc còn sáng tạo ra giấy, la bàn, thuốc súng và kĩ thuật in.",
+    "graderNote": "Chỉ cần nêu đúng 2 lĩnh vực có ví dụ cụ thể là đạt.",
+    "hint": "Em chọn 2–3 lĩnh vực: văn học, kiến trúc, phát minh… và nêu ví dụ cho mỗi lĩnh vực."
+  },
+  {
+    "id": "tg-dd-013",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 2,
+    "topic": "Ấn Độ thời trung đại",
+    "prompt": "Em hãy viết 2–3 câu nêu thành tựu văn hoá tiêu biểu của Ấn Độ thời trung đại.",
+    "keyPoints": [
+      "Chữ Phạn được hoàn chỉnh, dùng để sáng tác văn học",
+      "Văn học: vở kịch Sơ-kun-tơ-la của Ka-li-đa-sa",
+      "Tôn giáo: Hin-đu giáo, Phật giáo, Hồi giáo; kiến trúc đền chùa, lăng mộ (ví dụ lăng Ta-giơ Ma-han)"
+    ],
+    "sampleAnswer": "Thời trung đại, chữ Phạn ở Ấn Độ đạt đến mức hoàn chỉnh và được dùng để sáng tác văn học, như vở kịch Sơ-kun-tơ-la của Ka-li-đa-sa. Ấn Độ còn có nhiều đền chùa, lăng mộ đẹp gắn với các tôn giáo như Hin-đu giáo, Phật giáo, Hồi giáo.",
+    "graderNote": "Chỉ cần nêu đúng 2 ý có ví dụ là đạt.",
+    "hint": "Em có thể nhắc đến chữ viết, văn học, tôn giáo hoặc kiến trúc."
+  },
+  {
+    "id": "tg-dd-014",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Đông Nam Á thời trung đại",
+    "prompt": "Em hãy viết 2–3 câu nêu thành tựu văn hoá của Đông Nam Á từ nửa sau thế kỉ X đến nửa đầu thế kỉ XVI.",
+    "keyPoints": [
+      "Tôn giáo: Phật giáo phát triển, Hồi giáo du nhập",
+      "Chữ viết: chữ Thái, chữ Lào, chữ Nôm ra đời",
+      "Kiến trúc: đền tháp Ăng-co (Cam-pu-chia), Chùa Vàng (Thái Lan)…"
+    ],
+    "sampleAnswer": "Ở Đông Nam Á thời kì này, Phật giáo phát triển mạnh và Hồi giáo bắt đầu du nhập. Nhiều nước có chữ viết riêng như chữ Thái, chữ Lào, chữ Nôm của người Việt. Nhiều đền tháp nổi tiếng được xây dựng, tiêu biểu là Ăng-co Vát ở Cam-pu-chia.",
+    "graderNote": "Chỉ cần nêu đúng 2 lĩnh vực có ví dụ là đạt.",
+    "hint": "Em có thể viết theo 3 ý: tôn giáo, chữ viết, kiến trúc."
+  },
+  {
+    "id": "tg-dd-015",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 1,
+    "topic": "Vương quốc Lào",
+    "prompt": "Em hãy viết 2–3 câu giới thiệu về vương quốc Lan Xang.",
+    "keyPoints": [
+      "Pha Ngừm thống nhất các mường, lập ra Lan Xang vào giữa thế kỉ XIV",
+      "Lan Xang nghĩa là \"Triệu Voi\"",
+      "Thịnh vượng ở thế kỉ XV – XVII"
+    ],
+    "sampleAnswer": "Vào giữa thế kỉ XIV, Pha Ngừm thống nhất các mường của người Lào, lập ra nước Lan Xang, nghĩa là \"Triệu Voi\". Lan Xang phát triển thịnh vượng ở thế kỉ XV – XVII.",
+    "graderNote": "Chấp nhận mốc năm 1353 (theo SGK) hoặc 1354.",
+    "hint": "Em có thể viết: ai lập ra, tên nước có nghĩa là gì, và nước phát triển mạnh vào lúc nào."
+  },
+  {
+    "id": "tg-dd-016",
+    "type": "WRITE",
+    "skill": "DD",
+    "level": 3,
+    "topic": "Vương quốc Campuchia",
+    "prompt": "Em hãy viết 2–3 câu giải thích vì sao thời Ăng-co được xem là thời kì phát triển rực rỡ của Cam-pu-chia.",
+    "keyPoints": [
+      "Đất nước thống nhất, ổn định; nhà nước mạnh",
+      "Kinh tế phát triển: đào hồ, kênh trữ nước tưới ruộng; thủ công (trang sức, chạm khắc đá)",
+      "Văn hoá rực rỡ: chữ Khơ-me hoàn chỉnh, đền tháp Ăng-co Vát, Ăng-co Thom"
+    ],
+    "sampleAnswer": "Thời Ăng-co, Cam-pu-chia thống nhất và ổn định, nhà nước cho đào nhiều hồ, kênh để tưới ruộng nên nông nghiệp phát triển. Người Khơ-me còn hoàn thiện chữ viết và xây dựng những công trình tuyệt đẹp như Ăng-co Vát, Ăng-co Thom.",
+    "graderNote": "Chỉ cần nêu đúng 2 trong 3 ý là đạt.",
+    "hint": "Em có thể nói về đất nước, kinh tế và văn hoá thời Ăng-co."
+  },
+  {
+    "id": "tg-ln-001",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Em hãy nói cho bạn nghe: lãnh chúa và nông nô là ai trong xã hội phong kiến Tây Âu?",
+    "keyPoints": [
+      "Lãnh chúa là người làm chủ lãnh địa, sống sung sướng",
+      "Nông nô cày cấy ruộng đất, nộp tô thuế, sống nghèo khổ"
+    ],
+    "sampleAnswer": "Lãnh chúa là người làm chủ lãnh địa, có nhiều quyền và sống rất sung sướng. Nông nô là người nhận ruộng của lãnh chúa để cày cấy, phải nộp tô thuế nên sống nghèo khổ.",
+    "hint": "Em nói lần lượt: lãnh chúa là ai, rồi nông nô là ai."
+  },
+  {
+    "id": "tg-ln-002",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Phát kiến địa lí",
+    "prompt": "Em hãy kể ngắn gọn về chuyến đi năm 1492 của C. Cô-lôm-bô.",
+    "keyPoints": [
+      "Năm 1492",
+      "Cô-lôm-bô muốn tìm đường sang phương Đông (Ấn Độ)",
+      "Ông đến được châu Mĩ"
+    ],
+    "sampleAnswer": "Năm 1492, C. Cô-lôm-bô đi thuyền về phía tây để tìm đường sang phương Đông. Ông đến được một vùng đất mới mà ông tưởng là Ấn Độ, nhưng thật ra đó là châu Mĩ.",
+    "graderNote": "Chấp nhận nếu học sinh nói \"tìm ra châu Mĩ\" mà không nêu ý định tìm đường sang Ấn Độ.",
+    "hint": "Em nói theo 3 ý: năm nào, ông muốn đi đâu, và thật ra ông đã đến đâu."
+  },
+  {
+    "id": "tg-ln-003",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Cải cách tôn giáo",
+    "prompt": "Em hãy nói ngắn gọn về Mác-tin Lu-thơ và phong trào Cải cách tôn giáo.",
+    "keyPoints": [
+      "Mác-tin Lu-thơ khởi xướng cải cách ở Đức năm 1517",
+      "Phê phán Giáo hội, đòi bỏ lễ nghi phiền toái, quay về giáo lí ban đầu",
+      "Kết quả: đạo Thiên Chúa chia thành Cựu giáo và Tân giáo"
+    ],
+    "sampleAnswer": "Năm 1517, Mác-tin Lu-thơ ở Đức đứng lên phê phán Giáo hội Thiên Chúa giáo. Ông đòi bỏ những lễ nghi phiền toái và quay về giáo lí ban đầu. Sau đó, đạo Thiên Chúa chia thành Cựu giáo và Tân giáo.",
+    "hint": "Em nói: ông là ai, ông làm gì, và kết quả ra sao."
+  },
+  {
+    "id": "tg-ln-004",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Em hãy kể tên hai nhà thơ thời Đường và hai bộ tiểu thuyết thời Minh – Thanh mà em biết.",
+    "keyPoints": [
+      "Hai nhà thơ thời Đường: Lý Bạch, Đỗ Phủ, Bạch Cư Dị (chọn 2)",
+      "Hai bộ tiểu thuyết Minh – Thanh: Tây du kí, Thuỷ hử, Tam quốc diễn nghĩa, Hồng lâu mộng (chọn 2)"
+    ],
+    "sampleAnswer": "Hai nhà thơ thời Đường là Lý Bạch và Đỗ Phủ. Hai bộ tiểu thuyết thời Minh – Thanh là Tây du kí và Thuỷ hử.",
+    "hint": "Em nhớ lại bài thơ \"Tĩnh dạ tứ\" và chuyện thầy trò Đường Tăng nhé."
+  },
+  {
+    "id": "tg-ln-005",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 3,
+    "topic": "Ấn Độ thời trung đại",
+    "prompt": "Theo em, vì sao vua A-cơ-ba được nhớ đến là một vị vua giỏi của Ấn Độ?",
+    "keyPoints": [
+      "Có nhiều cải cách tiến bộ về chính trị, kinh tế (chia tỉnh, đo đạc ruộng, định thuế hợp lí)",
+      "Xây dựng khối hoà hợp dân tộc, không phân biệt chủng tộc, tôn giáo",
+      "Nhờ đó Ấn Độ thịnh vượng"
+    ],
+    "sampleAnswer": "Vua A-cơ-ba có nhiều cải cách tiến bộ, như đo đạc lại ruộng đất và định mức thuế hợp lí. Ông xây dựng khối hoà hợp dân tộc, không phân biệt chủng tộc. Nhờ vậy Ấn Độ thời ông rất thịnh vượng.",
+    "hint": "Em nghĩ xem ông đã làm gì cho đất nước và cho người dân, rồi kết quả ra sao."
+  },
+  {
+    "id": "tg-ln-006",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Ấn Độ thời trung đại",
+    "prompt": "Em hãy nói về các tôn giáo ở Ấn Độ thời trung đại.",
+    "keyPoints": [
+      "Đạo Bà La Môn phát triển thành Hin-đu giáo",
+      "Phật giáo phát triển mạnh thời Gúp-ta",
+      "Hồi giáo du nhập và phát triển thời Đê-li"
+    ],
+    "sampleAnswer": "Ở Ấn Độ thời trung đại, đạo Bà La Môn phát triển thành Hin-đu giáo. Phật giáo phát triển mạnh dưới thời Gúp-ta. Đến thời Đê-li, Hồi giáo du nhập và phát triển.",
+    "graderNote": "Chỉ cần nêu đúng 2 tôn giáo kèm thông tin là đạt.",
+    "hint": "Em có thể nói về ba tôn giáo: Hin-đu giáo, Phật giáo và Hồi giáo."
+  },
+  {
+    "id": "tg-ln-007",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 3,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Em hãy so sánh kinh tế của lãnh địa phong kiến với kinh tế của thành thị trung đại.",
+    "keyPoints": [
+      "Lãnh địa: chủ yếu là nông nghiệp, tự sản xuất đủ dùng (tự cấp, tự túc)",
+      "Thành thị: chủ yếu là thủ công nghiệp và buôn bán"
+    ],
+    "sampleAnswer": "Lãnh địa sống chủ yếu bằng nông nghiệp, hầu như tự làm ra mọi thứ cần dùng, ít trao đổi với bên ngoài. Còn thành thị sống chủ yếu bằng nghề thủ công và buôn bán.",
+    "hint": "Em nói về lãnh địa trước: người ta làm nghề gì? Rồi đến thành thị: người ta làm nghề gì?"
+  },
+  {
+    "id": "tg-ln-008",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Em hãy kể tên các triều đại phong kiến Trung Quốc từ nhà Đường đến nhà Thanh theo thứ tự.",
+    "keyPoints": [
+      "Đường – Tống – Nguyên – Minh – Thanh (đúng thứ tự)"
+    ],
+    "sampleAnswer": "Các triều đại lần lượt là: nhà Đường, nhà Tống, nhà Nguyên, nhà Minh và nhà Thanh.",
+    "graderNote": "Chấp nhận nếu học sinh nêu thêm thời Ngũ đại thập quốc giữa Đường và Tống.",
+    "hint": "Em có thể nhớ theo câu: Đường – Tống – Nguyên – Minh – Thanh."
+  },
+  {
+    "id": "tg-ln-009",
+    "type": "SPEAK",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Vương quốc Lào",
+    "prompt": "Em hãy giới thiệu ngắn gọn về văn hoá của người Lào thời Lan Xang.",
+    "keyPoints": [
+      "Có chữ viết riêng",
+      "Nhiều công trình Phật giáo, tiêu biểu là Thạt Luổng",
+      "Yêu ca hát, múa; điệu múa tiêu biểu là Lăm-vông"
+    ],
+    "sampleAnswer": "Người Lào thời Lan Xang đã có chữ viết riêng. Họ xây nhiều công trình Phật giáo, nổi tiếng nhất là Thạt Luổng. Người Lào rất thích ca hát, nhảy múa, nhất là điệu Lăm-vông.",
+    "hint": "Em có thể nói về chữ viết, công trình kiến trúc và ca múa."
+  },
+  {
+    "id": "tg-ln-010",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Phát kiến địa lí",
+    "prompt": "Bạn hỏi em: \"Cô-lôm-bô đến châu Mĩ vào năm nào?\" Em trả lời thế nào cho đúng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Năm 1492, Cô-lôm-bô đến châu Mĩ."
+      },
+      {
+        "id": "b",
+        "text": "Năm 1519, Cô-lôm-bô đến châu Mĩ.",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Năm 476, Cô-lôm-bô đến châu Mĩ.",
+        "errorCode": "A2"
+      },
+      {
+        "id": "d",
+        "text": "Năm 1498, Cô-lôm-bô đến châu Mĩ.",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Năm 1498 là năm Va-xcô đơ Ga-ma đến Ấn Độ. Chuyến đi của Cô-lôm-bô sớm hơn một chút."
+  },
+  {
+    "id": "tg-ln-011",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Đông Nam Á thời trung đại",
+    "prompt": "Bạn hỏi em: \"Chữ Thái được tạo ra dựa trên chữ gì?\" Em trả lời thế nào cho đúng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Chữ Thái được tạo ra trên cơ sở chữ Phạn của Ấn Độ."
+      },
+      {
+        "id": "b",
+        "text": "Chữ Thái được tạo ra trên cơ sở chữ La-tinh.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Chữ Thái được tạo ra trên cơ sở chữ Hán.",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Chữ Nôm của người Việt mới dựa trên chữ Hán. Còn chữ Thái thì chịu ảnh hưởng của nước nào?"
+  },
+  {
+    "id": "tg-ln-012",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Khi thuyết trình về các phát minh lớn của Trung Quốc thời xưa, em nên kể những gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Giấy, la bàn, máy hơi nước và thuốc súng",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Kính thiên văn, la bàn, giấy và đồng hồ",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Giấy, kĩ thuật in, la bàn và thuốc súng"
+      },
+      {
+        "id": "d",
+        "text": "Lụa, gốm, chè và giấy",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Có bốn phát minh nổi tiếng. Máy hơi nước và kính thiên văn ra đời ở châu Âu đó em."
+  },
+  {
+    "id": "tg-ln-013",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 2,
+    "topic": "Cải cách tôn giáo",
+    "prompt": "Bạn hỏi em: \"Sau Cải cách tôn giáo, đạo Thiên Chúa thay đổi thế nào?\" Em trả lời thế nào cho đúng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Đạo Thiên Chúa trở thành Hồi giáo.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "b",
+        "text": "Đạo Thiên Chúa chia thành hai phái: Cựu giáo và Tân giáo (đạo Tin Lành)."
+      },
+      {
+        "id": "c",
+        "text": "Đạo Thiên Chúa bị xoá bỏ ở châu Âu.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Đạo Thiên Chúa không có gì thay đổi.",
+        "errorCode": "A4"
+      }
+    ],
+    "correctOptionId": "b",
+    "hint": "Cải cách tôn giáo không xoá bỏ đạo Thiên Chúa. Em nhớ tên của giáo phái mới nhé."
+  },
+  {
+    "id": "tg-ln-014",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 3,
+    "topic": "Tây Âu thời trung đại",
+    "prompt": "Bạn nói: \"Lãnh địa phong kiến sống chủ yếu nhờ buôn bán.\" Em sẽ sửa lại thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lãnh địa sống chủ yếu bằng nông nghiệp, tự làm ra hầu hết những thứ cần dùng."
+      },
+      {
+        "id": "b",
+        "text": "Lãnh địa sống nhờ vàng bạc mang về từ châu Mĩ.",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Lãnh địa sống chủ yếu nhờ buôn bán với thành thị.",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Lãnh địa sống nhờ các công trường thủ công lớn.",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Em nhớ: trong lãnh địa, nông nô làm công việc gì là chính? Người trong lãnh địa có hay mua bán với bên ngoài không?"
+  },
+  {
+    "id": "tg-ln-015",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 3,
+    "topic": "Trung Quốc thời trung đại",
+    "prompt": "Bạn nói: \"Tử Cấm Thành được xây từ thời nhà Đường.\" Em sẽ sửa lại thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tử Cấm Thành được xây dựng dưới thời nhà Tống.",
+        "errorCode": "A2"
+      },
+      {
+        "id": "b",
+        "text": "Tử Cấm Thành được xây dựng dưới thời nhà Thanh.",
+        "errorCode": "A2"
+      },
+      {
+        "id": "c",
+        "text": "Tử Cấm Thành được xây dựng dưới thời nhà Minh."
+      },
+      {
+        "id": "d",
+        "text": "Bạn nói đúng, không cần sửa.",
+        "errorCode": "A2"
+      }
+    ],
+    "correctOptionId": "c",
+    "hint": "Tử Cấm Thành ở Bắc Kinh. Triều đại nào dời kinh đô về Bắc Kinh sau khi đánh đuổi nhà Nguyên?"
+  },
+  {
+    "id": "tg-ln-016",
+    "type": "MCQ",
+    "skill": "LN",
+    "level": 1,
+    "topic": "Vương quốc Lào",
+    "prompt": "Bạn hỏi em: \"Tên nước Lan Xang có nghĩa là gì?\" Em trả lời thế nào cho đúng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lan Xang có nghĩa là \"Triệu Voi\"."
+      },
+      {
+        "id": "b",
+        "text": "Lan Xang có nghĩa là \"Đất nước Mặt Trời\".",
+        "errorCode": "A4"
+      },
+      {
+        "id": "c",
+        "text": "Lan Xang có nghĩa là \"Dòng sông lớn\".",
+        "errorCode": "A4"
+      },
+      {
+        "id": "d",
+        "text": "Lan Xang là tên của người lập ra nước Lào.",
+        "errorCode": "A1"
+      }
+    ],
+    "correctOptionId": "a",
+    "hint": "Con vật này rất to, có vòi dài, và được người Lào rất quý."
+  }
+]

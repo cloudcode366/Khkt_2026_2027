@@ -136,3 +136,34 @@ describe('mock api + dữ liệu mẫu', () => {
     await expect(api.accounts.listStudents(cls.id)).rejects.toThrow();
   });
 });
+
+describe('mock ngân hàng câu hỏi', () => {
+  const mcq = (id = '') => ({
+    id, type: 'MCQ' as const, skill: 'NB' as const, level: 1 as const, topic: 'Bài nhập thử', prompt: 'Ai dời đô?',
+    options: [{ id: 'a', text: 'Lý Công Uẩn' }, { id: 'b', text: 'Lê Hoàn' }, { id: 'c', text: 'Ngô Quyền' }],
+    correctOptionId: 'a',
+  });
+
+  it('nhập (xem trước → thật), lọc theo chủ đề, ẩn/hiện', async () => {
+    const api = createMockApi();
+    await api.auth.login(TEACHER.username, DEFAULT_PASSWORD);
+    const before = (await api.questions.list()).length;
+
+    const dry = await api.questions.import([mcq(), mcq('q-nb-1'), { ...mcq(), options: [] }], true);
+    expect(dry.created).toBe(0);
+    expect([...new Set(dry.errors.map((e) => e.row))]).toEqual([2, 3]);
+
+    const ok = await api.questions.import([mcq(), mcq('gv-tu-dat')], false);
+    expect(ok.created).toBe(2);
+    expect(ok.questions[0].id).toMatch(/^gv-[0-9a-f]{8}$/);
+    expect(ok.questions[0].options![1].errorCode).toBe('A1');
+    expect(await api.questions.list()).toHaveLength(before + 2);
+    expect(await api.questions.list({ topic: 'bài nhập thử' })).toHaveLength(2);
+    expect(await api.questions.topics()).toContain('Bài nhập thử');
+
+    const hidden = await api.questions.setHidden('gv-tu-dat', true);
+    expect(hidden).toMatchObject({ hidden: true, createdBy: TEACHER.id, attemptCount: 0 });
+    expect(await api.questions.list()).toHaveLength(before + 1);
+    expect((await api.questions.list({ includeHidden: true })).find((i) => i.question.id === 'gv-tu-dat')?.hidden).toBe(true);
+  });
+});

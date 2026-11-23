@@ -6,7 +6,9 @@ import type {
   EditedPlan,
   ErrorCode,
   Proposal,
+  Level,
   Question,
+  QuestionType,
   RubricScore,
   SkillCode,
   SkillScores,
@@ -198,9 +200,54 @@ export interface AccountApi {
   updateClass(classId: string, changes: { name?: string; teacherId?: string }): Promise<ClassRoom>;
 }
 
+/** Một câu trong trang Ngân hàng câu hỏi. */
+export interface QuestionBankItem {
+  question: Question;
+  /** Câu bị ẩn: không giao trong luyện tập nữa (bài làm cũ giữ nguyên). */
+  hidden: boolean;
+  /** Số bài làm học sinh đã nộp cho câu này. */
+  attemptCount: number;
+  /** Mã người nhập; không có = nội dung có sẵn. */
+  createdBy?: string;
+  /** ISO. */
+  createdAt?: string;
+}
+
+export interface QuestionFilter {
+  topic?: string;
+  skill?: SkillCode;
+  level?: Level;
+  type?: QuestionType;
+  includeHidden?: boolean;
+}
+
+/** Lỗi nhập theo câu. `row` = thứ tự câu trong mảng gửi lên (từ 1), không phải số dòng Excel. */
+export interface ImportError {
+  row: number;
+  message: string;
+}
+
+export interface ImportResult {
+  /** Số câu đã thêm (dryRun: số câu sẽ thêm). Có lỗi thì không thêm câu nào. */
+  created: number;
+  errors: ImportError[];
+  /** Các câu hợp lệ đã chuẩn hoá (kèm mã tự sinh). */
+  questions: Question[];
+}
+
+/** Ngân hàng câu hỏi (giáo viên, ban giám hiệu). */
+export interface QuestionBankApi {
+  list(filter?: QuestionFilter): Promise<QuestionBankItem[]>;
+  topics(): Promise<string[]>;
+  /** `dryRun` = chỉ kiểm tra (xem trước). Mã câu để trống thì server tự sinh. Tối đa 500 câu. */
+  import(questions: Question[], dryRun: boolean): Promise<ImportResult>;
+  setHidden(questionId: string, hidden: boolean): Promise<QuestionBankItem>;
+}
+
 export interface Api {
   auth: AuthApi;
   accounts: AccountApi;
+  questions: QuestionBankApi;
   classes: ClassApi;
   reviews: ReviewApi;
   proposals: ProposalApi;

@@ -52,6 +52,9 @@ public static class ApiEndpoints
                 .ToList());
         });
 
+        api.MapGet("/practice/session", async (ClaimsPrincipal p, AccessService access, PracticeService svc, CancellationToken ct) =>
+            await svc.GetSessionAsync(await access.RequireUser(p, ct), ct));
+
         api.MapPost("/attempts", async (AttemptDto body, ClaimsPrincipal p, AccessService access, AttemptService svc, CancellationToken ct) =>
         {
             var r = (await svc.IngestAsync(await access.RequireUser(p, ct), [body], ct))[0];
@@ -122,6 +125,17 @@ public static class ApiEndpoints
 
         api.MapPost("/proposals/{id}/decision", async (string id, DecisionRequest body, ClaimsPrincipal p, AccessService access, ProposalService svc, CancellationToken ct) =>
             await svc.DecideAsync(await access.RequireUser(p, ct), id, body, ct));
+
+        // ---------------- Ngân hàng câu hỏi (GV, BGH) ----------------
+        api.MapGet("/questions", async ([FromQuery] string? topic, [FromQuery] SkillCode? skill, [FromQuery] int? level, [FromQuery] QuestionType? type,
+                [FromQuery] bool? includeHidden, ClaimsPrincipal p, AccessService access, QuestionBankService svc, CancellationToken ct) =>
+            await svc.ListAsync(await access.RequireUser(p, ct), new QuestionFilter(topic, skill, level, type, includeHidden ?? false), ct));
+        api.MapGet("/questions/topics", async (ClaimsPrincipal p, AccessService access, QuestionBankService svc, CancellationToken ct) =>
+            await svc.TopicsAsync(await access.RequireUser(p, ct), ct));
+        api.MapPost("/questions/import", async (ImportRequest body, ClaimsPrincipal p, AccessService access, QuestionBankService svc, CancellationToken ct) =>
+            await svc.ImportAsync(await access.RequireUser(p, ct), body, ct));
+        api.MapPut("/questions/{id}/hidden", async (string id, HiddenRequest body, ClaimsPrincipal p, AccessService access, QuestionBankService svc, CancellationToken ct) =>
+            await svc.SetHiddenAsync(await access.RequireUser(p, ct), id, body, ct));
 
         // ---------------- Quản lý tài khoản, lớp ----------------
         api.MapGet("/classes/{id}/students", async (string id, ClaimsPrincipal p, AccessService access, AccountService svc, CancellationToken ct) =>

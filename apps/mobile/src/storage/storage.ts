@@ -32,5 +32,6 @@ export const StorageKeys = {
   attempts: (studentId: string) => `attempts.v1.${studentId}`,
   snapshot: (studentId: string) => `snapshot.v1.${studentId}`,
   audioQueue: (studentId: string) => `audioQueue.v1.${studentId}`,
+  practice: (studentId: string) => `practice.v1.${studentId}`,
   mockServer: 'mockServer.v1',
 };

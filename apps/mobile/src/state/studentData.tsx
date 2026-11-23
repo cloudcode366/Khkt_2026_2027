@@ -1,13 +1,16 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { api, ApiError, Assessment, GradingUpdate, RealtimeConnection } from '../api';
+import { api, ApiError, Assessment, GradingUpdate, PracticeSession, RealtimeConnection } from '../api';
 import { DifficultyState, initialDifficulty, nextDifficulty } from '../domain/difficulty';
 import { AttemptAnswer, buildAttempt } from '../domain/grading';
+import { completedThisWeek, mergePracticeSession, PracticeProgress as PracticeProgressOf } from '../domain/practice';
 import type { Attempt, Question, WeeklySnapshot } from '../domain/types';
 import { isOnline, subscribeNetwork, useOnline } from '../net/network';
 import { audioFileExists, deleteAudioFile } from '../storage/audioFiles';
 import { loadJson, saveJson, saveManyJson, StorageKeys } from '../storage/storage';
 import { useSession } from './session';
 import { applyGradingUpdates, applySubmitResults, AudioUpload, audioToUpload, pendingGradingIds, uploadedAudio } from './syncLogic';
+
+export type PracticeProgress = PracticeProgressOf<PracticeSession>;
 
 export interface Progress {
   assessmentId: string;
@@ -31,6 +34,20 @@ interface StudentDataValue {
   syncing: boolean;
   syncNow(): void;
   snapshot: WeeklySnapshot | null;
+
+  // ---- Luyện tập (sau bài đầu vào) ----
+  /** Phiên luyện tập đã lưu trên máy (null = chưa tải lần nào). */
+  practice: PracticeProgress | null;
+  /** Số bài đã làm trong tuần của phiên (gồm cả bài chưa gửi). */
+  practiceCompleted: number;
+  practiceLoading: boolean;
+  practiceError: string | null;
+  /** Tải lại phiên luyện tập (cần mạng). Trả tiến độ luyện tập mới nhất (kể cả khi tải không được). */
+  refreshPractice(): Promise<PracticeProgress | null>;
+  /** Hết kho câu: bắt đầu vòng mới (câu làm lâu nhất được làm lại), có mạng thì tải kho mới. Trả tiến độ mới nhất. */
+  restartPracticeRound(): Promise<PracticeProgress | null>;
+  /** Giống recordAnswer nhưng cho bài luyện tập: cùng đường chấm / lưu / đồng bộ. */
+  recordPracticeAnswer(question: Question, answer: AttemptAnswer, startedAt: string): Promise<Attempt>;
 }
 
 const StudentDataContext = createContext<StudentDataValue | null>(null);
@@ -56,6 +73,13 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
   const [attempts, setAttemptsState] = useState<Attempt[]>([]);
   const [syncing, setSyncing] = useState(false);
   const [snapshot, setSnapshot] = useState<WeeklySnapshot | null>(null);
+  const [practice, setPractice] = useState<PracticeProgress | null>(null);
+  const [practiceLoading, setPracticeLoading] = useState(false);
+  const [practiceError, setPracticeError] = useState<string | null>(null);
+  const practiceRef = useRef<PracticeProgress | null>(null);
+  // Mỗi lần mở app tải lại phiên luyện tập một lần (giáo viên có thể vừa duyệt kế hoạch mới)
+  const practiceFetchedRef = useRef(false);
+  const practiceInFlightRef = useRef(false);
 
   // Nguồn sự thật cho attempts (tránh ghi đè lẫn nhau giữa UI và vòng đồng bộ)
   const attemptsRef = useRef<Attempt[]>([]);
@@ -92,15 +116,19 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     if (!studentId) return;
     (async () => {
-      const [a, p, list, snap, audioQueue] = await Promise.all([
+      const [a, p, list, snap, audioQueue, pr] = await Promise.all([
         loadJson<Assessment>(StorageKeys.assessment),
         loadJson<Progress>(StorageKeys.progress(studentId)),
         loadJson<Attempt[]>(StorageKeys.attempts(studentId)),
         loadJson<WeeklySnapshot>(StorageKeys.snapshot(studentId)),
         loadJson<AudioUpload[]>(StorageKeys.audioQueue(studentId)),
+        loadJson<PracticeProgress>(StorageKeys.practice(studentId)),
       ]);
       if (cancelled) return;
       setAssessment(a);
+      practiceRef.current = pr;
+      practiceFetchedRef.current = false;
+      setPractice(pr);
       progressRef.current = p;
       setProgress(p);
       attemptsRef.current = list ?? [];
@@ -157,6 +185,29 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
     return subscribeNetwork(tryFetch);
   }, [loaded, studentId, assessment, downloading, snapshot, downloadAssessment]);
 
+  /**
+   * Chấm (nếu được) + thêm bài làm vào danh sách + hàng đợi ghi âm (câu SPEAK). Trả các khoá cần lưu để người gọi ghi
+   * cùng một lần với tiến độ của mình. Dùng chung cho bài đầu vào và luyện tập (cùng đường chấm / đồng bộ).
+   */
+  const appendAttempt = useCallback((sid: string, question: Question, answer: AttemptAnswer, startedAt: string) => {
+    const attempt = buildAttempt({ id: newId(), studentId: sid, question, answer, startedAt, submittedAt: new Date().toISOString() });
+    const nextAttempts = [...attemptsRef.current, attempt];
+    // Câu nói: giữ file ghi âm trên máy tới khi gửi được lên server
+    const audioUri = attempt.answer.audioUri;
+    const nextAudio =
+      question.type === 'SPEAK' && audioUri && attempt.gradingStatus === 'PENDING'
+        ? [...audioQueueRef.current, { attemptId: attempt.id, fileUri: audioUri }]
+        : audioQueueRef.current;
+    attemptsRef.current = nextAttempts;
+    audioQueueRef.current = nextAudio;
+    setAttemptsState(nextAttempts);
+    const entries: [string, unknown][] = [
+      [StorageKeys.attempts(sid), nextAttempts],
+      [StorageKeys.audioQueue(sid), nextAudio],
+    ];
+    return { attempt, entries };
+  }, []);
+
   const recordAnswer = useCallback(
     async (question: Question, answer: AttemptAnswer, startedAt: string) => {
       if (!studentId || !assessment) throw new Error('Chưa sẵn sàng');
@@ -166,8 +217,7 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
         const existing = attemptsRef.current.find((a) => a.questionId === question.id);
         if (existing) return existing;
       }
-      const attempt = buildAttempt({ id: newId(), studentId, question, answer, startedAt, submittedAt: new Date().toISOString() });
-      const nextAttempts = [...attemptsRef.current, attempt];
+      const { attempt, entries } = appendAttempt(studentId, question, answer, startedAt);
 
       const answeredIds = [...prev.answeredIds, question.id];
       // Độ khó chỉ tính theo câu MCQ/ORDER (design.md mục 3)
@@ -178,28 +228,82 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
       const finished = answeredIds.length >= assessment.questions.length;
       const next: Progress = { ...prev, answeredIds, difficulty, finishedAt: finished ? new Date().toISOString() : undefined };
 
-      // Câu nói: giữ file ghi âm trên máy tới khi gửi được lên server
-      const audioUri = attempt.answer.audioUri;
-      const nextAudio =
-        question.type === 'SPEAK' && audioUri && attempt.gradingStatus === 'PENDING'
-          ? [...audioQueueRef.current, { attemptId: attempt.id, fileUri: audioUri }]
-          : audioQueueRef.current;
-
-      attemptsRef.current = nextAttempts;
       progressRef.current = next;
-      audioQueueRef.current = nextAudio;
-      setAttemptsState(nextAttempts);
       setProgress(next);
       // Lưu bài làm, tiến độ và hàng đợi ghi âm cùng lúc: app bị tắt giữa chừng cũng không bị lệch
-      await saveManyJson([
-        [StorageKeys.attempts(studentId), nextAttempts],
-        [StorageKeys.progress(studentId), next],
-        [StorageKeys.audioQueue(studentId), nextAudio],
-      ]);
+      await saveManyJson([...entries, [StorageKeys.progress(studentId), next]]);
       return attempt;
     },
-    [studentId, assessment],
+    [studentId, assessment, appendAttempt],
   );
+
+  const commitPractice = useCallback(
+    async (next: PracticeProgress) => {
+      practiceRef.current = next;
+      setPractice(next);
+      if (studentId) await saveJson(StorageKeys.practice(studentId), next);
+    },
+    [studentId],
+  );
+
+  const refreshPractice = useCallback(async () => {
+    if (!studentId || practiceInFlightRef.current) return practiceRef.current;
+    practiceInFlightRef.current = true;
+    setPracticeLoading(true);
+    setPracticeError(null);
+    try {
+      const session = await api.practice.getSession();
+      await commitPractice(mergePracticeSession(practiceRef.current, session, new Date().toISOString()));
+      practiceFetchedRef.current = true;
+    } catch {
+      setPracticeError('Chưa tải được bài luyện tập. Em kiểm tra kết nối mạng rồi thử lại nhé.');
+    } finally {
+      practiceInFlightRef.current = false;
+      setPracticeLoading(false);
+    }
+    return practiceRef.current;
+  }, [studentId, commitPractice]);
+
+  const restartPracticeRound = useCallback(async () => {
+    const prev = practiceRef.current;
+    if (prev) await commitPractice({ ...prev, answeredIds: [] });
+    if (isOnline()) await refreshPractice();
+    return practiceRef.current;
+  }, [commitPractice, refreshPractice]);
+
+  const recordPracticeAnswer = useCallback(
+    async (question: Question, answer: AttemptAnswer, startedAt: string) => {
+      const prev = practiceRef.current;
+      if (!studentId || !prev) throw new Error('Chưa sẵn sàng');
+      // Chống ghi trùng (bấm nộp 2 lần liên tiếp): câu vừa trả lời trong vòng này thì trả lại bài cũ
+      if (prev.answeredIds.includes(question.id)) {
+        const existing = [...attemptsRef.current].reverse().find((a) => a.questionId === question.id);
+        if (existing) return existing;
+      }
+      const { attempt, entries } = appendAttempt(studentId, question, answer, startedAt);
+      // Độ khó chỉ tính theo câu MCQ/ORDER, giống bài đầu vào
+      const difficulty =
+        (question.type === 'MCQ' || question.type === 'ORDER') && attempt.result ? nextDifficulty(prev.difficulty, attempt.result) : prev.difficulty;
+      const next: PracticeProgress = { ...prev, answeredIds: [...prev.answeredIds, question.id], difficulty };
+      practiceRef.current = next;
+      setPractice(next);
+      await saveManyJson([...entries, [StorageKeys.practice(studentId), next]]);
+      return attempt;
+    },
+    [studentId, appendAttempt],
+  );
+
+  // Xong bài đầu vào + có mạng → tải phiên luyện tập (mỗi lần mở app một lần; chưa tải được thì thử lại khi có mạng)
+  const placementDone = !!progress?.finishedAt;
+  useEffect(() => {
+    if (!loaded || !placementDone) return;
+    const tryFetch = () => {
+      if (!isOnline() || practiceFetchedRef.current) return;
+      void refreshPractice();
+    };
+    tryFetch();
+    return subscribeNetwork(tryFetch);
+  }, [loaded, placementDone, refreshPractice]);
 
   const applyUpdates = useCallback(
     async (updates: GradingUpdate[]) => {
@@ -311,6 +415,7 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
   }, [loaded, online, studentId]);
 
   const unsyncedCount = attempts.filter((a) => !a.synced).length;
+  const practiceCompleted = practice ? completedThisWeek(attempts, practice.session.weekStart, practice.session.completed) : 0;
   const pendingGradingCount = attempts.filter((a) => a.gradingStatus === 'PENDING').length;
 
   const value = useMemo<StudentDataValue>(
@@ -328,8 +433,36 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
       syncing,
       syncNow: () => void flush(true),
       snapshot,
+      practice,
+      practiceCompleted,
+      practiceLoading,
+      practiceError,
+      refreshPractice,
+      restartPracticeRound,
+      recordPracticeAnswer,
     }),
-    [loaded, assessment, downloading, downloadError, downloadAssessment, progress, attempts, recordAnswer, unsyncedCount, pendingGradingCount, syncing, flush, snapshot],
+    [
+      loaded,
+      assessment,
+      downloading,
+      downloadError,
+      downloadAssessment,
+      progress,
+      attempts,
+      recordAnswer,
+      unsyncedCount,
+      pendingGradingCount,
+      syncing,
+      flush,
+      snapshot,
+      practice,
+      practiceCompleted,
+      practiceLoading,
+      practiceError,
+      refreshPractice,
+      restartPracticeRound,
+      recordPracticeAnswer,
+    ],
   );
 
   return <StudentDataContext.Provider value={value}>{children}</StudentDataContext.Provider>;

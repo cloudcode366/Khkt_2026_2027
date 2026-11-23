@@ -39,6 +39,11 @@ public sealed class QuestionEntity
 {
     public required string Id { get; set; }
     public required QuestionDto Data { get; set; }
+    /// <summary>Câu bị ẩn: không giao trong luyện tập nữa; bài làm cũ và bài đánh giá đầu vào giữ nguyên.</summary>
+    public bool Hidden { get; set; }
+    /// <summary>Người nhập câu (giáo viên/BGH). null = nội dung có sẵn (seed).</summary>
+    public string? CreatedBy { get; set; }
+    public DateTimeOffset? CreatedAt { get; set; }
 }
 
 public sealed class AssessmentEntity

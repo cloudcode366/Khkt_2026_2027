@@ -33,6 +33,7 @@ function RootStack() {
       <Stack.Screen name="change-password" options={{ title: 'Đổi mật khẩu', headerBackVisible: false }} />
       <Stack.Screen name="home" options={{ title: 'Học tập thích ứng', headerBackVisible: false }} />
       <Stack.Screen name="assessment" options={{ title: 'Bài đánh giá đầu vào' }} />
+      <Stack.Screen name="practice" options={{ title: 'Luyện tập' }} />
       <Stack.Screen name="summary" options={{ title: 'Kết quả', headerBackVisible: false }} />
       <Stack.Screen name="profile" options={{ title: 'Hồ sơ năng lực' }} />
     </Stack>

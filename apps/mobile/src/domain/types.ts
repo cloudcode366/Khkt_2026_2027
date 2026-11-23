@@ -39,6 +39,7 @@ export interface Question {
   type: QuestionType;
   skill: SkillCode;            // kỹ năng chính
   level: Level;
+  topic?: string;              // chủ đề (tuỳ chọn), ví dụ "Nhà Trần" — lọc ngân hàng câu hỏi
   prompt: string;
   passage?: string;            // đoạn đọc kèm (nếu có)
   options?: Option[];          // MCQ
