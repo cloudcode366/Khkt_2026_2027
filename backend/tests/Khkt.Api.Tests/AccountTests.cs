@@ -241,6 +241,51 @@ public class AccountApiTests : IDisposable
         Assert.Equal(HttpStatusCode.Forbidden, (await maiClient.GetAsync($"/api/classes/{cls.Id}/students")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await lan.GetAsync($"/api/classes/{cls.Id}/students")).StatusCode);
     }
+
+    [Fact]
+    public async Task Principal_CreatesPrincipal_WhoSeesAllClasses_AndCanResetOtherPrincipals()
+    {
+        var (bgh, _) = await factory.LoginAsync("bgh.hung");
+        var (lan, _) = await factory.LoginAsync("gv.lan");
+        var (student, _) = await factory.LoginAsync("an.150313");
+
+        Assert.Equal(HttpStatusCode.Forbidden, (await lan.GetAsync("/api/admin/principals")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await student.GetAsync("/api/admin/principals")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden,
+            (await lan.PostAsJsonAsync("/api/admin/principals", new { fullName = "Trần Văn Bình" })).StatusCode);
+
+        var created = await Ok<CreatedAccount>(await bgh.PostAsJsonAsync("/api/admin/principals", new { fullName = "Trần Văn Bình", username = "bgh.binh" }));
+        Assert.Equal("bgh.binh", created.Username);
+        Assert.Equal(8, created.TempPassword.Length);
+        Assert.Equal(HttpStatusCode.Conflict,
+            (await bgh.PostAsJsonAsync("/api/admin/principals", new { fullName = "Trần Văn Bình", username = "GV.LAN" })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest,
+            (await bgh.PostAsJsonAsync("/api/admin/principals", new { fullName = "B" })).StatusCode);
+        var generated = await Ok<CreatedAccount>(await bgh.PostAsJsonAsync("/api/admin/principals", new { fullName = "Trần Văn Bình" }));
+        Assert.Equal("binhtv", generated.Username);
+
+        var list = await Ok<List<PrincipalDto>>(await bgh.GetAsync("/api/admin/principals"));
+        Assert.Contains(list, p => p.Username == "bgh.hung");
+        Assert.True(list.Single(p => p.Id == created.Id).MustChangePassword);
+
+        // BGH mới: bắt đổi mật khẩu, thấy mọi lớp hiện có và lớp tạo sau.
+        var first = await Ok<AuthResponse>(await LoginRaw("bgh.binh", created.TempPassword));
+        Assert.True(first.User.MustChangePassword);
+        var changed = await Ok<AuthResponse>(await WithToken(first.Token).PostAsJsonAsync("/api/auth/change-password",
+            new { oldPassword = created.TempPassword, newPassword = "matkhau-binh" }));
+        var binh = WithToken(changed.Token);
+        Assert.Contains(await Ok<List<ClassRoomDto>>(await binh.GetAsync("/api/classes")), c => c.Id == "class-7a");
+        var cls = await Ok<ClassRoomDto>(await bgh.PostAsJsonAsync("/api/classes", new { name = "7B", teacherId = "gv-lan" }));
+        Assert.Contains(await Ok<List<ClassRoomDto>>(await binh.GetAsync("/api/classes")), c => c.Id == cls.Id);
+
+        // Cấp lại mật khẩu: BGH cho BGH khác được, cho chính mình thì không; giáo viên không cấp được cho BGH.
+        var hungId = list.Single(p => p.Username == "bgh.hung").Id;
+        Assert.Equal(HttpStatusCode.Forbidden, (await bgh.PostAsync($"/api/users/{hungId}/reset-password", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await lan.PostAsync($"/api/users/{created.Id}/reset-password", null)).StatusCode);
+        var reset = await Ok<ResetPasswordResponse>(await bgh.PostAsync($"/api/users/{created.Id}/reset-password", null));
+        Assert.Equal("bgh.binh", reset.Username);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await binh.GetAsync("/api/classes")).StatusCode); // phiên cũ bị đăng xuất
+    }
 }
 
 /// <summary>Tắt dữ liệu demo: vẫn có câu hỏi + bài đầu vào; BGH tạo từ cấu hình đi hết luồng tới học sinh làm bài.</summary>

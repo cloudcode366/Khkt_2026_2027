@@ -18,12 +18,14 @@ public sealed record AddStudentsResponse(List<CreatedAccount> Created);
 public sealed record ResetPasswordResponse(string Username, string TempPassword);
 public sealed record TeacherDto(string Id, string FullName, string Username, bool MustChangePassword, List<string> ClassIds);
 public sealed record CreateTeacherRequest(string? FullName, string? Username);
+public sealed record PrincipalDto(string Id, string FullName, string Username, bool MustChangePassword);
+public sealed record CreatePrincipalRequest(string? FullName, string? Username);
 public sealed record ClassRequest(string? Name, string? TeacherId);
 
 /// <summary>
 /// Quản lý tài khoản và lớp:
 /// - Giáo viên (lớp mình) và BGH: danh sách học sinh, thêm hàng loạt, cấp lại mật khẩu, gỡ (khoá) học sinh.
-/// - BGH: tạo giáo viên, cấp lại mật khẩu giáo viên, tạo lớp, đổi tên / đổi giáo viên của lớp.
+/// - BGH: tạo giáo viên / BGH khác, cấp lại mật khẩu giáo viên / BGH khác, tạo lớp, đổi tên / đổi giáo viên của lớp.
 /// BGH luôn có mọi lớp trong <c>ClassIds</c> (lớp mới được thêm vào mọi tài khoản BGH).
 /// </summary>
 public sealed partial class AccountService(AppDbContext db, AccessService access, IPasswordHasher<UserEntity> hasher, LoginThrottle throttle, WeekClock clock)
@@ -108,7 +110,10 @@ public sealed partial class AccountService(AppDbContext db, AccessService access
 
     // ---------------- Cấp lại mật khẩu ----------------
 
-    /// <summary>Giáo viên: học sinh lớp mình. BGH: học sinh và giáo viên. Mật khẩu tạm mới, bắt đổi lại, đăng xuất mọi phiên cũ.</summary>
+    /// <summary>
+    /// Giáo viên: học sinh lớp mình. BGH: học sinh, giáo viên và BGH khác (không cấp cho chính mình — tự đổi mật khẩu).
+    /// Mật khẩu tạm mới, bắt đổi lại, đăng xuất mọi phiên cũ.
+    /// </summary>
     public async Task<ResetPasswordResponse> ResetPasswordAsync(UserEntity actor, string userId, CancellationToken ct)
     {
         if (!AccessService.IsStaff(actor)) throw ApiException.Forbidden();
@@ -117,6 +122,7 @@ public sealed partial class AccountService(AppDbContext db, AccessService access
         {
             Role.STUDENT => actor.Role == Role.PRINCIPAL || await access.StaffCanSeeStudent(actor, target.Id, ct),
             Role.TEACHER => actor.Role == Role.PRINCIPAL,
+            Role.PRINCIPAL => actor.Role == Role.PRINCIPAL && actor.Id != target.Id,
             _ => false,
         };
         if (!allowed) throw ApiException.Forbidden();
@@ -147,9 +153,37 @@ public sealed partial class AccountService(AppDbContext db, AccessService access
     public async Task<CreatedAccount> CreateTeacherAsync(UserEntity actor, CreateTeacherRequest body, CancellationToken ct)
     {
         AccessService.RequireRole(actor, Role.PRINCIPAL);
-        var fullName = CleanFullName(body.FullName, "");
+        return await CreateStaffAsync(Role.TEACHER, "gv", body.FullName, body.Username, [], ct);
+    }
+
+    // ---------------- Ban giám hiệu: tài khoản BGH ----------------
+
+    public async Task<List<PrincipalDto>> ListPrincipalsAsync(UserEntity actor, CancellationToken ct)
+    {
+        AccessService.RequireRole(actor, Role.PRINCIPAL);
+        var principals = await db.Users.AsNoTracking().Where(u => u.Role == Role.PRINCIPAL && u.DisabledAt == null).ToListAsync(ct);
+        var vi = StringComparer.Create(CultureInfo.GetCultureInfo("vi-VN"), CompareOptions.IgnoreCase);
+        return principals
+            .OrderBy(p => LastWord(p.FullName), vi).ThenBy(p => p.FullName, vi)
+            .Select(p => new PrincipalDto(p.Id, p.FullName, p.Username, p.MustChangePassword))
+            .ToList();
+    }
+
+    /// <summary>BGH mới xem được mọi lớp hiện có (lớp tạo sau tự thêm, xem <see cref="CreateClassAsync"/>).</summary>
+    public async Task<CreatedAccount> CreatePrincipalAsync(UserEntity actor, CreatePrincipalRequest body, CancellationToken ct)
+    {
+        AccessService.RequireRole(actor, Role.PRINCIPAL);
+        var classIds = await db.Classes.AsNoTracking().Select(c => c.Id).ToListAsync(ct);
+        return await CreateStaffAsync(Role.PRINCIPAL, "bgh", body.FullName, body.Username, classIds, ct);
+    }
+
+    /// <summary>Tạo tài khoản giáo viên / BGH: username tuỳ chọn (trống → tự sinh), mật khẩu tạm chỉ trả một lần.</summary>
+    private async Task<CreatedAccount> CreateStaffAsync(Role role, string idPrefix, string? rawFullName, string? rawUsername,
+        List<string> classIds, CancellationToken ct)
+    {
+        var fullName = CleanFullName(rawFullName, "");
         string username;
-        var requested = body.Username?.Trim().ToLowerInvariant();
+        var requested = rawUsername?.Trim().ToLowerInvariant();
         if (!string.IsNullOrEmpty(requested))
         {
             if (requested.Length < MinUsernameLength || requested.Length > MaxUsernameLength || !UsernamePattern().IsMatch(requested))
@@ -167,12 +201,13 @@ public sealed partial class AccountService(AppDbContext db, AccessService access
         var password = TempPassword.Generate();
         var user = new UserEntity
         {
-            Id = $"gv-{Guid.NewGuid():N}",
-            Role = Role.TEACHER,
+            Id = $"{idPrefix}-{Guid.NewGuid():N}",
+            Role = role,
             FullName = fullName,
             Username = username,
             PasswordHash = "",
             MustChangePassword = true,
+            ClassIds = classIds,
         };
         user.PasswordHash = hasher.HashPassword(user, password);
         db.Users.Add(user);

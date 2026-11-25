@@ -131,9 +131,22 @@ describe('mock api + dữ liệu mẫu', () => {
     const bgh = await api.auth.getUser(PRINCIPAL.id);
     expect(bgh?.classIds).toContain(cls.id);
 
-    // Cô Lan không thao tác được lớp 7B.
+    // Tài khoản BGH khác: thấy mọi lớp; cấp lại mật khẩu cho người khác được, cho chính mình thì không.
+    const binh = await api.accounts.createPrincipal('Trần Văn Bình', 'bgh.binh');
+    expect(binh.tempPassword).toHaveLength(8);
+    await expect(api.accounts.createPrincipal('Trần Văn Bình', 'gv.lan')).rejects.toThrow('Tên đăng nhập này đã có người dùng.');
+    expect((await api.accounts.listPrincipals()).map((p) => p.username)).toEqual(expect.arrayContaining(['bgh.hung', 'bgh.binh']));
+    expect((await api.auth.getUser(binh.id))?.classIds).toEqual(expect.arrayContaining([CLASS_ID, cls.id]));
+    await api.auth.login('bgh.hung', DEFAULT_PASSWORD);
+    expect((await api.accounts.resetPassword(binh.id)).username).toBe('bgh.binh');
+    await expect(api.accounts.resetPassword(PRINCIPAL.id)).rejects.toThrow();
+
+    // Cô Lan không thao tác được lớp 7B, không xem / tạo được BGH.
     await api.auth.login('gv.lan', DEFAULT_PASSWORD);
     await expect(api.accounts.listStudents(cls.id)).rejects.toThrow();
+    await expect(api.accounts.listPrincipals()).rejects.toThrow();
+    await expect(api.accounts.createPrincipal('Ai Đó')).rejects.toThrow();
+    await expect(api.accounts.resetPassword(binh.id)).rejects.toThrow();
   });
 });
 

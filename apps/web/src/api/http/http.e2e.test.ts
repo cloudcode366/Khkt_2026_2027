@@ -240,6 +240,7 @@ describe.skipIf(!URL_)('http api (backend thật)', () => {
 
     const bghApi = createHttpApi({ baseUrl: URL_! });
     await bghApi.auth.login('bgh.hung', PASSWORD);
+    expect((await bghApi.accounts.listPrincipals()).some((p) => p.username === 'bgh.hung')).toBe(true);
     const teacher = await bghApi.accounts.createTeacher('Giáo Viên Thử E2E');
     const cls = await bghApi.accounts.createClass(`E2E-${Date.now()}`, teacher.id);
     expect((await bghApi.accounts.listTeachers()).find((t) => t.id === teacher.id)?.classIds).toEqual([cls.id]);

@@ -13,6 +13,7 @@ import type {
   QuestionBankItem,
   ReevaluateResult,
   ReviewItem,
+  PrincipalAccount,
   StudentAccount,
   StudentDetail,
   TeacherAccount,
@@ -136,6 +137,35 @@ export function createMockApi(): Api {
   });
   const newId = (prefix: string) => `${prefix}-${crypto.randomUUID().replace(/-/g, '')}`;
   const lastWord = (fullName: string) => fullName.split(' ').at(-1) ?? fullName;
+  /** Tạo tài khoản giáo viên / BGH (giống AccountService.CreateStaffAsync). */
+  const createStaff = (
+    role: 'TEACHER' | 'PRINCIPAL',
+    prefix: string,
+    fullName: string,
+    username: string | undefined,
+    classIds: string[],
+  ): CreatedAccount => {
+    const name = cleanName(fullName);
+    const taken = new Set(db.users.map((u) => u.username));
+    const requested = username?.trim().toLowerCase();
+    if (requested) {
+      if (!/^[a-z0-9._-]{3,32}$/.test(requested))
+        throw new Error('Tên đăng nhập dài 3–32 ký tự, chỉ gồm chữ không dấu, số, dấu chấm, gạch dưới, gạch ngang.');
+      if (taken.has(requested)) throw new Error('Tên đăng nhập này đã có người dùng.');
+    }
+    const user: User = {
+      id: newId(prefix),
+      role,
+      fullName: name,
+      username: requested || uniqueUsername(baseUsername(name), taken),
+      mustChangePassword: true,
+      classIds,
+    };
+    const tempPassword = generateTempPassword();
+    db.users.push(user);
+    passwords.set(user.id, tempPassword);
+    return { id: user.id, fullName: user.fullName, username: user.username, tempPassword };
+  };
 
   return {
     auth: {
@@ -222,7 +252,7 @@ export function createMockApi(): Api {
           target.role === 'STUDENT'
             ? a.role === 'PRINCIPAL' ||
               (a.role === 'TEACHER' && db.classes.some((c) => a.classIds.includes(c.id) && c.studentIds.includes(userId)))
-            : target.role === 'TEACHER' && a.role === 'PRINCIPAL';
+            : a.role === 'PRINCIPAL' && (target.role === 'TEACHER' || (target.role === 'PRINCIPAL' && target.id !== a.id));
         if (!allowed) throw new Error(FORBIDDEN);
         if (disabled.has(userId)) throw new Error('Tài khoản này đã bị khoá.');
         const tempPassword = generateTempPassword();
@@ -245,26 +275,18 @@ export function createMockApi(): Api {
       },
       async createTeacher(fullName, username) {
         requirePrincipal();
-        const name = cleanName(fullName);
-        const taken = new Set(db.users.map((u) => u.username));
-        const requested = username?.trim().toLowerCase();
-        if (requested) {
-          if (!/^[a-z0-9._-]{3,32}$/.test(requested))
-            throw new Error('Tên đăng nhập dài 3–32 ký tự, chỉ gồm chữ không dấu, số, dấu chấm, gạch dưới, gạch ngang.');
-          if (taken.has(requested)) throw new Error('Tên đăng nhập này đã có người dùng.');
-        }
-        const user: User = {
-          id: newId('gv'),
-          role: 'TEACHER',
-          fullName: name,
-          username: requested || uniqueUsername(baseUsername(name), taken),
-          mustChangePassword: true,
-          classIds: [],
-        };
-        const tempPassword = generateTempPassword();
-        db.users.push(user);
-        passwords.set(user.id, tempPassword);
-        return delay({ id: user.id, fullName: user.fullName, username: user.username, tempPassword });
+        return delay(createStaff('TEACHER', 'gv', fullName, username, []));
+      },
+      async listPrincipals() {
+        requirePrincipal();
+        const rows: PrincipalAccount[] = db.users
+          .filter((u) => u.role === 'PRINCIPAL' && !disabled.has(u.id))
+          .map((u) => ({ id: u.id, fullName: u.fullName, username: u.username, mustChangePassword: u.mustChangePassword }));
+        return delay(rows);
+      },
+      async createPrincipal(fullName, username) {
+        requirePrincipal();
+        return delay(createStaff('PRINCIPAL', 'bgh', fullName, username, db.classes.map((c) => c.id)));
       },
       async createClass(name, teacherId) {
         requirePrincipal();

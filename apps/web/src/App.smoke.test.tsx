@@ -93,6 +93,10 @@ describe('App', () => {
     openAs('bgh-hung', '/quan-tri');
     expect(await screen.findByRole('heading', { name: 'Quản trị tài khoản và lớp' })).toBeTruthy();
     expect(await screen.findByText('gv.lan')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Ban giám hiệu' })).toBeTruthy();
+    expect(screen.getByText('bgh.hung')).toBeTruthy();
+    expect(screen.getByText('(bạn)')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Thêm tài khoản ban giám hiệu' })).toBeTruthy();
     cleanup();
     openAs('gv-lan', '/quan-tri');
     expect(await screen.findByText('Lê Văn Cường')).toBeTruthy();

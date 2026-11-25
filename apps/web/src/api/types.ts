@@ -181,9 +181,17 @@ export interface TeacherAccount {
   classIds: string[];
 }
 
+/** Tài khoản ban giám hiệu (luôn xem được mọi lớp). */
+export interface PrincipalAccount {
+  id: string;
+  fullName: string;
+  username: string;
+  mustChangePassword: boolean;
+}
+
 /**
  * Quản lý tài khoản và lớp. Giáo viên (lớp mình) và ban giám hiệu: học sinh của lớp.
- * Chỉ ban giám hiệu: giáo viên, tạo lớp, đổi tên / đổi giáo viên của lớp.
+ * Chỉ ban giám hiệu: giáo viên, tài khoản BGH khác, tạo lớp, đổi tên / đổi giáo viên của lớp.
  */
 export interface AccountApi {
   listStudents(classId: string): Promise<StudentAccount[]>;
@@ -196,6 +204,9 @@ export interface AccountApi {
   listTeachers(): Promise<TeacherAccount[]>;
   /** `username` bỏ trống thì server tự sinh từ họ tên. Trùng → lỗi 409. */
   createTeacher(fullName: string, username?: string): Promise<CreatedAccount>;
+  listPrincipals(): Promise<PrincipalAccount[]>;
+  /** Như createTeacher; BGH mới xem được mọi lớp. Cấp lại mật khẩu qua resetPassword (không cho chính mình). */
+  createPrincipal(fullName: string, username?: string): Promise<CreatedAccount>;
   createClass(name: string, teacherId: string): Promise<ClassRoom>;
   updateClass(classId: string, changes: { name?: string; teacherId?: string }): Promise<ClassRoom>;
 }

@@ -11,6 +11,7 @@ import type {
   ReviewItem,
   StudentAccount,
   StudentDetail,
+  PrincipalAccount,
   TeacherAccount,
 } from '../types';
 import { ApiError, createHttpClient, type HttpClientOptions } from './client';
@@ -79,6 +80,9 @@ export function createHttpApi(options: HttpClientOptions): Api {
       listTeachers: () => http.json<TeacherAccount[]>('GET', '/api/admin/teachers'),
       createTeacher: (fullName, username) =>
         http.json<CreatedAccount>('POST', '/api/admin/teachers', { fullName, username: username || undefined }),
+      listPrincipals: () => http.json<PrincipalAccount[]>('GET', '/api/admin/principals'),
+      createPrincipal: (fullName, username) =>
+        http.json<CreatedAccount>('POST', '/api/admin/principals', { fullName, username: username || undefined }),
       createClass: (name, teacherId) => http.json<ClassRoom>('POST', '/api/classes', { name, teacherId }),
       updateClass: (classId, changes) => http.json<ClassRoom>('PUT', `/api/classes/${enc(classId)}`, changes),
     },

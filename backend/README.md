@@ -33,7 +33,7 @@ dotnet run                                    # http://localhost:5047, DB trong 
 - Không đặt `ConnectionStrings__Default` → dùng DB trong bộ nhớ (mất khi tắt). Có chuỗi kết nối → Postgres, tự chạy migration khi khởi động.
 - Môi trường Development tự nạp dữ liệu demo (`Seed:Enabled=true`) và tự sinh khoá JWT tạm nếu thiếu `JWT_SIGNING_KEY`.
 - **Câu hỏi + bài đánh giá đầu vào luôn được nạp** mỗi lần khởi động (`ContentSeeder`, thêm cái còn thiếu theo id, không ghi đè), kể cả khi tắt dữ liệu demo. Dữ liệu demo (tài khoản, lớp, bài làm, đề xuất) chỉ nạp khi `Seed:Enabled=true` **và** DB chưa có user.
-- **Dùng thật (không demo)**: đặt `Bootstrap__PrincipalUsername` + `Bootstrap__PrincipalPassword` (+ `Bootstrap__PrincipalFullName`) → khởi động tạo tài khoản ban giám hiệu đầu tiên (chỉ khi chưa có tên đăng nhập đó, bắt đổi mật khẩu lần đầu). BGH đăng nhập web → tạo giáo viên + lớp → giáo viên thêm học sinh.
+- **Dùng thật (không demo)**: đặt `Bootstrap__PrincipalUsername` + `Bootstrap__PrincipalPassword` (+ `Bootstrap__PrincipalFullName`) → khởi động tạo tài khoản ban giám hiệu đầu tiên (chỉ khi chưa có tên đăng nhập đó, bắt đổi mật khẩu lần đầu). BGH đăng nhập web → tạo giáo viên + lớp → giáo viên thêm học sinh. BGH khác tạo trên web (Quản trị → Ban giám hiệu), không cần đổi biến môi trường.
 - **Mặc định luôn chấm bằng bản Fake**, kể cả khi máy có sẵn `ANTHROPIC_API_KEY`. Muốn gọi AI thật: `Grading__UseRealAi=true` và có khoá.
 - Chạy với Postgres local:
   ```bash
@@ -146,7 +146,9 @@ Quy tắc nhận bài:
 | GET | `/api/classes/{id}/students` | → `[{ id, fullName, username, dateOfBirth?, mustChangePassword }]` (học sinh đang trong lớp, xếp theo tên) | GV của lớp, BGH |
 | POST | `/api/classes/{id}/students` | `{ students: [{ fullName, dateOfBirth? }] }` (1–60 em; họ tên 2–80 ký tự; `dateOfBirth` dạng `yyyy-MM-dd`, không ở tương lai) → `{ created: [{ id, fullName, username, tempPassword }] }`. Tên đăng nhập tự sinh: không dấu, chữ thường, tên + chữ cái đầu họ đệm (`Nguyễn Văn An` → `annv`), trùng thì `annv2`, `annv3`… Mật khẩu tạm 8 ký tự (không có 0/O/1/l/I), **chỉ trả về một lần**, không lưu dạng rõ, không ghi log. Học sinh mới `mustChangePassword = true`. 400 kèm "Dòng n: …" khi dữ liệu sai | GV của lớp, BGH |
 | DELETE | `/api/classes/{id}/students/{studentId}` | Gỡ khỏi lớp: khoá tài khoản (`users.DisabledAt`), bỏ khỏi `studentIds`, thu hồi token. Bài làm giữ nguyên, không xoá cứng → 204. 404 nếu em không trong lớp | GV của lớp, BGH |
-| POST | `/api/users/{id}/reset-password` | → `{ username, tempPassword }`. Mật khẩu tạm mới, `mustChangePassword = true`, tăng `TokenVersion` (đăng xuất mọi phiên), mở khoá đăng nhập sai. 409 nếu tài khoản đã bị khoá | GV (học sinh lớp mình), BGH (học sinh + giáo viên) |
+| POST | `/api/users/{id}/reset-password` | → `{ username, tempPassword }`. Mật khẩu tạm mới, `mustChangePassword = true`, tăng `TokenVersion` (đăng xuất mọi phiên), mở khoá đăng nhập sai. 409 nếu tài khoản đã bị khoá | GV (học sinh lớp mình), BGH (học sinh, giáo viên, BGH khác; không cho chính mình) |
+| GET | `/api/admin/principals` | → `[{ id, fullName, username, mustChangePassword }]` (BGH đang hoạt động) | BGH |
+| POST | `/api/admin/principals` | `{ fullName, username? }` → `{ id, fullName, username, tempPassword }`. Quy tắc như `POST /api/admin/teachers`. BGH mới có `classIds` = mọi lớp hiện có (lớp tạo sau tự thêm), `mustChangePassword = true` | BGH |
 | GET | `/api/admin/teachers` | → `[{ id, fullName, username, mustChangePassword, classIds }]` | BGH |
 | POST | `/api/admin/teachers` | `{ fullName, username? }` → `{ id, fullName, username, tempPassword }`. `username` tuỳ chọn (3–32 ký tự `a-z0-9._-`), trống thì tự sinh như học sinh; trùng → 409 | BGH |
 | POST | `/api/classes` | `{ name, teacherId }` → `ClassRoom`. Tên lớp 1–50 ký tự, trùng tên → 409. Lớp được thêm vào `classIds` của giáo viên và **mọi** tài khoản BGH | BGH |

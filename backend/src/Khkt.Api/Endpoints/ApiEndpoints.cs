@@ -154,6 +154,10 @@ public static class ApiEndpoints
             await svc.ListTeachersAsync(await access.RequireUser(p, ct), ct));
         api.MapPost("/admin/teachers", async (CreateTeacherRequest body, ClaimsPrincipal p, AccessService access, AccountService svc, CancellationToken ct) =>
             await svc.CreateTeacherAsync(await access.RequireUser(p, ct), body, ct));
+        api.MapGet("/admin/principals", async (ClaimsPrincipal p, AccessService access, AccountService svc, CancellationToken ct) =>
+            await svc.ListPrincipalsAsync(await access.RequireUser(p, ct), ct));
+        api.MapPost("/admin/principals", async (CreatePrincipalRequest body, ClaimsPrincipal p, AccessService access, AccountService svc, CancellationToken ct) =>
+            await svc.CreatePrincipalAsync(await access.RequireUser(p, ct), body, ct));
         api.MapPost("/classes", async (ClassRequest body, ClaimsPrincipal p, AccessService access, AccountService svc, CancellationToken ct) =>
             await svc.CreateClassAsync(await access.RequireUser(p, ct), body, ct));
         api.MapPut("/classes/{id}", async (string id, ClassRequest body, ClaimsPrincipal p, AccessService access, AccountService svc, CancellationToken ct) =>
