@@ -33,9 +33,13 @@ def prepare(md: str) -> str:
     # Đặt cỡ ảnh: ảnh điện thoại (hs-*) hẹp, ảnh máy tính rộng hết trang.
     def size(m):
         alt, path = m.group(1), m.group(2)
-        in_table = m.string[max(0, m.string.rfind('\n', 0, m.start())):m.start()].lstrip().startswith('|')
+        line_start = m.string.rfind('\n', 0, m.start()) + 1
+        line_end = m.string.find('\n', m.start())
+        line = m.string[line_start:line_end if line_end != -1 else None]
+        in_table = line.lstrip().startswith('|')
+        per_row = line.count('![')
         if Path(path).name.startswith('hs-'):
-            w = '6cm' if in_table else '6.5cm'
+            w = ('5cm' if per_row >= 3 else '6cm') if in_table else '6.5cm'
         else:
             w = '16cm'
         return f'![{alt}]({path}){{width={w}}}'

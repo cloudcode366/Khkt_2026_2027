@@ -13,11 +13,12 @@ Hệ thống gồm hai phần:
 
 ## Tài khoản
 
-- Thầy cô phát tài khoản (tên đăng nhập + mật khẩu tạm) cho từng học sinh và giáo viên.
+- Ban giám hiệu tạo tài khoản giáo viên và lớp; giáo viên (hoặc BGH) tạo tài khoản học sinh trên web giáo viên. Mỗi người nhận một **phiếu tài khoản** gồm tên đăng nhập và mật khẩu tạm.
 - **Lần đầu đăng nhập bắt buộc đổi mật khẩu.** Mật khẩu mới cần ít nhất 6 ký tự và khác mật khẩu tạm.
 - Tài khoản học sinh chỉ đăng nhập được trên app/web học sinh; tài khoản giáo viên/BGH chỉ đăng nhập được trên web giáo viên.
 - Nhập sai mật khẩu 5 lần liên tiếp, tài khoản bị khoá 5 phút; đợi hết 5 phút rồi thử lại.
-- Quên mật khẩu: báo người quản trị hệ thống để được cấp lại mật khẩu tạm.
+- Quên mật khẩu: học sinh báo giáo viên, giáo viên báo ban giám hiệu để được cấp lại mật khẩu tạm.
+- Học sinh bị gỡ khỏi lớp thì tài khoản bị khoá, không đăng nhập được nữa.
 
 ## Ảnh minh hoạ
 

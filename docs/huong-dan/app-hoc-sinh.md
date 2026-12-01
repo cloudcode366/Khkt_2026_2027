@@ -1,6 +1,6 @@
 # Hướng dẫn cài đặt và sử dụng app học sinh
 
-App **Học tập thích ứng** dành cho học sinh: làm bài đánh giá, xem kết quả và hồ sơ năng lực. Làm bài được cả khi **mất mạng**; có mạng lại thì bài tự gửi cho thầy cô.
+App **Học tập thích ứng** dành cho học sinh: làm bài đánh giá đầu vào, luyện tập hằng tuần, xem kết quả và hồ sơ năng lực. Làm bài được cả khi **mất mạng**; có mạng lại thì bài tự gửi cho thầy cô.
 
 | Thiết bị | Cách dùng |
 |---|---|
@@ -67,7 +67,7 @@ Mở **https://hs2627.khkt-pho-hoa-2026.io.vn** bằng Chrome hoặc Edge. Máy 
 
 ### 4.1. Đăng nhập lần đầu
 
-1. Nhập **Tên đăng nhập** và **Mật khẩu** thầy cô phát, bấm **Đăng nhập**. Lần đầu đăng nhập cần có mạng.
+1. Nhập **Tên đăng nhập** và **Mật khẩu** ghi trên phiếu tài khoản thầy cô phát, bấm **Đăng nhập**. Lần đầu đăng nhập cần có mạng.
 2. App yêu cầu **tạo mật khẩu của riêng em**: nhập mật khẩu thầy cô phát, mật khẩu mới (ít nhất 6 ký tự) hai lần, bấm **Lưu mật khẩu mới**.
 
 | Đăng nhập | Đổi mật khẩu lần đầu |
@@ -81,6 +81,7 @@ Góc trên bên phải luôn hiện trạng thái **Có mạng** (xanh) hoặc *
 ![Trang chính](img/hs-04-trang-chinh.png)
 
 - **Bài đánh giá đầu vào**: app tự tải bài về máy khi có mạng. Tải xong thì làm được cả khi không có mạng. Bấm **Bắt đầu làm bài** (hoặc **Làm tiếp** nếu đang làm dở).
+- **Luyện tập** (hiện ra sau khi em làm xong bài đánh giá đầu vào): bài luyện của tuần, xem [mục 4.5](#45-luyện-tập-hằng-tuần).
 - **📊 Hồ sơ năng lực của em**: xem điểm các kỹ năng.
 - **Gửi bài cho thầy cô**: cho biết còn bao nhiêu câu chưa gửi, bao nhiêu câu đang chấm. "Đã gửi hết bài làm ✓" là ổn.
 - **Giả lập mất mạng (demo)**: công tắc để thử làm bài khi không có mạng. Khi làm bài thật **để tắt**.
@@ -129,9 +130,27 @@ Làm xong câu cuối, bấm **Xem kết quả**:
 |---|---|
 | ![Kết quả](img/hs-09-ket-qua.png) | ![Hồ sơ năng lực](img/hs-10-ho-so.png) |
 
-### 4.5. Khi mất mạng
+### 4.5. Luyện tập hằng tuần
 
-- Bài đã tải về máy thì vẫn làm bình thường. Câu trắc nghiệm và sắp xếp vẫn báo đúng/sai ngay.
+Làm xong bài đánh giá đầu vào, trang chính có thêm thẻ **Bài luyện tuần này: đã làm x / y**. Số bài mỗi tuần và kỹ năng cần tập trung do thầy cô đặt theo kế hoạch học tập của em.
+
+1. Bấm **Luyện tập**.
+2. Đầu màn hình cho biết em đã làm bao nhiêu bài trong tuần và **kỹ năng tập trung** (nếu có).
+3. Làm từng câu như ở bài đánh giá (trắc nghiệm, sắp xếp, viết, nói). Câu nào khó, em có thể được hiện **💡 Gợi ý** ngay từ đầu.
+4. Sau mỗi câu, app báo đúng/sai hoặc gợi ý. Bấm **Câu tiếp theo →** để làm tiếp, hoặc **Nghỉ, về trang chính** để dừng (lần sau làm tiếp được).
+5. Đủ số bài của tuần, app chúc mừng và thanh tiến độ chuyển màu xanh. Em có thể bấm **Luyện thêm** nếu muốn.
+
+Độ khó tự điều chỉnh: em làm đúng nhiều thì câu khó dần, làm sai nhiều thì câu dễ hơn.
+
+| Thẻ luyện tập trên trang chính | Câu luyện tập | Sau khi trả lời |
+|---|---|---|
+| ![Thẻ luyện tập](img/hs-11-trang-chinh-xong.png) | ![Câu luyện tập](img/hs-12-luyen-tap.png) | ![Phản hồi luyện tập](img/hs-13-luyen-tap-phan-hoi.png) |
+
+Bài luyện được tải sẵn về máy, nên **luyện tập được cả khi mất mạng** (lần tải đầu tiên cần có mạng).
+
+### 4.6. Khi mất mạng
+
+- Bài đã tải về máy (bài đánh giá đầu vào, bài luyện tập) thì vẫn làm bình thường. Câu trắc nghiệm và sắp xếp vẫn báo đúng/sai ngay.
 - Bài làm được giữ trên máy. Có mạng lại, app **tự gửi** cho thầy cô, em không cần làm gì.
 - Kiểm tra ở trang chính: mục **Gửi bài cho thầy cô** phải báo **"Đã gửi hết bài làm ✓"**.
 
@@ -141,7 +160,9 @@ Làm xong câu cuối, bấm **Xem kết quả**:
 
 **Báo "Lần đầu đăng nhập cần có mạng"?** Bật Wi-Fi hoặc 4G rồi thử lại.
 
-**Báo sai mật khẩu?** Kiểm tra lại chữ hoa/thường, tắt bộ gõ tiếng Việt khi gõ tên đăng nhập. Sai 5 lần liên tiếp thì phải đợi 5 phút. Quên mật khẩu thì báo thầy cô.
+**Báo sai mật khẩu?** Kiểm tra lại chữ hoa/thường, tắt bộ gõ tiếng Việt khi gõ tên đăng nhập. Sai 5 lần liên tiếp thì phải đợi 5 phút. Quên mật khẩu thì báo thầy cô để được cấp mật khẩu tạm mới.
+
+**Báo tài khoản bị khoá, không đăng nhập được?** Có thể tài khoản của em đã bị gỡ khỏi lớp. Em báo thầy cô chủ nhiệm.
 
 **Bấm ghi âm không được?** Kiểm tra đã cho phép micro chưa:
 Android: **Cài đặt → Ứng dụng → Học tập thích ứng → Quyền → Micrô**.
