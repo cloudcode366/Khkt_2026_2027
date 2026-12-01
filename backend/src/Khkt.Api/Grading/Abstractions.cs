@@ -75,6 +75,10 @@ public sealed class GradingOptions
     public int MinTranscriptWords { get; set; } = 3;
     /// <summary>Độ tin cậy nhận dạng thấp hơn ngưỡng này thì không chấm (K8).</summary>
     public double MinTranscriptConfidence { get; set; } = 0.6;
+    /// <summary>Nhà cung cấp chuyển giọng nói: "groq" | "openai". Trống = Groq nếu có GROQ_API_KEY, không thì OpenAI.</summary>
+    public string? Transcriber { get; set; }
+    /// <summary>Model Groq Whisper (mặc định whisper-large-v3-turbo; whisper-large-v3 chính xác hơn, đắt hơn).</summary>
+    public string? TranscribeModel { get; set; }
     /// <summary>Độ trễ giả lập của bộ chấm Fake (ms), để demo thấy trạng thái "đang chấm".</summary>
     public int FakeDelayMs { get; set; } = 1500;
     /// <summary>

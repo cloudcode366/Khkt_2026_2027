@@ -52,7 +52,7 @@ public sealed class FakeAnswerGrader(IOptions<GradingOptions> options) : IAnswer
 }
 
 /// <summary>
-/// Bộ chuyển giọng nói GIẢ — tự dùng khi thiếu OPENAI_API_KEY.
+/// Bộ chuyển giọng nói GIẢ — tự dùng khi chưa bật Grading:UseRealAi hoặc thiếu khoá (GROQ_API_KEY / OPENAI_API_KEY).
 /// File quá nhỏ (&lt; 1 KB) coi như không nghe được (để thử luồng NEEDS_REVIEW); còn lại trả một câu mẫu cố định.
 /// </summary>
 public sealed class FakeTranscriber : ITranscriber

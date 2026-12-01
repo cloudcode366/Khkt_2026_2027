@@ -13,6 +13,9 @@ public sealed class OpenAiTranscriber(HttpClient http, ILogger<OpenAiTranscriber
     public const string Model = "gpt-4o-mini-transcribe";
     public const string HttpClientName = "openai";
 
+    /// <summary>Gợi ý ngữ cảnh để nhận đúng tên riêng (không chứa thông tin học sinh). Dùng chung với Groq.</summary>
+    public const string ContextPrompt = "Học sinh lớp 7 trả lời câu hỏi Lịch sử về nhà Trần, Trần Hưng Đạo, sông Bạch Đằng, quân Mông–Nguyên.";
+
     public string Name => $"openai:{Model}";
 
     public async Task<TranscriptionResult> TranscribeAsync(Stream audio, string fileName, CancellationToken ct)
@@ -25,8 +28,7 @@ public sealed class OpenAiTranscriber(HttpClient http, ILogger<OpenAiTranscriber
         form.Add(new StringContent("vi"), "language");
         form.Add(new StringContent("json"), "response_format");
         form.Add(new StringContent("logprobs"), "include[]");
-        // Gợi ý ngữ cảnh để nhận đúng tên riêng (không chứa thông tin học sinh).
-        form.Add(new StringContent("Học sinh lớp 7 trả lời câu hỏi Lịch sử về nhà Trần, Trần Hưng Đạo, sông Bạch Đằng, quân Mông–Nguyên."), "prompt");
+        form.Add(new StringContent(ContextPrompt), "prompt");
 
         using var response = await http.PostAsync("v1/audio/transcriptions", form, ct);
         var body = await response.Content.ReadAsStringAsync(ct);

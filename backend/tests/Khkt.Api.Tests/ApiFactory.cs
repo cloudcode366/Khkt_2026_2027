@@ -43,6 +43,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         builder.UseSetting("JWT_SIGNING_KEY", "test-signing-key-test-signing-key-0123456789");
         builder.UseSetting("ANTHROPIC_API_KEY", "");
         builder.UseSetting("OPENAI_API_KEY", "");
+        builder.UseSetting("GROQ_API_KEY", "");
         builder.UseSetting("Auth:IpLoginsPerMinute", "1000");
         builder.UseSetting("Weekly:JobEnabled", "false"); // test gọi WeeklyService trực tiếp
         foreach (var (k, v) in Settings) builder.UseSetting(k, v);

@@ -19,6 +19,9 @@ services:
       JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:?Can dat JWT_SIGNING_KEY trong .env}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      Grading__Transcriber: ${TRANSCRIBER:-}
+      Grading__TranscribeModel: ${TRANSCRIBE_MODEL:-whisper-large-v3-turbo}
       Grading__UseRealAi: ${USE_REAL_AI:-false}
       Grading__Model: ${GRADING_MODEL:-claude-haiku-5-5}
       CORS_ORIGINS: ${CORS_ORIGINS:-}

@@ -61,7 +61,10 @@ Container `khkt2627-api` + `khkt2627-db` (Postgres riêng), volume `khkt2627-pgd
 | `ConnectionStrings__Default` | Chuỗi kết nối Postgres (compose tự ghép từ `POSTGRES_*`) |
 | `JWT_SIGNING_KEY` | Khoá ký JWT ≥ 32 ký tự. Bắt buộc ở Production |
 | `ANTHROPIC_API_KEY` | Khoá Claude; chỉ dùng khi `Grading__UseRealAi=true` (chấm bằng `claude-haiku-5-5`) |
-| `OPENAI_API_KEY` | Khoá OpenAI; chỉ dùng khi `Grading__UseRealAi=true` (`gpt-4o-mini-transcribe`) |
+| `GROQ_API_KEY` | Khoá Groq; chuyển giọng nói bằng Whisper (`whisper-large-v3-turbo`) khi `Grading__UseRealAi=true`. Có khoá này thì mặc định dùng Groq |
+| `OPENAI_API_KEY` | Khoá OpenAI; phương án dự phòng chuyển giọng nói (`gpt-4o-mini-transcribe`) |
+| `Grading__Transcriber` (`TRANSCRIBER`) | `groq` \| `openai`. Trống = Groq nếu có `GROQ_API_KEY`, không thì OpenAI. Thiếu khoá của bên được chọn → bản Fake |
+| `Grading__TranscribeModel` (`TRANSCRIBE_MODEL`) | Model Groq: `whisper-large-v3-turbo` (mặc định) hoặc `whisper-large-v3` |
 | `CORS_ORIGINS` | Origin web được phép, cách nhau dấu phẩy (trống: Dev cho mọi origin, Production chặn) |
 | `Seed__Enabled` (`SEED_DEMO` trong compose) | Nạp dữ liệu demo khi DB chưa có user (câu hỏi + bài đầu vào thì luôn nạp) |
 | `Bootstrap__PrincipalUsername`, `Bootstrap__PrincipalPassword`, `Bootstrap__PrincipalFullName` | Tạo tài khoản ban giám hiệu đầu tiên khi khởi động (chỉ khi chưa có tên đăng nhập đó; mật khẩu ≥ 6 ký tự; bắt đổi mật khẩu lần đầu). Không ghi log mật khẩu |
@@ -200,6 +203,7 @@ Sau khi kết nối lại, app nên gọi `grading-updates` cho các bài còn P
 
 `hàng đợi (Channel) → GradingWorker (BackgroundService) → GradingProcessor`:
 1. SPEAK: `ITranscriber` chuyển giọng nói. Rỗng / < 3 từ / độ tin cậy < 0,6 → **không chấm**, `NEEDS_REVIEW` (K8).
+   - Groq (`GroqTranscriber`): gọi `verbose_json`; độ tin cậy = `exp` của trung bình `avg_logprob` các đoạn (trọng số theo độ dài; exp(−0,5) ≈ 0,61). Bỏ đoạn im lặng (`no_speech_prob` ≥ 0,9, hoặc > 0,6 kèm `avg_logprob` < −1) và câu Whisper hay bịa ("đăng ký kênh", "subscribe"...). Đoạn có `compression_ratio` > 2,4 (lặp từ) → độ tin cậy tối đa 0,5. Gặp 429/5xx thì thử lại tối đa 3 lần theo `retry-after` (≤ 30 giây) trước khi báo lỗi cho pipeline.
 2. Cache theo hash (bộ chấm + câu hỏi + câu trả lời đã chuẩn hoá) → chấm lại cùng bài ra cùng điểm (K6).
 3. `IAnswerGrader` trả mức từng ý chính (FULL/HALF/NONE), trọng tâm, diễn đạt, mã lỗi, lý do. **Server tự tính** điểm nội dung (7 chia đều), tổng làm tròn 0,5; sai thang hoặc sai số ý → `NEEDS_REVIEW`.
 4. Lỗi mạng/API: thử lại tối đa 3 lần rồi `NEEDS_REVIEW`. Khởi động lại server thì các bài `PENDING` được nạp lại hàng đợi.

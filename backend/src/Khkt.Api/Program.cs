@@ -109,6 +109,7 @@ if (config.GetValue("Audio:CleanupEnabled", true)) builder.Services.AddHostedSer
 // Chỉ dùng dịch vụ thật khi bật rõ ràng Grading:UseRealAi=true (USE_REAL_AI trong compose) VÀ có khoá.
 var anthropicKey = config["ANTHROPIC_API_KEY"];
 var openAiKey = config["OPENAI_API_KEY"];
+var groqKey = config["GROQ_API_KEY"];
 var useRealAi = config.GetValue("Grading:UseRealAi", false);
 if (useRealAi && !string.IsNullOrWhiteSpace(anthropicKey))
 {
@@ -120,7 +121,19 @@ else
 {
     builder.Services.AddSingleton<IAnswerGrader, FakeAnswerGrader>();
 }
-if (useRealAi && !string.IsNullOrWhiteSpace(openAiKey))
+// Chuyển giọng nói: Grading:Transcriber = groq | openai. Bỏ trống = Groq nếu có GROQ_API_KEY, không thì OpenAI.
+var transcriberChoice = (config["Grading:Transcriber"] ?? "").Trim().ToLowerInvariant();
+if (transcriberChoice == "") transcriberChoice = !string.IsNullOrWhiteSpace(groqKey) ? "groq" : "openai";
+if (useRealAi && transcriberChoice == "groq" && !string.IsNullOrWhiteSpace(groqKey))
+{
+    builder.Services.AddHttpClient<ITranscriber, GroqTranscriber>(c =>
+    {
+        c.BaseAddress = new Uri(GroqTranscriber.BaseUrl);
+        c.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", groqKey);
+        c.Timeout = TimeSpan.FromSeconds(60);
+    });
+}
+else if (useRealAi && transcriberChoice == "openai" && !string.IsNullOrWhiteSpace(openAiKey))
 {
     builder.Services.AddHttpClient<ITranscriber, OpenAiTranscriber>(c =>
     {
