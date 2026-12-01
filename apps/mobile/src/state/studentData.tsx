@@ -61,7 +61,8 @@ function newId(): string {
 
 export function StudentDataProvider({ children }: { children: ReactNode }) {
   const { user } = useSession();
-  const studentId = user?.id ?? null;
+  // Chưa đổi mật khẩu lần đầu (K13): server trả 403 cho mọi API dữ liệu → không tải/đồng bộ gì tới khi đổi xong.
+  const studentId = user && !user.mustChangePassword ? user.id : null;
   const online = useOnline();
 
   const [loadedFor, setLoadedFor] = useState<string | null>(null);
@@ -149,7 +150,11 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
     };
   }, [studentId]);
 
+  // Chặn tải trùng mà không đưa `downloading` vào deps của effect tự tải (tránh vòng lặp gọi API dồn dập khi lỗi)
+  const downloadingRef = useRef(false);
   const downloadAssessment = useCallback(async () => {
+    if (downloadingRef.current) return;
+    downloadingRef.current = true;
     setDownloading(true);
     setDownloadError(null);
     try {
@@ -159,16 +164,18 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
     } catch {
       setDownloadError('Chưa tải được bài. Em kiểm tra kết nối mạng rồi thử lại nhé.');
     } finally {
+      downloadingRef.current = false;
       setDownloading(false);
     }
   }, []);
 
-  // Có mạng mà chưa có đề trên máy → tự tải về; đồng thời lấy điểm tuần gần nhất (nếu có)
+  // Có mạng mà chưa có đề trên máy → tự tải về; đồng thời lấy điểm tuần gần nhất (nếu có).
+  // Chỉ thử khi mở app và mỗi lần có mạng lại; lỗi thì để em bấm "Thử lại", không tự gọi lại liên tục.
   useEffect(() => {
     if (!loaded || !studentId) return;
     const tryFetch = () => {
       if (!isOnline()) return;
-      if (!assessment && !downloading) void downloadAssessment();
+      if (!assessment) void downloadAssessment();
       if (!snapshot) {
         api.profile
           .getLatestSnapshot(studentId)
@@ -183,7 +190,7 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
     };
     tryFetch();
     return subscribeNetwork(tryFetch);
-  }, [loaded, studentId, assessment, downloading, snapshot, downloadAssessment]);
+  }, [loaded, studentId, assessment, snapshot, downloadAssessment]);
 
   /**
    * Chấm (nếu được) + thêm bài làm vào danh sách + hàng đợi ghi âm (câu SPEAK). Trả các khoá cần lưu để người gọi ghi
@@ -328,6 +335,7 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
           await commitAudioQueue(audioQueueRef.current.filter((e) => e.attemptId !== entry.attemptId));
           continue;
         } catch (e) {
+          console.warn('[upload] chưa gửi được ghi âm', entry.attemptId, String(e));
           // Lỗi mạng / server: giữ lại, lần sau gửi tiếp. Server từ chối (400/404): thôi gửi.
           if (!(e instanceof ApiError && e.kind === 'VALIDATION')) throw e;
         }

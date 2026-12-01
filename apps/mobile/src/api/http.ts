@@ -99,7 +99,8 @@ export function createHttpApi(options: HttpApiOptions): Api {
     let res: Response;
     try {
       res = await fetch(`${baseUrl}${path}`, { method, headers, body, signal: controller.signal });
-    } catch {
+    } catch (err) {
+      console.warn('[http] fetch lỗi', method, path, String(err));
       throw new ApiError('NETWORK', 'Không kết nối được máy chủ');
     } finally {
       clearTimeout(timer);
