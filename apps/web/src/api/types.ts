@@ -214,8 +214,17 @@ export interface AccountApi {
 /** Một câu trong trang Ngân hàng câu hỏi. */
 export interface QuestionBankItem {
   question: Question;
-  /** Câu bị ẩn: không giao trong luyện tập nữa (bài làm cũ giữ nguyên). */
+  /**
+   * Ẩn với người xem: giáo viên = BGH ẩn toàn trường hoặc chính giáo viên đã ẩn (chỉ áp cho lớp mình);
+   * BGH = ẩn toàn trường. Câu ẩn không giao trong luyện tập nữa (bài làm cũ giữ nguyên).
+   */
   hidden: boolean;
+  /** BGH đã ẩn câu toàn trường — giáo viên không bỏ ẩn được. */
+  hiddenBySchool: boolean;
+  /** Giáo viên sở hữu câu riêng (chỉ giao cho lớp của giáo viên đó); không có = câu chung. */
+  ownerId?: string;
+  /** Tên giáo viên sở hữu. */
+  ownerName?: string;
   /** Số bài làm học sinh đã nộp cho câu này. */
   attemptCount: number;
   /** Mã người nhập; không có = nội dung có sẵn. */
@@ -230,7 +239,13 @@ export interface QuestionFilter {
   level?: Level;
   type?: QuestionType;
   includeHidden?: boolean;
+  /** Nguồn: `shared` = câu chung (có sẵn / BGH nhập), `mine` = câu do chính mình nhập. Mặc định tất cả. */
+  scope?: QuestionScope;
+  /** Chỉ BGH: câu riêng của giáo viên này. */
+  ownerId?: string;
 }
+
+export type QuestionScope = 'all' | 'shared' | 'mine';
 
 /** Lỗi nhập theo câu. `row` = thứ tự câu trong mảng gửi lên (từ 1), không phải số dòng Excel. */
 export interface ImportError {

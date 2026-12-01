@@ -39,11 +39,27 @@ public sealed class QuestionEntity
 {
     public required string Id { get; set; }
     public required QuestionDto Data { get; set; }
-    /// <summary>Câu bị ẩn: không giao trong luyện tập nữa; bài làm cũ và bài đánh giá đầu vào giữ nguyên.</summary>
+    /// <summary>
+    /// BGH ẩn câu toàn trường: không lớp nào được giao trong luyện tập nữa; bài làm cũ và bài đánh giá đầu vào giữ nguyên.
+    /// Giáo viên ẩn câu chỉ cho lớp mình thì lưu ở <see cref="QuestionHideEntity"/>.
+    /// </summary>
     public bool Hidden { get; set; }
     /// <summary>Người nhập câu (giáo viên/BGH). null = nội dung có sẵn (seed).</summary>
     public string? CreatedBy { get; set; }
     public DateTimeOffset? CreatedAt { get; set; }
+    /// <summary>
+    /// Giáo viên sở hữu câu riêng: chỉ giao cho học sinh các lớp giáo viên này đang phụ trách.
+    /// null = câu chung (nội dung có sẵn hoặc BGH nhập), giao cho mọi lớp.
+    /// </summary>
+    public string? OwnerTeacherId { get; set; }
+}
+
+/// <summary>Giáo viên ẩn một câu (chung hoặc của mình) với các lớp của mình; lớp giáo viên khác không bị ảnh hưởng.</summary>
+public sealed class QuestionHideEntity
+{
+    public required string TeacherId { get; set; }
+    public required string QuestionId { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
 }
 
 public sealed class AssessmentEntity

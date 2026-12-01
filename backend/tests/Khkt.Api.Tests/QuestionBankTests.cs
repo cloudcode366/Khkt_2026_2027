@@ -1,8 +1,11 @@
 using System.Net;
 using System.Net.Http.Json;
+using Khkt.Api.Data;
 using Khkt.Api.Domain;
 using Khkt.Api.Endpoints;
 using Khkt.Api.Seed;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Khkt.Api.Tests;
 
@@ -219,5 +222,143 @@ public class QuestionBankApiTests : IDisposable
         Assert.Equal(["e1", "e2", "e3"], oq.CorrectOrder!);
         Assert.NotEqual(oq.CorrectOrder!, oq.Items!.Select(i => i.Id).ToList());
         Assert.Equal(["e1", "e2", "e3"], oq.Items!.Select(i => i.Id).Order());
+    }
+}
+
+/// <summary>
+/// Bộ câu theo giáo viên: câu chung (có sẵn / BGH nhập) + câu riêng của giáo viên; ẩn theo giáo viên / BGH toàn trường.
+/// Lớp 7B (giáo viên gv-mai) được tạo thêm, chuyển hs-binh từ 7A sang.
+/// </summary>
+public class TeacherQuestionSetTests : IDisposable
+{
+    private readonly ApiFactory factory = new();
+    public void Dispose() => factory.Dispose();
+
+    private static async Task<T> Ok<T>(HttpResponseMessage res)
+    {
+        Assert.True(res.IsSuccessStatusCode, $"{(int)res.StatusCode}: {await res.Content.ReadAsStringAsync()}");
+        return (await res.Content.ReadFromJsonAsync<T>(ApiFactory.Json))!;
+    }
+
+    private static object NewMcq(string id) => new
+    {
+        id, type = "MCQ", skill = "NB", level = 1, topic = "Bộ riêng", prompt = "Ai dời đô về Thăng Long?",
+        options = new object[] { new { id = "a", text = "Lý Công Uẩn" }, new { id = "b", text = "Lê Hoàn" }, new { id = "c", text = "Ngô Quyền" } },
+        correctOptionId = "a",
+    };
+
+    private async Task WithDb(Func<AppDbContext, Task> run)
+    {
+        using var scope = factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await run(db);
+        await db.SaveChangesAsync();
+    }
+
+    /// <summary>Thu nhỏ ngân hàng: chỉ còn vài câu chung (không phụ thuộc Seed/questions), thêm giáo viên + lớp 7B.</summary>
+    private async Task SetupTwoClasses()
+    {
+        await WithDb(async db =>
+        {
+            string[] keep = ["q-nb-1", "q-nb-2", "q-yc-1"];
+            db.Questions.RemoveRange(db.Questions.Where(q => !keep.Contains(q.Id)));
+            var lan = await db.Users.FirstAsync(u => u.Id == "gv-lan");
+            db.Users.Add(new UserEntity
+            {
+                Id = "gv-mai", Role = Role.TEACHER, FullName = "Trần Thị Mai", Username = "gv.mai", PasswordHash = lan.PasswordHash, ClassIds = ["class-7b"],
+            });
+            var c7a = await db.Classes.FirstAsync(c => c.Id == "class-7a");
+            c7a.StudentIds = [.. c7a.StudentIds.Where(s => s != "hs-binh")];
+            db.Classes.Add(new ClassEntity { Id = "class-7b", Name = "7B", TeacherId = "gv-mai", StudentIds = ["hs-binh"] });
+            var binh = await db.Users.FirstAsync(u => u.Id == "hs-binh");
+            binh.ClassIds = ["class-7b"];
+        });
+    }
+
+    private async Task<List<string>> PracticeIds(string username)
+    {
+        var (c, _) = await factory.LoginAsync(username);
+        var s = (await c.GetFromJsonAsync<PracticeSessionDto>("/api/practice/session", ApiFactory.Json))!;
+        return [.. s.Questions.Select(q => q.Id).Order(StringComparer.Ordinal)];
+    }
+
+    [Fact]
+    public async Task PrivateQuestions_OnlyForOwnClass_AndInvisibleToOtherTeachers()
+    {
+        await SetupTwoClasses();
+        var (lan, _) = await factory.LoginAsync("gv.lan");
+        var (mai, _) = await factory.LoginAsync("gv.mai");
+        var (bgh, _) = await factory.LoginAsync("bgh.hung");
+        await Ok<ImportResponse>(await lan.PostAsJsonAsync("/api/questions/import", new { questions = new[] { NewMcq("gv-lan-1") }, dryRun = false }, ApiFactory.Json));
+        await Ok<ImportResponse>(await mai.PostAsJsonAsync("/api/questions/import", new { questions = new[] { NewMcq("gv-mai-1") }, dryRun = false }, ApiFactory.Json));
+        await Ok<ImportResponse>(await bgh.PostAsJsonAsync("/api/questions/import", new { questions = new[] { NewMcq("bgh-1") }, dryRun = false }, ApiFactory.Json));
+
+        // Luyện tập: lớp 7A (an) nhận câu chung + câu của Lan + câu BGH; lớp 7B (binh) nhận câu chung + câu của Mai + câu BGH.
+        Assert.Equal(["bgh-1", "gv-lan-1", "q-nb-1", "q-nb-2", "q-yc-1"], await PracticeIds("an.150313"));
+        Assert.Equal(["bgh-1", "gv-mai-1", "q-nb-1", "q-nb-2", "q-yc-1"], await PracticeIds("binh.220713"));
+
+        // Ngân hàng: Lan không thấy câu của Mai; lọc theo nguồn.
+        var lanAll = await Ok<List<QuestionBankItem>>(await lan.GetAsync("/api/questions"));
+        Assert.Equal(["bgh-1", "gv-lan-1", "q-nb-1", "q-nb-2", "q-yc-1"], lanAll.Select(i => i.Question.Id).Order(StringComparer.Ordinal));
+        var own = lanAll.Single(i => i.Question.Id == "gv-lan-1");
+        Assert.Equal("gv-lan", own.OwnerId);
+        Assert.False(string.IsNullOrEmpty(own.OwnerName));
+        Assert.Null(lanAll.Single(i => i.Question.Id == "bgh-1").OwnerId); // BGH nhập = câu chung
+        Assert.Equal(["gv-lan-1"], (await Ok<List<QuestionBankItem>>(await lan.GetAsync("/api/questions?scope=mine"))).Select(i => i.Question.Id));
+        Assert.DoesNotContain(await Ok<List<QuestionBankItem>>(await lan.GetAsync("/api/questions?scope=shared")), i => i.OwnerId is not null);
+        Assert.Empty(await Ok<List<QuestionBankItem>>(await lan.GetAsync("/api/questions?ownerId=gv-mai")));
+        Assert.Equal(HttpStatusCode.BadRequest, (await lan.GetAsync("/api/questions?scope=xx")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await lan.PutAsJsonAsync("/api/questions/gv-mai-1/hidden", new { hidden = true })).StatusCode);
+        // Mã câu vẫn duy nhất toàn ngân hàng.
+        var dup = await Ok<ImportResponse>(await lan.PostAsJsonAsync("/api/questions/import", new { questions = new[] { NewMcq("gv-mai-1") }, dryRun = true }, ApiFactory.Json));
+        Assert.Single(dup.Errors);
+
+        // BGH thấy mọi câu, lọc theo giáo viên.
+        Assert.Equal(6, (await Ok<List<QuestionBankItem>>(await bgh.GetAsync("/api/questions"))).Count);
+        var maiOnly = await Ok<List<QuestionBankItem>>(await bgh.GetAsync("/api/questions?ownerId=gv-mai"));
+        Assert.Equal(["gv-mai-1"], maiOnly.Select(i => i.Question.Id));
+        Assert.Equal("Trần Thị Mai", maiOnly[0].OwnerName);
+
+        // Đổi giáo viên lớp 7B sang Lan → binh nhận câu của Lan, không còn câu của Mai.
+        Assert.True((await bgh.PutAsJsonAsync("/api/classes/class-7b", new { teacherId = "gv-lan" }, ApiFactory.Json)).IsSuccessStatusCode);
+        Assert.Equal(["bgh-1", "gv-lan-1", "q-nb-1", "q-nb-2", "q-yc-1"], await PracticeIds("binh.220713"));
+    }
+
+    [Fact]
+    public async Task TeacherHide_OnlyAffectsOwnClass_SchoolHide_AffectsAll()
+    {
+        await SetupTwoClasses();
+        var (lan, _) = await factory.LoginAsync("gv.lan");
+        var (mai, _) = await factory.LoginAsync("gv.mai");
+        var (bgh, _) = await factory.LoginAsync("bgh.hung");
+
+        var hidden = await Ok<QuestionBankItem>(await lan.PutAsJsonAsync("/api/questions/q-nb-1/hidden", new { hidden = true }, ApiFactory.Json));
+        Assert.True(hidden.Hidden);
+        Assert.False(hidden.HiddenBySchool);
+        Assert.DoesNotContain("q-nb-1", await PracticeIds("an.150313"));
+        Assert.Contains("q-nb-1", await PracticeIds("binh.220713"));
+        // Mai vẫn thấy câu không ẩn; BGH thấy câu không bị ẩn toàn trường.
+        Assert.Contains(await Ok<List<QuestionBankItem>>(await mai.GetAsync("/api/questions")), i => i.Question.Id == "q-nb-1" && !i.Hidden);
+        Assert.Contains(await Ok<List<QuestionBankItem>>(await bgh.GetAsync("/api/questions")), i => i.Question.Id == "q-nb-1" && !i.Hidden);
+        Assert.DoesNotContain(await Ok<List<QuestionBankItem>>(await lan.GetAsync("/api/questions")), i => i.Question.Id == "q-nb-1");
+
+        // Lan hiện lại → lớp 7A nhận lại.
+        Assert.False((await Ok<QuestionBankItem>(await lan.PutAsJsonAsync("/api/questions/q-nb-1/hidden", new { hidden = false }, ApiFactory.Json))).Hidden);
+        Assert.Contains("q-nb-1", await PracticeIds("an.150313"));
+
+        // BGH ẩn toàn trường → không lớp nào nhận; giáo viên không bỏ ẩn được.
+        var school = await Ok<QuestionBankItem>(await bgh.PutAsJsonAsync("/api/questions/q-nb-2/hidden", new { hidden = true }, ApiFactory.Json));
+        Assert.True(school.Hidden && school.HiddenBySchool);
+        Assert.DoesNotContain("q-nb-2", await PracticeIds("an.150313"));
+        Assert.DoesNotContain("q-nb-2", await PracticeIds("binh.220713"));
+        Assert.Equal(HttpStatusCode.Conflict, (await mai.PutAsJsonAsync("/api/questions/q-nb-2/hidden", new { hidden = false })).StatusCode);
+        var maiView = (await Ok<List<QuestionBankItem>>(await mai.GetAsync("/api/questions?includeHidden=true"))).Single(i => i.Question.Id == "q-nb-2");
+        Assert.True(maiView.Hidden && maiView.HiddenBySchool);
+
+        // Giáo viên ẩn câu đã bị BGH ẩn → giữ ẩn của lớp mình khi BGH bỏ ẩn.
+        Assert.True((await mai.PutAsJsonAsync("/api/questions/q-nb-2/hidden", new { hidden = true }, ApiFactory.Json)).IsSuccessStatusCode);
+        await Ok<QuestionBankItem>(await bgh.PutAsJsonAsync("/api/questions/q-nb-2/hidden", new { hidden = false }, ApiFactory.Json));
+        Assert.Contains("q-nb-2", await PracticeIds("an.150313"));
+        Assert.DoesNotContain("q-nb-2", await PracticeIds("binh.220713"));
     }
 }

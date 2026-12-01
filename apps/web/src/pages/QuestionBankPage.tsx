@@ -1,10 +1,11 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { api } from '../api';
 import type { QuestionBankItem, QuestionFilter } from '../api/types';
+import { useAuth } from '../auth/authContext';
 import { Modal } from '../components/Modal';
 import { Button, Card, ErrorBox, Loading } from '../components/ui';
 import { ERROR_LABELS, SKILL_CODES } from '../domain/labels';
-import { SKILL_LABELS, type Level, type Question, type QuestionType, type SkillCode } from '../domain/types';
+import { SKILL_LABELS, type Level, type Question, type QuestionType, type SkillCode, type User } from '../domain/types';
 import { useAsync } from '../hooks/useAsync';
 import { TEMPLATE_FILE_NAME, TYPE_NAMES, mergeServerErrors, type ParsedQuestionRow } from '../lib/questionExcel';
 
@@ -12,9 +13,29 @@ const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const QUESTION_TYPES = Object.keys(TYPE_NAMES) as QuestionType[];
 const selectClass = 'rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm text-slate-800';
 
+/** Nguồn câu: câu chung (có sẵn / BGH nhập) hoặc câu riêng của một giáo viên. */
+function sourceLabel(item: QuestionBankItem, viewer: User | null | undefined): string {
+  if (!item.ownerId) return item.createdBy ? 'BGH nhập' : 'Có sẵn';
+  if (item.ownerId === viewer?.id) return 'Của tôi';
+  return item.ownerName ?? 'Giáo viên';
+}
+
+/** Giá trị ô "Nguồn": all | shared | mine | owner:<mã giáo viên> (chỉ BGH). */
+function sourceValue(f: QuestionFilter): string {
+  return f.ownerId ? `owner:${f.ownerId}` : (f.scope ?? 'all');
+}
+
+function applySource(f: QuestionFilter, value: string): QuestionFilter {
+  if (value.startsWith('owner:')) return { ...f, scope: undefined, ownerId: value.slice('owner:'.length) };
+  return { ...f, ownerId: undefined, scope: value === 'all' ? undefined : (value as QuestionFilter['scope']) };
+}
+
 /** Ngân hàng câu hỏi (giáo viên, ban giám hiệu): lọc, xem chi tiết, ẩn/hiện, nhập từ Excel. */
 export function QuestionBankPage() {
+  const { user } = useAuth();
+  const isPrincipal = user?.role === 'PRINCIPAL';
   const [filter, setFilter] = useState<QuestionFilter>({});
+  const teachers = useAsync(() => (isPrincipal ? api.accounts.listTeachers() : Promise.resolve([])), [isPrincipal]);
   const { data, error, loading, reload } = useAsync(() => api.questions.list(filter), [JSON.stringify(filter)]);
   const topics = useAsync(() => api.questions.topics(), []);
   const [detail, setDetail] = useState<QuestionBankItem>();
@@ -71,7 +92,9 @@ export function QuestionBankPage() {
         <div>
           <h1 className="text-2xl font-semibold">Ngân hàng câu hỏi</h1>
           <p className="text-sm text-slate-500">
-            Câu bị ẩn không được giao cho học sinh luyện tập nữa; bài làm cũ vẫn giữ nguyên.
+            {isPrincipal
+              ? 'Câu BGH nhập là câu chung, giao cho mọi lớp. BGH ẩn câu thì không lớp nào được giao nữa; bài làm cũ vẫn giữ nguyên.'
+              : 'Câu bạn nhập chỉ giao cho lớp của bạn. Bạn ẩn câu thì chỉ lớp của bạn không được giao nữa; bài làm cũ vẫn giữ nguyên.'}
           </p>
         </div>
         <div className="ml-auto flex gap-2">
@@ -119,6 +142,24 @@ export function QuestionBankPage() {
       )}
 
       <Card className="flex flex-wrap items-center gap-3 !py-3">
+        <label className="flex items-center gap-1.5 text-sm text-slate-600">
+          Nguồn
+          <select
+            aria-label="Lọc theo nguồn"
+            className={selectClass}
+            value={sourceValue(filter)}
+            onChange={(e) => setFilter((f) => applySource(f, e.target.value))}
+          >
+            <option value="all">Tất cả</option>
+            <option value="shared">Câu chung</option>
+            {!isPrincipal && <option value="mine">Câu của tôi</option>}
+            {(teachers.data ?? []).map((t) => (
+              <option key={t.id} value={`owner:${t.id}`}>
+                {t.fullName}
+              </option>
+            ))}
+          </select>
+        </label>
         <label className="flex items-center gap-1.5 text-sm text-slate-600">
           Chủ đề
           <select
@@ -211,6 +252,7 @@ export function QuestionBankPage() {
                   <th className="px-4 py-3">Kỹ năng</th>
                   <th className="px-4 py-3">Bậc</th>
                   <th className="px-4 py-3">Câu hỏi</th>
+                  <th className="px-4 py-3">Nguồn</th>
                   <th className="px-4 py-3 text-right">Lượt làm</th>
                   <th className="px-4 py-3" />
                 </tr>
@@ -220,6 +262,7 @@ export function QuestionBankPage() {
                   <QuestionRow
                     key={item.question.id}
                     item={item}
+                    viewer={user}
                     onOpen={() => setDetail(item)}
                     onChanged={updateItem}
                     onError={(text) => setNotice({ kind: 'error', text })}
@@ -234,6 +277,7 @@ export function QuestionBankPage() {
       {detail && (
         <QuestionDetail
           item={detail}
+          viewer={user}
           onClose={() => setDetail(undefined)}
           onChanged={updateItem}
           onError={(text) => setNotice({ kind: 'error', text })}
@@ -245,14 +289,20 @@ export function QuestionBankPage() {
 
 function HideButton({
   item,
+  viewer,
   onChanged,
   onError,
 }: {
   item: QuestionBankItem;
+  viewer: User | null | undefined;
   onChanged: (item: QuestionBankItem) => void;
   onError: (text: string) => void;
 }) {
   const [busy, setBusy] = useState(false);
+  // BGH đã ẩn toàn trường: giáo viên không bỏ ẩn được.
+  if (viewer?.role === 'TEACHER' && item.hiddenBySchool) {
+    return <span className="px-2 text-xs text-slate-500">BGH đã ẩn</span>;
+  }
   return (
     <Button
       variant="ghost"
@@ -274,13 +324,23 @@ function HideButton({
   );
 }
 
+function HiddenBadge({ item }: { item: QuestionBankItem }) {
+  return (
+    <span className="mt-1 inline-block rounded bg-slate-100 px-1.5 text-xs text-slate-600">
+      {item.hiddenBySchool ? 'BGH đã ẩn' : 'Đã ẩn'}
+    </span>
+  );
+}
+
 function QuestionRow({
   item,
+  viewer,
   onOpen,
   onChanged,
   onError,
 }: {
   item: QuestionBankItem;
+  viewer: User | null | undefined;
   onOpen: () => void;
   onChanged: (item: QuestionBankItem) => void;
   onError: (text: string) => void;
@@ -298,14 +358,15 @@ function QuestionRow({
         <button type="button" className="line-clamp-2 text-left hover:text-sky-800 hover:underline" onClick={onOpen}>
           {q.prompt}
         </button>
-        {item.hidden && <span className="mt-1 inline-block rounded bg-slate-100 px-1.5 text-xs text-slate-600">Đã ẩn</span>}
+        {item.hidden && <HiddenBadge item={item} />}
       </td>
+      <td className="whitespace-nowrap px-4 py-3">{sourceLabel(item, viewer)}</td>
       <td className="px-4 py-3 text-right tabular-nums">{item.attemptCount}</td>
       <td className="whitespace-nowrap px-4 py-3 text-right">
         <Button variant="ghost" onClick={onOpen}>
           Xem
         </Button>
-        <HideButton item={item} onChanged={onChanged} onError={onError} />
+        <HideButton item={item} viewer={viewer} onChanged={onChanged} onError={onError} />
       </td>
     </tr>
   );
@@ -384,11 +445,13 @@ function QuestionBody({ q }: { q: Question }) {
 
 function QuestionDetail({
   item,
+  viewer,
   onClose,
   onChanged,
   onError,
 }: {
   item: QuestionBankItem;
+  viewer: User | null | undefined;
   onClose: () => void;
   onChanged: (item: QuestionBankItem) => void;
   onError: (text: string) => void;
@@ -405,12 +468,14 @@ function QuestionDetail({
         <span>{SKILL_LABELS[q.skill]}</span>
         <span>Bậc {q.level}</span>
         <span>{item.attemptCount} lượt làm</span>
-        <span>{item.createdBy ? 'Giáo viên nhập' : 'Nội dung có sẵn'}</span>
-        {item.hidden && <span className="font-medium text-slate-800">Đã ẩn</span>}
+        <span>Nguồn: {sourceLabel(item, viewer)}{item.ownerId ? ' (câu riêng)' : ' (câu chung)'}</span>
+        {item.hidden && (
+          <span className="font-medium text-slate-800">{item.hiddenBySchool ? 'BGH đã ẩn toàn trường' : 'Đã ẩn'}</span>
+        )}
       </div>
       <QuestionBody q={q} />
       <div className="mt-5 flex justify-end gap-2">
-        <HideButton item={item} onChanged={onChanged} onError={onError} />
+        <HideButton item={item} viewer={viewer} onChanged={onChanged} onError={onError} />
         <Button variant="secondary" onClick={onClose}>
           Đóng
         </Button>

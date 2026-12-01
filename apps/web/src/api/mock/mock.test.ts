@@ -179,4 +179,40 @@ describe('mock ngân hàng câu hỏi', () => {
     expect(await api.questions.list()).toHaveLength(before + 1);
     expect((await api.questions.list({ includeHidden: true })).find((i) => i.question.id === 'gv-tu-dat')?.hidden).toBe(true);
   });
+
+  it('bộ câu theo giáo viên: câu riêng, lọc nguồn, ẩn theo giáo viên / BGH toàn trường', async () => {
+    const api = createMockApi();
+    await api.auth.login(PRINCIPAL.username, DEFAULT_PASSWORD);
+    const mai = await api.accounts.createTeacher('Trần Thị Mai');
+    await api.questions.import([mcq('bgh-1')], false);
+
+    await api.auth.login(mai.username, mai.tempPassword);
+    await api.questions.import([mcq('gv-mai-1')], false);
+
+    await api.auth.login(TEACHER.username, DEFAULT_PASSWORD);
+    await api.questions.import([mcq('gv-lan-1')], false);
+    const ids = async (f = {}) => (await api.questions.list(f)).map((i) => i.question.id);
+    expect(await ids()).not.toContain('gv-mai-1');
+    expect(await ids()).toEqual(expect.arrayContaining(['bgh-1', 'gv-lan-1']));
+    expect(await ids({ scope: 'mine' })).toEqual(['gv-lan-1']);
+    expect(await ids({ scope: 'shared' })).toContain('bgh-1');
+    expect(await ids({ scope: 'shared' })).not.toContain('gv-lan-1');
+    await expect(api.questions.setHidden('gv-mai-1', true)).rejects.toThrow('Không tìm thấy');
+    const own = (await api.questions.list({ scope: 'mine' }))[0];
+    expect(own).toMatchObject({ ownerId: TEACHER.id, ownerName: TEACHER.fullName, hiddenBySchool: false });
+
+    // Lan ẩn câu chung chỉ với mình.
+    await api.questions.setHidden('q-nb-1', true);
+    await api.auth.login(PRINCIPAL.username, DEFAULT_PASSWORD);
+    expect((await api.questions.list()).find((i) => i.question.id === 'q-nb-1')?.hidden).toBe(false);
+    expect(await ids({ ownerId: TEACHER.id })).toEqual(['gv-lan-1']);
+    expect((await api.questions.list()).map((i) => i.question.id)).toContain('gv-mai-1');
+
+    // BGH ẩn toàn trường → giáo viên không bỏ ẩn được.
+    await api.questions.setHidden('q-nb-2', true);
+    await api.auth.login(TEACHER.username, DEFAULT_PASSWORD);
+    const school = (await api.questions.list({ includeHidden: true })).find((i) => i.question.id === 'q-nb-2');
+    expect(school).toMatchObject({ hidden: true, hiddenBySchool: true });
+    await expect(api.questions.setHidden('q-nb-2', false)).rejects.toThrow('ban giám hiệu');
+  });
 });

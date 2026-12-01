@@ -20,19 +20,19 @@ Questions to answer:
 
 ---
 
-## Query Patterns
-
-<!-- How should queries be written? Batch operations? -->
-
-(To be filled by the team)
 
 ---
 
 ## Migrations
 
-<!-- How to create and run migrations -->
+- EF Core + Npgsql. Migration nằm ở `backend/src/Khkt.Api/Data/Migrations`, app tự `MigrateAsync()` lúc khởi động (test dùng InMemory → `EnsureCreated`, **không** chạy migration).
+- Tạo: `cd backend/src/Khkt.Api && dotnet ef migrations add <Tên> -o Data/Migrations` (dùng `DesignTimeFactory`, không cần DB).
+- Chuyển dữ liệu cũ (backfill) viết bằng `migrationBuilder.Sql(...)` ngay trong migration, tên cột phải để trong ngoặc kép (`"OwnerTeacherId"`), enum lưu dạng chuỗi (`"Role" = 'TEACHER'`). Ví dụ: `20261125094743_AddTeacherQuestionSets`.
+- Vì test không chạy migration, kiểm SQL bằng `dotnet ef migrations script <Trước> <Mới>` và nên chạy thử up/down trên Postgres tạm (`docker run --rm postgres:17-alpine`, `dotnet ef database update --connection ...`).
 
-(To be filled by the team)
+## Query Patterns
+
+- Cột JSON (`HasJson()`: `ClassEntity.StudentIds`, `UserEntity.ClassIds`, `QuestionEntity.Data`…) **không** dịch được sang SQL → tải về rồi lọc trong bộ nhớ (dữ liệu nhỏ). `List<string>.Contains(cột text)` thì dịch được.
 
 ---
 

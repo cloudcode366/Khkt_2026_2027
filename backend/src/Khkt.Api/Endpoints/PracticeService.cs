@@ -46,8 +46,16 @@ public sealed class PracticeService(AppDbContext db, WeeklyService weekly, WeekC
         var placementId = config["Assessment:PlacementId"] ?? "placement-nha-tran-v1";
         var placement = (await db.Assessments.AsNoTracking().FirstOrDefaultAsync(a => a.Id == placementId, ct))?.QuestionIds ?? [];
 
-        // Câu bị giáo viên ẩn không được giao nữa.
-        var candidates = (await db.Questions.AsNoTracking().Where(q => !q.Hidden).Select(q => q.Data).ToListAsync(ct))
+        // Bộ câu theo giáo viên: câu chung + câu riêng của các giáo viên đang phụ trách lớp của em. Bỏ câu BGH ẩn toàn trường
+        // và câu bất kỳ giáo viên nào của em đã ẩn. StudentIds lưu JSON nên lọc lớp trong bộ nhớ (số lớp nhỏ).
+        var teacherIds = (await db.Classes.AsNoTracking().ToListAsync(ct))
+            .Where(c => c.StudentIds.Contains(actor.Id)).Select(c => c.TeacherId).Distinct().ToList();
+        var teacherHides = (await db.QuestionHides.AsNoTracking().Where(h => teacherIds.Contains(h.TeacherId))
+            .Select(h => h.QuestionId).ToListAsync(ct)).ToHashSet(StringComparer.Ordinal);
+        var candidates = (await db.Questions.AsNoTracking()
+                .Where(q => !q.Hidden && (q.OwnerTeacherId == null || teacherIds.Contains(q.OwnerTeacherId)))
+                .Select(q => q.Data).ToListAsync(ct))
+            .Where(q => !teacherHides.Contains(q.Id))
             .Where(q => !placement.Contains(q.Id) || lastAnswered.ContainsKey(q.Id));
 
         var pool = PracticeSelection.BuildPool(candidates, lastAnswered, focus, level, $"{actor.Id}|{week}");

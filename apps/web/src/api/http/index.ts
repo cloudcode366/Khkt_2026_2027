@@ -95,6 +95,8 @@ export function createHttpApi(options: HttpClientOptions): Api {
         if (filter.level) params.set('level', String(filter.level));
         if (filter.type) params.set('type', filter.type);
         if (filter.includeHidden) params.set('includeHidden', 'true');
+        if (filter.scope && filter.scope !== 'all') params.set('scope', filter.scope);
+        if (filter.ownerId) params.set('ownerId', filter.ownerId);
         const qs = params.toString();
         return http.json<QuestionBankItem[]>('GET', `/api/questions${qs ? `?${qs}` : ''}`);
       },

@@ -128,8 +128,10 @@ public static class ApiEndpoints
 
         // ---------------- Ngân hàng câu hỏi (GV, BGH) ----------------
         api.MapGet("/questions", async ([FromQuery] string? topic, [FromQuery] SkillCode? skill, [FromQuery] int? level, [FromQuery] QuestionType? type,
-                [FromQuery] bool? includeHidden, ClaimsPrincipal p, AccessService access, QuestionBankService svc, CancellationToken ct) =>
-            await svc.ListAsync(await access.RequireUser(p, ct), new QuestionFilter(topic, skill, level, type, includeHidden ?? false), ct));
+                [FromQuery] bool? includeHidden, [FromQuery] string? scope, [FromQuery] string? ownerId,
+                ClaimsPrincipal p, AccessService access, QuestionBankService svc, CancellationToken ct) =>
+            await svc.ListAsync(await access.RequireUser(p, ct),
+                new QuestionFilter(topic, skill, level, type, includeHidden ?? false, QuestionFilter.ParseScope(scope), ownerId), ct));
         api.MapGet("/questions/topics", async (ClaimsPrincipal p, AccessService access, QuestionBankService svc, CancellationToken ct) =>
             await svc.TopicsAsync(await access.RequireUser(p, ct), ct));
         api.MapPost("/questions/import", async (ImportRequest body, ClaimsPrincipal p, AccessService access, QuestionBankService svc, CancellationToken ct) =>

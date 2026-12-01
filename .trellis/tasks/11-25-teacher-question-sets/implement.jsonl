@@ -1,0 +1,6 @@
+{"file":".trellis/spec/backend/database-guidelines.md","reason":"EF migration + bảng mới question_hides"}
+{"file":".trellis/spec/backend/error-handling.md","reason":"404/409 khi ẩn câu"}
+{"file":".trellis/spec/backend/quality-guidelines.md","reason":"quy ước code backend"}
+{"file":".trellis/spec/frontend/component-guidelines.md","reason":"sửa QuestionBankPage"}
+{"file":".trellis/spec/frontend/type-safety.md","reason":"mở rộng QuestionBankItem/QuestionFilter"}
+{"file":".trellis/spec/guides/cross-layer-thinking-guide.md","reason":"hợp đồng API backend ↔ web ↔ mock"}

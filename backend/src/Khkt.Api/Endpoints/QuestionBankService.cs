@@ -8,9 +8,36 @@ namespace Khkt.Api.Endpoints;
 
 /// <param name="AttemptCount">Số bài làm (mọi học sinh) đã nộp cho câu này.</param>
 /// <param name="CreatedBy">Mã người nhập; null = nội dung có sẵn.</param>
-public sealed record QuestionBankItem(QuestionDto Question, bool Hidden, int AttemptCount, string? CreatedBy, string? CreatedAt);
+/// <param name="Hidden">Ẩn với người xem: giáo viên = BGH ẩn toàn trường hoặc chính giáo viên đã ẩn; BGH = ẩn toàn trường.</param>
+/// <param name="OwnerId">Giáo viên sở hữu câu riêng; null = câu chung.</param>
+/// <param name="OwnerName">Tên giáo viên sở hữu (khi có OwnerId).</param>
+/// <param name="HiddenBySchool">BGH đã ẩn câu toàn trường (giáo viên không bỏ ẩn được).</param>
+public sealed record QuestionBankItem(QuestionDto Question, bool Hidden, int AttemptCount, string? CreatedBy, string? CreatedAt,
+    string? OwnerId = null, string? OwnerName = null, bool HiddenBySchool = false);
 
-public sealed record QuestionFilter(string? Topic, SkillCode? Skill, int? Level, QuestionType? Type, bool IncludeHidden);
+/// <summary>Nguồn câu trong ngân hàng.</summary>
+public enum QuestionScope
+{
+    /// <summary>Mọi câu người xem thấy được.</summary>
+    All,
+    /// <summary>Câu chung (có sẵn / BGH nhập).</summary>
+    Shared,
+    /// <summary>Câu do chính người xem nhập.</summary>
+    Mine,
+}
+
+/// <param name="OwnerId">Chỉ BGH: câu riêng của giáo viên này.</param>
+public sealed record QuestionFilter(string? Topic, SkillCode? Skill, int? Level, QuestionType? Type, bool IncludeHidden,
+    QuestionScope Scope = QuestionScope.All, string? OwnerId = null)
+{
+    public static QuestionScope ParseScope(string? s) => s?.Trim().ToLowerInvariant() switch
+    {
+        null or "" or "all" => QuestionScope.All,
+        "shared" => QuestionScope.Shared,
+        "mine" => QuestionScope.Mine,
+        _ => throw ApiException.BadRequest("scope phải là all, shared hoặc mine."),
+    };
+}
 
 /// <param name="Questions">Mảng câu hỏi dạng Question (id có thể trống → tự sinh).</param>
 /// <param name="DryRun">true = chỉ kiểm tra, không lưu (xem trước).</param>
@@ -28,6 +55,8 @@ public sealed record HiddenRequest(bool Hidden);
 /// <summary>
 /// Ngân hàng câu hỏi cho giáo viên / BGH: danh sách + lọc, chủ đề, nhập hàng loạt (từ Excel ở web), ẩn/hiện.
 /// Câu hỏi lưu dạng JSON nên lọc theo trường trong bộ nhớ (ngân hàng cỡ vài nghìn câu).
+/// Bộ câu theo giáo viên: giáo viên chỉ thấy câu chung + câu riêng của mình; ẩn của giáo viên chỉ áp cho lớp mình,
+/// ẩn của BGH áp toàn trường. Design: .trellis/tasks/11-25-teacher-question-sets/design.md.
 /// </summary>
 public sealed class QuestionBankService(AppDbContext db, WeekClock clock)
 {
@@ -39,25 +68,58 @@ public sealed class QuestionBankService(AppDbContext db, WeekClock clock)
     private static string? Iso(DateTimeOffset? t) =>
         t?.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
 
-    private static QuestionBankItem ToItem(QuestionEntity e, int attempts) => new(e.Data, e.Hidden, attempts, e.CreatedBy, Iso(e.CreatedAt));
+    /// <summary>Giáo viên chỉ thấy câu chung và câu riêng của mình; BGH thấy mọi câu.</summary>
+    internal static bool VisibleTo(UserEntity actor, QuestionEntity q) =>
+        actor.Role != Role.TEACHER || q.OwnerTeacherId is null || q.OwnerTeacherId == actor.Id;
+
+    /// <summary>Mã các câu giáo viên đã tự ẩn (BGH: rỗng — BGH dùng cờ Hidden toàn trường).</summary>
+    private async Task<HashSet<string>> OwnHidesAsync(UserEntity actor, CancellationToken ct) =>
+        actor.Role == Role.TEACHER
+            ? (await db.QuestionHides.AsNoTracking().Where(h => h.TeacherId == actor.Id).Select(h => h.QuestionId).ToListAsync(ct))
+                .ToHashSet(StringComparer.Ordinal)
+            : [];
+
+    private async Task<Dictionary<string, string>> OwnerNamesAsync(IEnumerable<QuestionEntity> rows, CancellationToken ct)
+    {
+        var ids = rows.Select(q => q.OwnerTeacherId).OfType<string>().Distinct().ToList();
+        if (ids.Count == 0) return [];
+        return await db.Users.AsNoTracking().Where(u => ids.Contains(u.Id)).ToDictionaryAsync(u => u.Id, u => u.FullName, ct);
+    }
+
+    private static QuestionBankItem ToItem(QuestionEntity e, int attempts, bool hiddenForViewer, Dictionary<string, string> names) =>
+        new(e.Data, hiddenForViewer, attempts, e.CreatedBy, Iso(e.CreatedAt), e.OwnerTeacherId,
+            e.OwnerTeacherId is { } o ? names.GetValueOrDefault(o) : null, e.Hidden);
 
     public async Task<List<QuestionBankItem>> ListAsync(UserEntity actor, QuestionFilter f, CancellationToken ct)
     {
         RequireStaff(actor);
         var all = await db.Questions.AsNoTracking().ToListAsync(ct);
+        var ownHides = await OwnHidesAsync(actor, ct);
+        bool HiddenFor(QuestionEntity q) => q.Hidden || ownHides.Contains(q.Id);
         var topic = f.Topic?.Trim();
+        var ownerId = f.OwnerId?.Trim();
         var rows = all
-            .Where(q => f.IncludeHidden || !q.Hidden)
+            .Where(q => VisibleTo(actor, q))
+            .Where(q => f.Scope switch
+            {
+                QuestionScope.Shared => q.OwnerTeacherId is null,
+                QuestionScope.Mine => q.CreatedBy == actor.Id,
+                _ => true,
+            })
+            // Giáo viên lọc theo giáo viên khác → không có câu nào (không lộ câu riêng của người khác).
+            .Where(q => string.IsNullOrEmpty(ownerId) || q.OwnerTeacherId == ownerId)
+            .Where(q => f.IncludeHidden || !HiddenFor(q))
             .Where(q => string.IsNullOrEmpty(topic) || string.Equals(q.Data.Topic, topic, StringComparison.OrdinalIgnoreCase))
             .Where(q => f.Skill is null || q.Data.Skill == f.Skill)
             .Where(q => f.Level is null || q.Data.Level == f.Level)
             .Where(q => f.Type is null || q.Data.Type == f.Type)
             .ToList();
         var counts = await AttemptCountsAsync(ct);
+        var names = await OwnerNamesAsync(rows, ct);
         return rows
             .OrderBy(q => q.Data.Topic ?? "￿", StringComparer.Ordinal)
             .ThenBy(q => q.Data.Skill).ThenBy(q => q.Data.Level).ThenBy(q => q.Id, StringComparer.Ordinal)
-            .Select(q => ToItem(q, counts.GetValueOrDefault(q.Id)))
+            .Select(q => ToItem(q, counts.GetValueOrDefault(q.Id), HiddenFor(q), names))
             .ToList();
     }
 
@@ -70,7 +132,7 @@ public sealed class QuestionBankService(AppDbContext db, WeekClock clock)
         RequireStaff(actor);
         var all = await db.Questions.AsNoTracking().ToListAsync(ct);
         var vi = StringComparer.Create(CultureInfo.GetCultureInfo("vi-VN"), CompareOptions.IgnoreCase);
-        return all.Select(q => q.Data.Topic).OfType<string>().Where(t => t.Length > 0)
+        return all.Where(q => VisibleTo(actor, q)).Select(q => q.Data.Topic).OfType<string>().Where(t => t.Length > 0)
             .Distinct(StringComparer.OrdinalIgnoreCase).Order(vi).ToList();
     }
 
@@ -120,7 +182,12 @@ public sealed class QuestionBankService(AppDbContext db, WeekClock clock)
         if (!body.DryRun)
         {
             var now = clock.Now;
-            db.Questions.AddRange(valid.Select(q => new QuestionEntity { Id = q.Id, Data = q, CreatedBy = actor.Id, CreatedAt = now }));
+            // Giáo viên nhập = câu riêng của giáo viên đó; BGH nhập = câu chung.
+            var owner = actor.Role == Role.TEACHER ? actor.Id : null;
+            db.Questions.AddRange(valid.Select(q => new QuestionEntity
+            {
+                Id = q.Id, Data = q, CreatedBy = actor.Id, CreatedAt = now, OwnerTeacherId = owner,
+            }));
             await db.SaveChangesAsync(ct);
         }
         return new ImportResponse(valid.Count, errors, valid);
@@ -155,13 +222,39 @@ public sealed class QuestionBankService(AppDbContext db, WeekClock clock)
     public async Task<QuestionBankItem> SetHiddenAsync(UserEntity actor, string id, HiddenRequest body, CancellationToken ct)
     {
         RequireStaff(actor);
-        var q = await db.Questions.FirstOrDefaultAsync(x => x.Id == id, ct) ?? throw ApiException.NotFound("Không tìm thấy câu hỏi.");
-        if (q.Hidden != body.Hidden)
+        var q = await db.Questions.FirstOrDefaultAsync(x => x.Id == id, ct);
+        if (q is null || !VisibleTo(actor, q)) throw ApiException.NotFound("Không tìm thấy câu hỏi.");
+        bool hiddenForViewer;
+        if (actor.Role == Role.TEACHER)
         {
-            q.Hidden = body.Hidden;
-            await db.SaveChangesAsync(ct);
+            // Ẩn của giáo viên chỉ áp cho lớp mình. Câu BGH đã ẩn toàn trường thì giáo viên không bỏ ẩn được.
+            var mine = await db.QuestionHides.FirstOrDefaultAsync(h => h.TeacherId == actor.Id && h.QuestionId == id, ct);
+            if (body.Hidden && mine is null)
+            {
+                db.QuestionHides.Add(new QuestionHideEntity { TeacherId = actor.Id, QuestionId = id, CreatedAt = clock.Now });
+                await db.SaveChangesAsync(ct);
+            }
+            else if (!body.Hidden)
+            {
+                if (q.Hidden) throw ApiException.Conflict("Câu này đã được ban giám hiệu ẩn toàn trường.");
+                if (mine is not null)
+                {
+                    db.QuestionHides.Remove(mine);
+                    await db.SaveChangesAsync(ct);
+                }
+            }
+            hiddenForViewer = body.Hidden;
+        }
+        else
+        {
+            if (q.Hidden != body.Hidden)
+            {
+                q.Hidden = body.Hidden;
+                await db.SaveChangesAsync(ct);
+            }
+            hiddenForViewer = q.Hidden;
         }
         var attempts = await db.Attempts.AsNoTracking().CountAsync(a => a.QuestionId == id, ct);
-        return ToItem(q, attempts);
+        return ToItem(q, attempts, hiddenForViewer, await OwnerNamesAsync([q], ct));
     }
 }

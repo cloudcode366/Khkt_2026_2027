@@ -11,6 +11,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<UserEntity> Users => Set<UserEntity>();
     public DbSet<ClassEntity> Classes => Set<ClassEntity>();
     public DbSet<QuestionEntity> Questions => Set<QuestionEntity>();
+    public DbSet<QuestionHideEntity> QuestionHides => Set<QuestionHideEntity>();
     public DbSet<AssessmentEntity> Assessments => Set<AssessmentEntity>();
     public DbSet<AttemptEntity> Attempts => Set<AttemptEntity>();
     public DbSet<WeeklySnapshotEntity> Snapshots => Set<WeeklySnapshotEntity>();
@@ -40,7 +41,14 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         {
             e.ToTable("questions");
             e.HasKey(x => x.Id);
+            e.HasIndex(x => x.OwnerTeacherId);
             e.Property(x => x.Data).HasJson();
+        });
+        b.Entity<QuestionHideEntity>(e =>
+        {
+            e.ToTable("question_hides");
+            e.HasKey(x => new { x.TeacherId, x.QuestionId });
+            e.HasIndex(x => x.QuestionId);
         });
         b.Entity<AssessmentEntity>(e =>
         {

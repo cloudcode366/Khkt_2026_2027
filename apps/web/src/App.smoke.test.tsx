@@ -59,6 +59,21 @@ describe('App', () => {
     await screen.findByText(`${before - 1} câu`);
   });
 
+  it('ngân hàng: lọc theo nguồn (giáo viên: câu của tôi; BGH: theo giáo viên)', async () => {
+    openAs('gv-lan', '/ngan-hang');
+    const source = (await screen.findByRole('combobox', { name: 'Lọc theo nguồn' })) as HTMLSelectElement;
+    expect([...source.options].map((o) => o.textContent)).toEqual(['Tất cả', 'Câu chung', 'Câu của tôi']);
+    expect((await screen.findAllByText('Có sẵn')).length).toBeGreaterThan(0);
+    fireEvent.change(source, { target: { value: 'mine' } });
+    expect(await screen.findByText('Không có câu hỏi nào khớp bộ lọc.')).toBeTruthy();
+    cleanup();
+
+    openAs('bgh-hung', '/ngan-hang');
+    const bghSource = (await screen.findByRole('combobox', { name: 'Lọc theo nguồn' })) as HTMLSelectElement;
+    await screen.findByRole('option', { name: 'Nguyễn Thị Lan' });
+    expect([...bghSource.options].map((o) => o.textContent)).not.toContain('Câu của tôi');
+  });
+
   it('ban giám hiệu chỉ xem, không thấy đề xuất chưa duyệt', async () => {
     openAs('bgh-hung', '/lop');
     expect(await screen.findByText('Lê Văn Cường')).toBeTruthy();

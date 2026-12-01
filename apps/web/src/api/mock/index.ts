@@ -123,18 +123,34 @@ export function createMockApi(): Api {
     if (!t) throw new Error('Không tìm thấy giáo viên.');
     return t;
   };
-  /** Ngân hàng câu hỏi: cờ ẩn, người nhập (giống cột Hidden / CreatedBy của server). */
+  /**
+   * Ngân hàng câu hỏi (giống server): `hiddenQuestions` = BGH ẩn toàn trường (cột Hidden), `teacherHides` = giáo viên ẩn
+   * cho lớp mình (bảng question_hides), `questionMeta` = người nhập + giáo viên sở hữu (CreatedBy / OwnerTeacherId).
+   */
   const hiddenQuestions = new Set<string>();
-  const questionMeta = new Map<string, { createdBy: string; createdAt: string }>();
+  const teacherHides = new Set<string>();
+  const hideKey = (teacherId: string, questionId: string) => `${teacherId}|${questionId}`;
+  const questionMeta = new Map<string, { createdBy: string; createdAt: string; ownerId?: string }>();
   const requireStaff = () => {
     if (actor().role === 'STUDENT') throw new Error(FORBIDDEN);
   };
-  const bankItem = (q: Question): QuestionBankItem => ({
-    question: q,
-    hidden: hiddenQuestions.has(q.id),
-    attemptCount: db.attempts.filter((a) => a.questionId === q.id).length,
-    ...questionMeta.get(q.id),
-  });
+  const ownerOf = (q: Question) => questionMeta.get(q.id)?.ownerId;
+  /** Giáo viên chỉ thấy câu chung + câu riêng của mình. */
+  const visibleTo = (u: User, q: Question) => u.role !== 'TEACHER' || !ownerOf(q) || ownerOf(q) === u.id;
+  const hiddenFor = (u: User, q: Question) =>
+    hiddenQuestions.has(q.id) || (u.role === 'TEACHER' && teacherHides.has(hideKey(u.id, q.id)));
+  const bankItem = (q: Question): QuestionBankItem => {
+    const meta = questionMeta.get(q.id);
+    const ownerId = meta?.ownerId;
+    return {
+      question: q,
+      hidden: hiddenFor(actor(), q),
+      hiddenBySchool: hiddenQuestions.has(q.id),
+      attemptCount: db.attempts.filter((a) => a.questionId === q.id).length,
+      ...(meta && { createdBy: meta.createdBy, createdAt: meta.createdAt }),
+      ...(ownerId && { ownerId, ownerName: db.users.find((u) => u.id === ownerId)?.fullName }),
+    };
+  };
   const newId = (prefix: string) => `${prefix}-${crypto.randomUUID().replace(/-/g, '')}`;
   const lastWord = (fullName: string) => fullName.split(' ').at(-1) ?? fullName;
   /** Tạo tài khoản giáo viên / BGH (giống AccountService.CreateStaffAsync). */
@@ -317,9 +333,15 @@ export function createMockApi(): Api {
     questions: {
       async list(filter = {}) {
         requireStaff();
+        const me = actor();
         const topic = filter.topic?.trim().toLowerCase();
         const rows = db.questions
-          .filter((q) => filter.includeHidden || !hiddenQuestions.has(q.id))
+          .filter((q) => visibleTo(me, q))
+          .filter((q) =>
+            filter.scope === 'shared' ? !ownerOf(q) : filter.scope === 'mine' ? questionMeta.get(q.id)?.createdBy === me.id : true,
+          )
+          .filter((q) => !filter.ownerId || ownerOf(q) === filter.ownerId)
+          .filter((q) => filter.includeHidden || !hiddenFor(me, q))
           .filter((q) => !topic || q.topic?.toLowerCase() === topic)
           .filter((q) => !filter.skill || q.skill === filter.skill)
           .filter((q) => !filter.level || q.level === filter.level)
@@ -329,7 +351,10 @@ export function createMockApi(): Api {
       },
       async topics() {
         requireStaff();
-        const set = new Set(db.questions.map((q) => q.topic).filter((t): t is string => !!t));
+        const me = actor();
+        const set = new Set(
+          db.questions.filter((q) => visibleTo(me, q)).map((q) => q.topic).filter((t): t is string => !!t),
+        );
         return delay([...set].sort((a, b) => a.localeCompare(b, 'vi')));
       },
       async import(questions, dryRun) {
@@ -355,15 +380,23 @@ export function createMockApi(): Api {
           const createdAt = new Date().toISOString();
           for (const q of valid) {
             db.questions.push(q);
-            questionMeta.set(q.id, { createdBy: actor().id, createdAt });
+            // Giáo viên nhập = câu riêng của giáo viên đó; BGH nhập = câu chung.
+            const me = actor();
+            questionMeta.set(q.id, { createdBy: me.id, createdAt, ...(me.role === 'TEACHER' && { ownerId: me.id }) });
           }
         }
         return delay({ created: valid.length, errors, questions: valid });
       },
       async setHidden(questionId, hidden) {
         requireStaff();
+        const me = actor();
         const q = findQuestion(questionId);
-        if (hidden) hiddenQuestions.add(q.id);
+        if (!visibleTo(me, q)) throw new Error(`Không tìm thấy câu hỏi ${questionId}.`);
+        if (me.role === 'TEACHER') {
+          if (!hidden && hiddenQuestions.has(q.id)) throw new Error('Câu này đã được ban giám hiệu ẩn toàn trường.');
+          if (hidden) teacherHides.add(hideKey(me.id, q.id));
+          else teacherHides.delete(hideKey(me.id, q.id));
+        } else if (hidden) hiddenQuestions.add(q.id);
         else hiddenQuestions.delete(q.id);
         return delay(bankItem(q));
       },

@@ -243,9 +243,32 @@ namespace Khkt.Api.Data.Migrations
                     b.Property<bool>("Hidden")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("OwnerTeacherId")
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
 
+                    b.HasIndex("OwnerTeacherId");
+
                     b.ToTable("questions", (string)null);
+                });
+
+            modelBuilder.Entity("Khkt.Api.Data.QuestionHideEntity", b =>
+                {
+                    b.Property<string>("TeacherId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("QuestionId")
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("TeacherId", "QuestionId");
+
+                    b.HasIndex("QuestionId");
+
+                    b.ToTable("question_hides", (string)null);
                 });
 
             modelBuilder.Entity("Khkt.Api.Data.StatusOverrideEntity", b =>
